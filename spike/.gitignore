@@ -1,0 +1,7 @@
+# Generated or machine-specific
+ios/AlarmKitSpike/AlarmKitSpike.xcodeproj/
+android/AlarmSpike/.gradle/
+android/AlarmSpike/build/
+android/AlarmSpike/app/build/
+android/AlarmSpike/local.properties
+.DS_Store

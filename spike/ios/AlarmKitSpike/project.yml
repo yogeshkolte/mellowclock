@@ -1,0 +1,36 @@
+# Spike 0 iOS test app. Generate the Xcode project with:
+#   cd spike/ios/AlarmKitSpike && xcodegen generate
+# Then open AlarmKitSpike.xcodeproj, pick your team under Signing, and run on an iPhone.
+name: AlarmKitSpike
+options:
+  bundleIdPrefix: app.mellowclock
+  deploymentTarget:
+    iOS: "26.1"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"   # AlarmManager is not Sendable; Swift 6 mode rejects awaiting it from the main actor
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  AlarmKitSpike:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../../sounds
+        buildPhase: resources
+        type: group
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: AlarmKit Spike
+        NSAlarmKitUsageDescription: "The spike schedules test alarms to check how AlarmKit plays MellowClock's fade sounds."
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mellowclock.spike
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
