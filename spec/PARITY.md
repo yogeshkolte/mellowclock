@@ -2,6 +2,8 @@
 
 Both apps must behave as this file says. Each row has a test ID that appears in both apps' test suites (automated rows) or in the device checklist below (manual rows). Every number comes from `fade_spec_v1.json`. Full design: [docs/designs/mellowclock.md](../docs/designs/mellowclock.md).
 
+**v1.0 scope:** rows marked (v1.1) cover importing sounds, which is deferred to v1.1 (decision D3). v1.0 must pass every other row.
+
 **Kinds:** **Match**: both apps behave the same. **May differ**: the platforms differ on purpose. **iOS exception**: an AlarmKit limit, pending or confirmed by Spike 0.
 
 ## Contract
@@ -10,7 +12,7 @@ Both apps must behave as this file says. Each row has a test ID that appears in 
 | :-- | :-- | :-- | :-- | :-- |
 | PAR-01 | Bundled sound list | Match | IDs `birds`, `ocean`, `water`, `chimes`, with display names from `sound_catalog.json`. | Both apps load the catalog copy; unit test compares IDs and names. |
 | PAR-02 | Start time (G1) | Match | The sound starts within 2 s of the alarm time. | Manual: alarm screen or sound start against a reference clock. |
-| PAR-03 | Fade curve (G2) | Match | Linear in dB from −24 dB to 0 dB over 24 s. iOS: rendered file within ±1 dB per 1 s window of `golden/envelope_<id>_v1.csv`. Android: `FadeShaper` points within ±0.5 dB of `golden/android_shaper_v1.csv`. | `RenderedStemTests` (FadeKit); `FadeShaperTest` (Android); manual Android recording within ±1 dB per second. |
+| PAR-03 | Fade curve (G2) | Match | Linear in dB from −24 dB to 0 dB over 24 s. iOS: rendered file within ±1 dB per 1 s window of `golden/envelope_<id>_v1.csv`. Android: `FadeShaper.volumeAt` within ±0.5 dB of `golden/fade_gain_v1.csv`. | `RenderedStemTests` (FadeKit); `FadeShaperTest` (Android); manual Android recording within ±1 dB per second. |
 | PAR-04 | After the ramp | May differ | iOS: about 4.5 s at peak, a 1 s dip, then the 29.5 s file loops and the fade restarts (decision D1). Android: holds at full volume. | Manual listening check. |
 | PAR-05 | Loudness | Match | −16 LUFS integrated, true peak ≤ −1 dBTP. | FadeKit `normaliseHitsTargetAndCeiling`; golden import cases. |
 | PAR-06 | Dismiss only | Match | One dismiss action. No snooze. | UI tests; manual. |
@@ -18,11 +20,11 @@ Both apps must behave as this file says. Each row has a test ID that appears in 
 | PAR-08 | No vibration | iOS exception (Q3) | Android: the channel has vibration off. iOS: whatever the system does (no SDK option). | Manual. |
 | PAR-09 | Alarm rules | Match | Next occurrence, DST gap (first valid minute) and overlap (earlier instant), time-zone change keeps clock time, same-minute rule, 50-alarm limit, one-time alarms turn off after ringing. | `AlarmRulesTest` on both apps, same cases; Spike 0 Q7. |
 | PAR-10 | Store encoding | Match | Decoding then re-encoding `golden/alarm_store_v1.json` gives identical bytes (rules below). | `AlarmStoreTest` on both apps. |
-| PAR-11 | Import pipeline | Match | The 12 steps in the design, in order, with the numbers from the spec. | Every case in `golden/import_cases/` on both apps. |
-| PAR-12 | Import rejections | Match | One `ImportRejection` code per failure, with the messages below. | Golden import cases; UI test for the message text. |
+| PAR-11 | Import pipeline (v1.1) | Match | The 12 steps in the design, in order, with the numbers from the spec. | Every case in `golden/import_cases/` on both apps. |
+| PAR-12 | Import rejections (v1.1) | Match | One `ImportRejection` code per failure, with the messages below. | Golden import cases; UI test for the message text. |
 | PAR-13 | Missing-file rule (G6) | Match | No sound plays; the alarm becomes `blocked` with the reason; the error names the alarm and the sound. | Reconciler tests; Android `AlarmServiceTest`; manual. |
-| PAR-14 | Missing file while closed | iOS exception (Q2) | Android checks at ring time. iOS finds it on the next app open (decision D2); what AlarmKit plays is Q2. | Spike 0 Q2. |
-| PAR-15 | Accepted import formats | Match | MP3, AAC/M4A, WAV, AIFF, FLAC. | Golden import cases. |
+| PAR-14 | Missing file while closed (v1.1) | iOS exception (Q2) | Android checks at ring time. iOS finds it on the next app open (decision D2); what AlarmKit plays is Q2. | Spike 0 Q2. |
+| PAR-15 | Accepted import formats (v1.1) | Match | MP3, AAC/M4A, WAV, AIFF, FLAC. | Golden import cases. |
 
 ## Store encoding rules (PAR-10)
 

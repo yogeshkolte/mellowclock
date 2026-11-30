@@ -11,9 +11,9 @@
 MellowClock is a free alarm clock app with two separate native codebases: an iOS app (Swift, SwiftUI) and an Android app (Kotlin, Jetpack Compose). Version 1 does one thing: it wakes the user with a sound that starts quietly at the alarm time and rises to full volume over 24 seconds.
 
 *   **iOS (26.1 and later).** Alarms are scheduled through Apple's AlarmKit, so they ring like the built-in Clock app, including in silent mode and Focus. Developer reports say AlarmKit gives apps no volume control, so the fade is built into each 30-second sound file: 24 seconds rising, then about 4.5 seconds at full volume and a 1-second dip before the loop (author decision D1). AlarmKit loops the file until the user dismisses it (Q1).
-*   **Android (13 / API 33 and later).** Alarms are scheduled with `AlarmManager.setAlarmClock()`. A foreground service plays an un-faded, loopable version of the sound and raises the player's own volume over 24 seconds with `VolumeShaper`, then holds at full volume. The app never changes the user's alarm-volume setting.
+*   **Android (13 / API 33 and later).** Alarms are scheduled with `AlarmManager.setAlarmClock()`. A foreground service plays an un-faded, loopable version of the sound and raises the player's own volume over 24 seconds, then holds at full volume. Playback uses Media3 `ExoPlayer`, which loops without the gap `MediaPlayer` leaves (Spike 0, Galaxy F17). The app never changes the user's alarm-volume setting.
 
-The app ships four nature sounds (birds, ocean waves, flowing water, chimes). Users can import their own audio, which the app copies into its own storage and processes on the device into the same format. The alarm can only be dismissed (no snooze). It stops by itself 3 minutes after the scheduled alarm time, and it does not vibrate (iOS: Q3).
+The app ships four nature sounds (birds, ocean waves, flowing water, chimes). Importing your own audio is deferred to a later release (author decision D3); version 1.0 ships with the four bundled sounds only. The alarm can only be dismissed (no snooze). It stops by itself 3 minutes after the scheduled alarm time, and it does not vibrate (iOS: Q3).
 
 If an alarm's sound file is missing or damaged, the app plays no alarm sound and shows an error on screen (iOS: Q2).
 
@@ -40,7 +40,7 @@ On Android, the stock Clock app has a separate "gradually increase volume" setti
     *   Android: holds at peak.
 *   **G3. Dismiss and auto-stop.** The user can dismiss the alarm. No snooze. The alarm stops by itself 3 minutes after the scheduled alarm time if not dismissed. No vibration. (iOS: Q3.)
 *   **G4. Bundled sounds.** Birds, ocean waves, flowing water and chimes, normalised to one loudness target.
-*   **G5. Imported sounds.** Users can import audio through the Files app (iOS) or the system document picker (Android). The app copies the file in, processes it on the device, and either accepts it or rejects it with a reason and a next step.
+*   **G5. Imported sounds. Deferred to v1.1 (author decision D3, 2026-11-30): v1.0 ships with the bundled sounds only, to release sooner.** Users can import audio through the Files app (iOS) or the system document picker (Android). The app copies the file in, processes it on the device, and either accepts it or rejects it with a reason and a next step.
 *   **G6. Missing-file rule.** If an alarm's sound is absent or damaged, no alarm sound plays and the user sees an on-screen error naming the alarm and the sound. A file that cannot be read yet (before the first unlock after a reboot) is not treated as missing: the alarm keeps retrying the file until it can play it or auto-stops. (iOS: Q2, Q4.)
 *   **G7. Safe deletion.** Deleting a sound that alarms use asks for confirmation, turns those alarms off (blocked state), and only then deletes the file.
 *   **G8. Alarm rules.**
@@ -61,6 +61,7 @@ On Android, the stock Clock app has a separate "gradually increase volume" setti
 *   Playing a substitute sound when an alarm's sound file is missing.
 *   Sleep sounds, sleep tracking, smart wake windows, breathing content.
 *   iOS before 26.1, Android before 13, or any background-audio fallback.
+*   In v1.0: importing any sound (G5, deferred to v1.1 by decision D3). The data model, the shared spec and `FadeKit` keep the import parts so v1.1 adds only UI and wiring.
 *   Importing DRM-protected or streaming tracks (Apple Music, Spotify, YouTube Music).
 *   Changing the user's system alarm or ringer volume.
 *   Identical loudness on both platforms (the peak depends on each phone's volume setting).
@@ -72,10 +73,10 @@ On Android, the stock Clock app has a separate "gradually increase volume" setti
 
 Q1–Q8 are answered by Spike 0 (Q1–Q7 on iOS, Q8 on Android). Q9 and Q10 were author decisions and are now settled.
 
-*   **Q1 (Spike 0): Does AlarmKit loop a 30-second custom sound until dismissed on iOS 26.1+?** Forum reports say yes from 26.1. If not, the iOS concept is revised before more work (Spike 0 table).
-*   **Q2 (Spike 0): What does AlarmKit play if the named sound file is missing, empty or damaged when the alarm fires?** If it plays the system default sound, G6 cannot be met when the file is lost while the app is not running (Risks row 1).
-*   **Q3 (Spike 0): Can an AlarmKit alarm stop itself 3 minutes after its scheduled time, and can its vibration be turned off?** If not, each becomes a known iOS exception to G3 (Risks row 4). *Partly answered:* the iOS 27.2 SDK has no option for either, so both are expected exceptions; a device run confirms what the system does by default.
-*   **Q4 (Spike 0): Can AlarmKit read a sound file before the first unlock after a reboot, and under which iOS file protection setting?** If only under `none`, alarm sound files use `none` (Risks row 10).
+*   **Q1 (Spike 0): Does AlarmKit loop a 30-second custom sound until dismissed on iOS 26.1+?** Forum reports say yes from 26.1. If not, the iOS concept is revised before more work (Spike 0 table). **Answered 2026-11-30 (iPhone 16 Pro, iOS 27.2.1): yes.** The alarm rang within 0.13 s of the set time, the fade rose over about 24 s, and the file looped with the fade restarting until Stop.
+*   **Q2 (Spike 0, deferred to v1.1 by D3): What does AlarmKit play if the named sound file is missing, empty or damaged when the alarm fires?** Only imported files can go missing, so this waits for the import release. If it plays the system default sound, G6 cannot be met when the file is lost while the app is not running (Risks row 1).
+*   **Q3 (Spike 0): Can an AlarmKit alarm stop itself 3 minutes after its scheduled time, and can its vibration be turned off?** If not, each becomes a known iOS exception to G3 (Risks row 4). **Answered 2026-11-30: no to both.** The SDK has no option for either, and on the iPhone the alarm kept ringing (no auto-stop seen in 2 minutes) and vibrated. Both are known iOS exceptions (PAR-07, PAR-08, Risks row 4).
+*   **Q4 (Spike 0): Can AlarmKit read a sound file before the first unlock after a reboot, and under which iOS file protection setting?** For v1.0 (D3) only the bundled-sound case matters: does an alarm with a bundled sound ring before the first unlock? The file-protection part waits for v1.1. If only under `none`, alarm sound files use `none` (Risks row 10).
 *   **Q5 (Spike 0): Does AlarmKit accept a file of 29.5 s and of 30.0 s, and in which formats (LPCM `.wav`, `.caf`)?** If a length or format is rejected, the renderer uses the longest accepted length and an accepted format.
 *   **Q6 (Spike 0): Do AlarmKit alarms survive an app update, a backup restore to a new iPhone, and "Offload Unused Apps"?** If not, the Reconciler reschedules on the next launch (Risks row 2).
 *   **Q7 (Spike 0): When AlarmKit's relative schedule falls in a skipped or repeated daylight-saving hour, or the time zone changes, when does it ring?** It should match the app's rule (first valid minute after a skipped hour; earlier instant in a repeated hour; same clock time after a time-zone change).
@@ -97,19 +98,19 @@ Q1–Q8 are answered by Spike 0 (Q1–Q7 on iOS, Q8 on Android). Q9 and Q10 were
 *   **When**: The clock reaches 7:03 with no dismissal.
 *   **Then**: The alarm stops. A one-time alarm turns itself off. A repeating alarm stays scheduled for its next day.
 
-### CUJ 3: Import a custom sound
+### CUJ 3: Import a custom sound (v1.1, deferred by D3)
 
 *   **Given**: The user has an audio file in the Files app or on the phone.
 *   **When**: The user picks it from the Sound sheet's "Import sound" button.
 *   **Then**: The app copies and processes the file. On success, the sound appears under "Your sounds" with a preview, and the user can pick it for an alarm. On failure, the Sound sheet shows the rejection message from the Rejections list (Import pipeline) for that case. Nothing is saved.
 
-### CUJ 4: Delete a sound that alarms use
+### CUJ 4: Delete a sound that alarms use (v1.1, deferred by D3)
 
 *   **Given**: The imported sound "MyTrack" is used by two alarms.
 *   **When**: The user deletes "MyTrack".
 *   **Then**: The app says "This sound is used by 2 alarms. They will be turned off." On confirmation it turns both alarms off (`blocked`, reason `deleted`), cancels them with the system, then deletes the file. Each alarm shows: "Morning alarm is off: its sound 'MyTrack' was deleted. Choose another sound."
 
-### CUJ 5: Sound file goes missing without the user deleting it in the app
+### CUJ 5: Sound file goes missing without the user deleting it in the app (v1.1, deferred by D3: in v1.0 every sound is in the app bundle, which cannot lose a file)
 
 *   **Given**: An `armed` alarm whose sound file has disappeared (for example after a restore to a new phone).
 *   **When**: The user opens the app, or (Android) the alarm fires.
@@ -167,7 +168,7 @@ The iOS build-time renderer and the iOS on-device import code use the same Swift
 | `rampSeconds` (T) | 24 |
 | `floorDb` (F) | -24 |
 | `curve` | `"linear-db"`: `gain_dB(t) = F × (1 − t/T)` for 0 ≤ t ≤ T, then 0 dB. Amplitude = 10^(gain_dB / 20). |
-| `table` | `gain_dB` sampled every 0.5 s from 0 to 24 s (49 points). Used by the renderer and the golden tests. Android's `FadeShaper` samples the formula at 16 points instead, because `VolumeShaper` takes at most 16. |
+| `table` | `gain_dB` sampled every 0.5 s from 0 to 24 s (49 points). Used by the renderer and the golden tests. Android's `FadeShaper` uses the formula directly (every 50 ms). `android_shaper_v1.csv` records the 16-point `VolumeShaper` alternative tried in Spike 0, kept for reference. |
 | `clipSeconds` | 29.5 (the iOS alarm file length and the Android stem length; see Q5 and decision D1) |
 | `iosStartFadeMs` | 10 (avoids a click at the start of each loop) |
 | `iosEndReleaseMs` | 1000 (dips toward the floor at the end so the loop sounds like a dip, not a cut; decision D1) |
@@ -325,8 +326,8 @@ Each app keeps the last 500 events in `events.jsonl`, one JSON object per line: 
                                                                                          │
                                                                                          ▼
                                        AlarmService (foreground) ── sound check ──► absent/invalid → error, no sound
-                                         │ MediaPlayer looping, USAGE_ALARM          unreadable → retry every 1 s
-                                         │ FadeShaper (VolumeShaper from the Fade Spec table, sliced for lateness)
+                                         │ ExoPlayer looping (REPEAT_MODE_ONE), USAGE_ALARM   unreadable → retry every 1 s
+                                         │ FadeShaper (player volume from the Fade Spec formula every 50 ms, late start aware)
                                          │ auto-stop at scheduled time + 3 min, no vibration
                                          ▼
                               Alarm notification (CATEGORY_ALARM, full-screen) ──► AlarmActivity (Dismiss)
@@ -344,8 +345,8 @@ Each app keeps the last 500 events in `events.jsonl`, one JSON object per line: 
 *   **AlarmService.**
     1.  Calls `startForeground` with the foreground service type and an alarm notification (`CATEGORY_ALARM`, full-screen intent, ongoing, channel with no sound and no vibration).
     2.  Runs the sound check. If the sound is `absent` or `invalid`, it marks the alarm `blocked`, shows the error on the alarm screen and plays no sound. If it is `unreadable`, it retries once a second; when it becomes readable, playback starts at the right point on the curve.
-    3.  Plays the stem with a looping `MediaPlayer` (`USAGE_ALARM`, `CONTENT_TYPE_SONIFICATION`).
-    4.  `FadeShaper` builds a `VolumeShaper` from the Fade Spec curve. `VolumeShaper` accepts at most 16 points (found in Spike 0), so it samples the curve at 16 points spread evenly over the part of the ramp not yet reached (one every 1.6 s for an on-time start); each point is exact in dB, and linear amplitude between them stays within 0.1 dB of the curve. The points are converted from dB to amplitude, their times rescaled to 0–1, the duration set to 24 s minus the time since the scheduled alarm time, with `INTERPOLATOR_TYPE_LINEAR`. If 24 s or more have passed, the player starts at volume 1.0.
+    3.  Plays the stem with Media3 `ExoPlayer` (`REPEAT_MODE_ONE`, audio attributes `USAGE_ALARM`, `CONTENT_TYPE_SONIFICATION`, no audio focus handling). Spike 0 on a Galaxy F17 (Android 17) found `MediaPlayer` looping leaves an audible gap at the loop point and `ExoPlayer` does not.
+    4.  `FadeShaper` sets the player's volume from the Fade Spec formula: every 50 ms it computes `gain_dB` for the time since the scheduled alarm time and sets `player.volume` to its amplitude, on the playback thread. Steps are at most 0.05 dB apart, which is inaudible. `ExoPlayer` has no `VolumeShaper` (that API is for `MediaPlayer` and `AudioTrack`), so the app steps the volume itself. A late start begins at the right point on the curve. Once 24 s have passed, the volume is 1.0 and the stepping stops.
     5.  Holds at peak until Dismiss or until 3 minutes after the scheduled alarm time, also on the error screen. It never vibrates. It never calls `setStreamVolume`.
     6.  Requests audio focus `AUDIOFOCUS_GAIN_TRANSIENT`. During a phone call, the platform's own behaviour applies.
     7.  `onStartCommand` returns `START_REDELIVER_INTENT`, so a restarted service gets the alarm ID and scheduled time back and resumes the curve; it never restarts from the floor.
@@ -393,7 +394,7 @@ Both apps run the same steps in the same order. Every number comes from `fade_sp
 
 ### Testing approach
 
-*   **Fade.** Expected values in `spec/golden/` are computed by `tools/golden/make_golden.py` from the formula, not by the code under test. Android's `FadeShaper` points must be within ±0.5 dB of them at each second; iOS rendered files within ±1 dB per 1-second RMS window.
+*   **Fade.** Expected values in `spec/golden/` are computed by `tools/golden/make_golden.py` from the formula, not by the code under test. Android's `FadeShaper` volumes must be within ±0.5 dB of them at each second; iOS rendered files within ±1 dB per 1-second RMS window.
 *   **Import.** Each golden import case gives the expected outcome and, for accepted files, the expected trim offset (±10 ms), loudness (±0.5 LU) and first-24 s envelope (±1 dB per second). Both apps run the same cases.
 *   **Store.** Both apps decode and re-encode `spec/golden/alarm_store_v1.json` and must produce identical JSON.
 *   **Rules.** Unit tests cover next-occurrence for all DST gap and overlap cases in three time zones, the same-minute rule on every transition into `armed`, the 50-alarm limit, and one-time alarms turning off.
@@ -615,7 +616,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 | 0. Spike 0 | Files 5–7 | Every Q1–Q8 row and Android row in the Spike 0 table has a result in `spike/RESULTS.md`; this document and `PARITY.md` are updated; the author records go or no-go. |
 | 1. Shared spec | Files 1–4, 8–20, 39 | `make_golden.py` output committed; `mellow-render` renders all four bundled sounds; `swift test` passes in `tools/renderer/`; CI `spec` job green. |
 | 2. Core alarm, bundled sounds only | Files 21–28, 30–31, 33–37, 40–41 (iOS); 42–49, 51–64 (Android) | CUJ 1, 2, 6, 7, 8 pass on the device matrix; unit tests pass with the coverage gate; internal use over at least 5 real nights per platform. |
-| 3. Import pipeline | Files 29, 38 (iOS); 50 (Android); the import parts of files 36 and 60 | CUJ 3, 4, 5 pass; all golden import cases pass on both platforms. This stage can be deferred (G5) without changing Stage 2. |
+| 3. Import pipeline (**v1.1**, deferred by D3) | Files 29, 38 (iOS); 50 (Android); the import parts of files 36 and 60 | CUJ 3, 4, 5 pass; all golden import cases pass on both platforms. v1.0 skips this stage: Stage 4 follows Stage 2. |
 | 4. Parity pass and release | File 65; `PARITY.md` | Every `PARITY.md` row passes; the release gate (Non-Functional Requirements) is met. |
 
 ### Target Files to Create/Modify
@@ -829,7 +830,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 
 ##### 42. `android/settings.gradle.kts`, `android/build.gradle.kts`, `android/gradle.properties`, `android/gradle/libs.versions.toml`, Gradle wrapper (Create) — Stage 2
 *   **Type / Scope**: Build config.
-*   **Proposed Changes**: One `:app` module. Dependencies, each pinned in `libs.versions.toml`: Kotlin, Compose BOM (Material 3), `androidx.activity:activity-compose`, `androidx.core:core-ktx`, `androidx.lifecycle:lifecycle-viewmodel-compose`, `kotlinx-coroutines-android`, `kotlinx-serialization-json` (used only through hand-written serializers), and `androidx.media3:media3-exoplayer` only if Spike 0 shows `MediaPlayer` loops with a gap. Test-only: JUnit, Robolectric, Kover, `androidx.test` runner. Gradle wrapper files committed.
+*   **Proposed Changes**: One `:app` module. Dependencies, each pinned in `libs.versions.toml`: Kotlin, Compose BOM (Material 3), `androidx.activity:activity-compose`, `androidx.core:core-ktx`, `androidx.lifecycle:lifecycle-viewmodel-compose`, `kotlinx-coroutines-android`, `kotlinx-serialization-json` (used only through hand-written serializers), and `androidx.media3:media3-exoplayer` (Spike 0: `MediaPlayer` loops with a gap). Test-only: JUnit, Robolectric, Kover, `androidx.test` runner. Gradle wrapper files committed.
 
 ##### 43. `android/app/build.gradle.kts` (Create) — Stage 2
 *   **Type / Scope**: Module config.
@@ -897,7 +898,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 
 ##### 56. `android/app/src/main/java/app/mellowclock/ringing/FadeShaper.kt` (Create) — Stage 2
 *   **Type / Scope**: Fade ramp.
-*   **Proposed Changes**: `buildConfig(spec: FadeSpec, elapsedMs: Long): VolumeShaper.Configuration?` returns `null` if `elapsedMs >= 24 000` (play at volume 1.0). Otherwise it samples the Fade Spec formula at 16 evenly spaced times from `elapsedMs` to 24 000 ms (`VolumeShaper` rejects more than 16 points), converts each from dB to amplitude, rescales times to 0–1 over the remaining duration, and uses `INTERPOLATOR_TYPE_LINEAR` with duration `24 000 − elapsedMs`.
+*   **Proposed Changes**: `volumeAt(spec: FadeSpec, elapsedMs: Long): Float` returns the amplitude of `gain_dB` at `elapsedMs` (1.0 at or after 24 000 ms). `start(player, scheduledAt, clock)` posts a 50 ms repeating task on the player's looper that sets `player.volume = volumeAt(...)` and stops after 24 s; `stop()` cancels it. The clock is injected for tests.
 
 ##### 57. `android/app/src/main/java/app/mellowclock/ringing/AlarmActivity.kt` (Create) — Stage 2
 *   **Type / Scope**: Activity (Compose).
@@ -913,7 +914,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 
 ##### 60. `android/app/src/main/java/app/mellowclock/ui/*` (Create) — Stage 2 (import parts Stage 3)
 *   **Type / Scope**: Compose screens.
-*   **Proposed Changes**: `MainActivity`, `AlarmListScreen`, `AlarmEditorScreen` (saving requires notification permission), `SoundPickerSheet` (import uses `ACTION_OPEN_DOCUMENT` with `audio/*`; progress and rejection rows), `OnboardingScreen`, `SettingsScreen` (health-check warnings with buttons to `ACTION_APP_NOTIFICATION_SETTINGS`, `ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT` and `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`; diagnostics export) and `LicencesScreen`. Behaviour matches the iOS screens (files 34–38).
+*   **Proposed Changes**: `MainActivity`, `AlarmListScreen`, `AlarmEditorScreen` (saving requires notification permission), `SoundPickerSheet` (import uses `ACTION_OPEN_DOCUMENT` with `audio/*`; progress and rejection rows), `OnboardingScreen`, `SettingsScreen` (health-check warnings with buttons to `ACTION_APP_NOTIFICATION_SETTINGS`, `ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT` and `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`; diagnostics export) and `LicencesScreen`. Behaviour matches the iOS screens (files 34–38). While `AlarmService` is playing, opening the app shows a Dismiss button at the top of `AlarmListScreen`: Spike 0 showed that with notifications revoked after an alarm was set, the sound plays with nothing else on screen.
 
 ##### 61. `android/app/src/main/res/values/strings.xml` (Create) — Stage 2
 *   **Type / Scope**: Strings.
@@ -927,7 +928,7 @@ The author makes each go/no-go decision. Every file below names its stage.
     *   `SoundLibraryTest`: the four states, including a missing file reported as `absent`, not `unreadable`.
     *   `ReconcilerTest` with a fake `AlarmScheduling`: same cases as iOS.
     *   `AlarmRepositoryTest`: state transitions; `deleteSound` order and failed cancel; `deleteAlarm` cancels before removing.
-    *   `FadeShaperTest`: points within ±0.5 dB of the formula at each second; slicing at 0, 10, 23.9 and 24+ seconds elapsed.
+    *   `FadeShaperTest`: `volumeAt` within ±0.5 dB of `golden/fade_gain_v1.csv` at every 0.5 s; late starts at 0, 10, 23.9 and 24+ seconds elapsed; with a fake clock, the volume steps every 50 ms and stops at 24 s.
     *   `AlarmServiceTest` (Robolectric): unreadable retry then late start; auto-stop at scheduled time + 3 minutes; a second alarm replaces the first; `setStreamVolume` is never called (checked through a shadow `AudioManager`).
     *   `SystemEventReceiverTest`: each system event runs the Reconciler.
     *   `ImportPipelineTest` and `AudioProcessingTest`: every `spec/golden/import_cases/` case, including trim offset, loudness and envelope.

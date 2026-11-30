@@ -49,6 +49,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- Test-only: lets adb set alarms while the phone is locked. -->
+        <receiver
+            android:name=".DebugReceiver"
+            android:exported="true"
+            android:directBootAware="true" />
+
         <service
             android:name=".AlarmService"
             android:exported="false"

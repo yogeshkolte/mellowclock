@@ -37,6 +37,13 @@ struct SpikeView: View {
                         let (d, h, m) = model.nextMinute()
                         Task { await model.schedule(sound: sound, location: location, hour: h, minute: m, weekly: false, expected: d) }
                     }
+                    Button("Ring in about 6 minutes (restart test)") {
+                        let (d, h, m) = model.nextMinute(lead: 330)
+                        Task { await model.schedule(sound: sound, location: location, hour: h, minute: m, weekly: false, expected: d) }
+                    }
+                    if !model.lastAction.isEmpty {
+                        Text(model.lastAction).font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
 
                 Section("Damage the Library/Sounds copy (Q2)") {
@@ -58,8 +65,12 @@ struct SpikeView: View {
                     DatePicker("Time", selection: $time, displayedComponents: .hourAndMinute)
                     Toggle("Repeat every day (weekly)", isOn: $weekly)
                     Button("Schedule at this time") {
+                        model.record("tap: Schedule at this time")
                         let c = Calendar.current.dateComponents([.hour, .minute], from: time)
                         Task { await model.schedule(sound: sound, location: location, hour: c.hour ?? 7, minute: c.minute ?? 0, weekly: weekly, expected: nil) }
+                    }
+                    if !model.lastAction.isEmpty {
+                        Text(model.lastAction).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
 

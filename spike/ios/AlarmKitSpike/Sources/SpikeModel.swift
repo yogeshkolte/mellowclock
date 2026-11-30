@@ -33,6 +33,7 @@ final class SpikeModel {
     var authorization = "unknown"
     var alarms: [Alarm] = []
     var log: [String] = []
+    var lastAction = ""
     let soundNames: [String]
 
     private let manager = AlarmManager.shared
@@ -183,11 +184,13 @@ final class SpikeModel {
 
     // MARK: Scheduling
 
-    /// The next whole minute at least 30 s away, as hour and minute in the current time zone.
-    func nextMinute() -> (Date, Int, Int) {
+    /// The first whole minute at least `lead` seconds away (so it rings lead to lead + 60 s
+    /// after the tap), as hour and minute in the current time zone.
+    func nextMinute(lead: TimeInterval = 30) -> (Date, Int, Int) {
         let cal = Calendar.current
-        var d = cal.date(bySetting: .second, value: 0, of: Date().addingTimeInterval(90)) ?? Date()
-        if d.timeIntervalSinceNow < 30 { d = d.addingTimeInterval(60) }
+        let soon = Date().addingTimeInterval(lead)
+        let floored = cal.dateInterval(of: .minute, for: soon)?.start ?? soon
+        let d = floored < soon ? floored.addingTimeInterval(60) : floored
         let c = cal.dateComponents([.hour, .minute], from: d)
         return (d, c.hour ?? 0, c.minute ?? 0)
     }
@@ -208,9 +211,11 @@ final class SpikeModel {
         do {
             _ = try await manager.schedule(id: id, configuration: config)
             let exp = expected.map { " expected \($0.formatted(date: .abbreviated, time: .standard))" } ?? ""
+            lastAction = "Set for \(String(format: "%02d:%02d", hour, minute))" + (expected.map { " (in \(Int($0.timeIntervalSinceNow)) s)" } ?? "") + ". Lock the phone and wait."
             record("scheduled \(id.uuidString.prefix(8)) \(String(format: "%02d:%02d", hour, minute)) \(weekly ? "weekly" : "once") sound=\(soundName) from \(location.rawValue)\(exp) tz \(TimeZone.current.identifier)")
         } catch {
             record("schedule failed: \(error)")
+            lastAction = "Could not schedule: \(error)"
         }
         refresh()
     }
