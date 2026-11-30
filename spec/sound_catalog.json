@@ -1,0 +1,46 @@
+[
+  {
+    "id": "birds",
+    "displayName": "Birds",
+    "stemFile": "stems/birds_v1.wav",
+    "stemSha256": "",
+    "iosFile": "mellow_birds_v1.wav",
+    "iosSha256": "",
+    "androidRaw": "mellow_birds_v1",
+    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
+    "source": "PENDING"
+  },
+  {
+    "id": "ocean",
+    "displayName": "Ocean waves",
+    "stemFile": "stems/ocean_v1.wav",
+    "stemSha256": "",
+    "iosFile": "mellow_ocean_v1.wav",
+    "iosSha256": "",
+    "androidRaw": "mellow_ocean_v1",
+    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
+    "source": "PENDING"
+  },
+  {
+    "id": "water",
+    "displayName": "Flowing water",
+    "stemFile": "stems/water_v1.wav",
+    "stemSha256": "",
+    "iosFile": "mellow_water_v1.wav",
+    "iosSha256": "",
+    "androidRaw": "mellow_water_v1",
+    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
+    "source": "PENDING"
+  },
+  {
+    "id": "chimes",
+    "displayName": "Chimes",
+    "stemFile": "stems/chimes_v1.wav",
+    "stemSha256": "",
+    "iosFile": "mellow_chimes_v1.wav",
+    "iosSha256": "",
+    "androidRaw": "mellow_chimes_v1",
+    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
+    "source": "PENDING"
+  }
+]

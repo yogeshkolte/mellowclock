@@ -74,7 +74,7 @@ Q1–Q8 are answered by Spike 0 (Q1–Q7 on iOS, Q8 on Android). Q9 and Q10 were
 
 *   **Q1 (Spike 0): Does AlarmKit loop a 30-second custom sound until dismissed on iOS 26.1+?** Forum reports say yes from 26.1. If not, the iOS concept is revised before more work (Spike 0 table).
 *   **Q2 (Spike 0): What does AlarmKit play if the named sound file is missing, empty or damaged when the alarm fires?** If it plays the system default sound, G6 cannot be met when the file is lost while the app is not running (Risks row 1).
-*   **Q3 (Spike 0): Can an AlarmKit alarm stop itself 3 minutes after its scheduled time, and can its vibration be turned off?** If not, each becomes a known iOS exception to G3 (Risks row 4).
+*   **Q3 (Spike 0): Can an AlarmKit alarm stop itself 3 minutes after its scheduled time, and can its vibration be turned off?** If not, each becomes a known iOS exception to G3 (Risks row 4). *Partly answered:* the iOS 27.2 SDK has no option for either, so both are expected exceptions; a device run confirms what the system does by default.
 *   **Q4 (Spike 0): Can AlarmKit read a sound file before the first unlock after a reboot, and under which iOS file protection setting?** If only under `none`, alarm sound files use `none` (Risks row 10).
 *   **Q5 (Spike 0): Does AlarmKit accept a file of 29.5 s and of 30.0 s, and in which formats (LPCM `.wav`, `.caf`)?** If a length or format is rejected, the renderer uses the longest accepted length and an accepted format.
 *   **Q6 (Spike 0): Do AlarmKit alarms survive an app update, a backup restore to a new iPhone, and "Offload Unused Apps"?** If not, the Reconciler reschedules on the next launch (Risks row 2).
@@ -167,7 +167,7 @@ The iOS build-time renderer and the iOS on-device import code use the same Swift
 | `rampSeconds` (T) | 24 |
 | `floorDb` (F) | -24 |
 | `curve` | `"linear-db"`: `gain_dB(t) = F × (1 − t/T)` for 0 ≤ t ≤ T, then 0 dB. Amplitude = 10^(gain_dB / 20). |
-| `table` | `gain_dB` sampled every 0.5 s from 0 to 24 s (49 points) |
+| `table` | `gain_dB` sampled every 0.5 s from 0 to 24 s (49 points). Used by the renderer and the golden tests. Android's `FadeShaper` samples the formula at 16 points instead, because `VolumeShaper` takes at most 16. |
 | `clipSeconds` | 29.5 (the iOS alarm file length and the Android stem length; see Q5 and decision D1) |
 | `iosStartFadeMs` | 10 (avoids a click at the start of each loop) |
 | `iosEndReleaseMs` | 1000 (dips toward the floor at the end so the loop sounds like a dip, not a cut; decision D1) |
@@ -295,8 +295,8 @@ Each app keeps the last 500 events in `events.jsonl`, one JSON object per line: 
 *   **AlarmScheduler** wraps `AlarmManager.shared`. It:
     *   requests AlarmKit authorization once, during onboarding;
     *   schedules each `armed` alarm with a relative schedule: no recurrence for one-time alarms, weekly recurrence on its days for repeating alarms;
-    *   sets the alert sound to the file name and a Stop button only (no secondary or snooze button);
-    *   sets the 3-minute auto-stop and turns vibration off if AlarmKit offers these options (Q3);
+    *   sets the alert sound to the file name and uses the iOS 26.1 `Alert(title:)` initializer with no secondary button; the system draws the Stop button itself (the `stopButton` initializer is deprecated in 26.1);
+    *   does not set an auto-stop time or vibration: the AlarmKit SDK has no option for either (Spike 0 SDK check, Q3; device confirmation pending), so both are expected iOS exceptions to G3;
     *   uses the app's alarm `id` as the AlarmKit alarm ID, so the store and AlarmKit match one-to-one.
 
     If `schedule()` throws, the alarm stays `armed`, a `scheduleFailed` event is logged, the alarm list shows "Morning alarm could not be set. MellowClock will try again.", and the next Reconciler pass retries.
@@ -345,7 +345,7 @@ Each app keeps the last 500 events in `events.jsonl`, one JSON object per line: 
     1.  Calls `startForeground` with the foreground service type and an alarm notification (`CATEGORY_ALARM`, full-screen intent, ongoing, channel with no sound and no vibration).
     2.  Runs the sound check. If the sound is `absent` or `invalid`, it marks the alarm `blocked`, shows the error on the alarm screen and plays no sound. If it is `unreadable`, it retries once a second; when it becomes readable, playback starts at the right point on the curve.
     3.  Plays the stem with a looping `MediaPlayer` (`USAGE_ALARM`, `CONTENT_TYPE_SONIFICATION`).
-    4.  `FadeShaper` builds a `VolumeShaper` from the Fade Spec table: the points not yet reached are converted from dB to amplitude, their times rescaled to 0–1, the duration set to 24 s minus the time since the scheduled alarm time, with `INTERPOLATOR_TYPE_LINEAR`. If 24 s or more have passed, the player starts at volume 1.0.
+    4.  `FadeShaper` builds a `VolumeShaper` from the Fade Spec curve. `VolumeShaper` accepts at most 16 points (found in Spike 0), so it samples the curve at 16 points spread evenly over the part of the ramp not yet reached (one every 1.6 s for an on-time start); each point is exact in dB, and linear amplitude between them stays within 0.1 dB of the curve. The points are converted from dB to amplitude, their times rescaled to 0–1, the duration set to 24 s minus the time since the scheduled alarm time, with `INTERPOLATOR_TYPE_LINEAR`. If 24 s or more have passed, the player starts at volume 1.0.
     5.  Holds at peak until Dismiss or until 3 minutes after the scheduled alarm time, also on the error screen. It never vibrates. It never calls `setStreamVolume`.
     6.  Requests audio focus `AUDIOFOCUS_GAIN_TRANSIENT`. During a phone call, the platform's own behaviour applies.
     7.  `onStartCommand` returns `START_REDELIVER_INTENT`, so a restarted service gets the alarm ID and scheduled time back and resumes the curve; it never restarts from the floor.
@@ -602,7 +602,7 @@ Each row is either accepted or handled by a part of this design. No row adds a n
 
 ### Prerequisites (author supplies before Stage 1)
 
-*   Four source recordings (birds, ocean waves, flowing water, chimes), each at least 60 seconds, with a licence that allows bundling in a free app. The licence text goes in `spec/sound_catalog.json`.
+*   Four source recordings (birds, ocean waves, flowing water, chimes), each at least 60 seconds, with a licence that allows bundling in a free app. The licence text goes in `spec/sound_catalog.json`. Requirements, licence options and steps: `spec/SOUND_SOURCES.md`.
 *   An Apple Developer account and a Google Play developer account.
 *   Bundle ID / application ID. This plan uses `app.mellowclock.ios` and `app.mellowclock.android` as placeholders. Replace them in one place each (`ios/Config/Base.xcconfig`, `android/app/build.gradle.kts`).
 
@@ -672,7 +672,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 
 ##### 8. `spec/fade_spec_v1.json` (Create)
 *   **Type / Scope**: Shared data.
-*   **Proposed Changes**: Every key in the Fade Spec table (Technical Plan), with the 49-point `table` array. This is the only place these numbers live.
+*   **Proposed Changes**: Every key in the Fade Spec table (Technical Plan), with the 49-point `table` array. This is the only place these numbers live. Stage 1 added two keys so no number lives in code: `androidShaperPoints` (16, the `VolumeShaper` limit) and `maxDecodeSeconds` (300, import step 3).
 
 ##### 9. `spec/sound_catalog.json` (Create)
 *   **Type / Scope**: Shared data.
@@ -690,7 +690,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 *   **Type / Scope**: Test vectors, generated by file 13.
 *   **Proposed Changes**:
     *   `envelope_<sound>_v1.csv`: expected 1-second RMS envelope (dB) of each rendered iOS file, computed by applying the formula to the stem.
-    *   `import_cases/<case>/input.<ext>` and `expected.json` `{ "outcome": "accepted" | "<rejection code>", "trimOffsetMs"?, "loudnessLufs"?, "envelopeDb"?: [25 numbers] }`. Cases: silent, 2 s clip, MP3 with 1 s leading silence, mono, stereo, over-loud, corrupt header, over-50 MB (generated at test time), DRM-protected sample (iOS only, marked `skipOnAndroid`).
+    *   `import_cases/<case>/input.<ext>` and `expected.json` `{ "outcome": "accepted" | "<rejection code>", "trimOffsetMs"?, "loudnessLufs"?, "envelopeDb"?: [25 numbers], "envelopeDbAndroid"?: [25 numbers] }`. Envelopes are 1 s RMS in dB relative to the hold level (25 s to the end release), so they do not depend on the input's loudness; Android output has no fade, so its envelope is flat. Also `fade_gain_v1.csv` (the table) and `android_shaper_v1.csv` (the 16 `FadeShaper` points). Cases: silent, 2 s clip, MP3 with 1 s leading silence, mono, stereo, over-loud, corrupt header, over-50 MB (generated at test time), DRM-protected sample (iOS only, marked `skipOnAndroid`).
 
 ##### 13. `tools/golden/make_golden.py` (Create)
 *   **Type / Scope**: Python 3 script, standard library only (`wave`, `math`, `json`).
@@ -714,7 +714,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 
 ##### 18. `tools/renderer/Sources/FadeKit/AudioProcessing.swift` (Create)
 *   **Type / Scope**: Swift library.
-*   **Proposed Changes**: Pure functions on mono `Float` buffers, one per import step 4–10: `downmixToMono(_:)`, `resample(_:from:to:)`, `trimLeadingSilence(_:thresholdDbfs:) -> (buffer, offsetSamples)`, `isSilent(_:thresholdDbfs:)`, `excerpt(_:seconds:crossfadeMs:)`, `measureLoudnessLUFS(_:)` (ITU-R BS.1770 integrated), `normalise(_:spec:)`, `makeLoopable(_:crossfadeMs:)`, `applyFade(_:spec:)`. No file I/O, so they are unit-testable.
+*   **Proposed Changes**: Stage 1 also added `ImportPipeline.swift` (steps 4–10 in order, and `ImportRejection`), `Importer` (steps 1–12, file to file) and `Renderer.swift` (stem to iOS file). Pure functions on mono `Float` buffers, one per import step 4–10: `downmixToMono(_:)`, `resample(_:from:to:)`, `trimLeadingSilence(_:thresholdDbfs:) -> (buffer, offsetSamples)`, `isSilent(_:thresholdDbfs:)`, `excerpt(_:seconds:crossfadeMs:)`, `measureLoudnessLUFS(_:)` (ITU-R BS.1770 integrated), `normalise(_:spec:)`, `makeLoopable(_:crossfadeMs:)`, `applyFade(_:spec:)`. No file I/O, so they are unit-testable.
 
 ##### 19. `tools/renderer/Sources/FadeKit/WavIO.swift` (Create)
 *   **Type / Scope**: Swift library.
@@ -771,7 +771,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 *   **Type / Scope**: AlarmKit adapter, behind an `AlarmScheduling` protocol so tests can use a fake.
 *   **Proposed Changes**:
     *   `requestAuthorization()` and `authorizationState`.
-    *   `schedule(_:)` builds a relative schedule (`repeats: .never` for one-time alarms, `.weekly(days)` for repeating ones) at the alarm's hour and minute; an alert presentation with the label (or "Alarm") as title and a Stop button only, using the initializer Spike 0 confirms; `MellowAlarmMetadata` (an empty `AlarmMetadata` type); the sound name from `SoundLibrary`; the 3-minute auto-stop and vibration off if Q3 allows. It returns the `nextFireAt` the app computed.
+    *   `schedule(_:)` builds a relative schedule (`repeats: .never` for one-time alarms, `.weekly(days)` for repeating ones) at the alarm's hour and minute; an alert presentation `Alert(title:)` (iOS 26.1) with the label (or "Alarm") as title and no secondary button, so only the system Stop button shows; `MellowAlarmMetadata` (an empty `AlarmMetadata` type); the sound name from `SoundLibrary`. No auto-stop or vibration setting: the SDK has none (Q3). It returns the `nextFireAt` the app computed.
     *   `cancel(id:)`.
     *   `scheduledIDs()` reads `AlarmManager.shared.alarms`.
 
@@ -897,7 +897,7 @@ The author makes each go/no-go decision. Every file below names its stage.
 
 ##### 56. `android/app/src/main/java/app/mellowclock/ringing/FadeShaper.kt` (Create) — Stage 2
 *   **Type / Scope**: Fade ramp.
-*   **Proposed Changes**: `buildConfig(spec: FadeSpec, elapsedMs: Long): VolumeShaper.Configuration?` returns `null` if `elapsedMs >= 24 000` (play at volume 1.0). Otherwise it takes the table points after `elapsedMs`, converts each from dB to amplitude, rescales times to 0–1 over the remaining duration, and uses `INTERPOLATOR_TYPE_LINEAR` with duration `24 000 − elapsedMs`.
+*   **Proposed Changes**: `buildConfig(spec: FadeSpec, elapsedMs: Long): VolumeShaper.Configuration?` returns `null` if `elapsedMs >= 24 000` (play at volume 1.0). Otherwise it samples the Fade Spec formula at 16 evenly spaced times from `elapsedMs` to 24 000 ms (`VolumeShaper` rejects more than 16 points), converts each from dB to amplitude, rescales times to 0–1 over the remaining duration, and uses `INTERPOLATOR_TYPE_LINEAR` with duration `24 000 − elapsedMs`.
 
 ##### 57. `android/app/src/main/java/app/mellowclock/ringing/AlarmActivity.kt` (Create) — Stage 2
 *   **Type / Scope**: Activity (Compose).

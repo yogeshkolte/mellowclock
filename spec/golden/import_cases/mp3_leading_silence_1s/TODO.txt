@@ -1,0 +1,1 @@
+Add input.mp3: 40 s of a 1 kHz tone after 1 s of silence. Expected: accepted, trimOffsetMs 1000 (+- encoder delay, so +-50 ms).

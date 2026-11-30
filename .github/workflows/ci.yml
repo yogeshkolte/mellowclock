@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Golden files match the formula
+        run: python3 -I tools/golden/make_golden.py --check
+      - name: Spec JSON is valid
+        run: for f in spec/*.json spec/golden/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - name: Shipped sounds still present
+        run: tools/check_shipped_sounds.sh
+
+  renderer:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: FadeKit tests
+        working-directory: tools/renderer
+        run: swift test --enable-code-coverage
+      - name: Rendered iOS sounds match the stems
+        run: |
+          swift build -c release --package-path tools/renderer
+          "$(swift build -c release --package-path tools/renderer --show-bin-path)/mellow-render" \
+            --spec spec/fade_spec_v1.json --catalog spec/sound_catalog.json \
+            --out ios/MellowClock/Resources/Sounds --check
+
+  # Stage 2 adds the `ios` job (xcodebuild test, analyze, xccov 90% gate) and the
+  # `android` job (./gradlew lint testDebugUnitTest koverVerify, then
+  # connectedDebugAndroidTest on an API 33 emulator) when ios/ and android/ exist.

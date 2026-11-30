@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+.swiftpm/
+.build/
+
+# Gradle / Android Studio (build/ holds the generated Android res/raw copies)
+.gradle/
+build/
+.idea/
+local.properties
+*.iml
+
+# Python
+__pycache__/
+
+# Committed on purpose, never ignore:
+#   ios/MellowClock/Resources/Sounds/*.wav   (rendered iOS alarm files)
+#   spec/**                                  (the shared contract)
