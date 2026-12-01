@@ -35,7 +35,7 @@ struct SoundLibrary: Sendable {
     /// Where imported files are: `Library/Sounds`.
     let importedDir: URL
 
-    static let defaultSoundId = "birds"
+    static let defaultSoundId = "chimes"
 
     static func main() -> SoundLibrary {
         let catalogURL = Bundle.main.url(forResource: "sound_catalog", withExtension: "json")

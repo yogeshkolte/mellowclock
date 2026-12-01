@@ -158,7 +158,7 @@ def main():
     makers = {"birds": birds, "ocean": ocean, "water": water, "chimes": chimes,
               # The other bundled sounds reuse the four synths; the seed (from the ID) makes each one different.
               "songbirds": birds, "woodland": birds, "beach": ocean, "brook": water,
-              "bamboo": chimes, "daybreak": birds, "melody": chimes}
+              "melody": chimes}
     catalog = json.load(open(CATALOG))
     for e in catalog:
         rng = random.Random("mellowclock-placeholder-" + e["id"])

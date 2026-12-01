@@ -1,6 +1,6 @@
 # Sourcing the bundled sounds
 
-> **Current state (2026-12-01):** the real sounds are 11 ElevenLabs files kept private in the author's Google Drive and listed in `spec/release_sounds.json`; `tools/release/release_build.py` swaps them in for store builds. The repo holds placeholders only. The guidance below still applies to any new sound.
+> **Current state (2026-12-01):** the real sounds are 9 ElevenLabs files kept private in the author's Google Drive and listed in `spec/release_sounds.json`; `tools/release/release_build.py` swaps them in for store builds. The repo holds placeholders only. The guidance below still applies to any new sound.
 
 Stage 1 is finished once the four stems exist: `birds`, `ocean`, `water`, `chimes`. This file says what each recording must be, where to get one, and how to record its licence. Nothing has been downloaded or chosen yet.
 

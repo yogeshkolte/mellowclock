@@ -51,7 +51,7 @@ class SoundLibraryTest {
     @Test fun catalogParsesTheBundledList() {
         val list = app.mellowclock.sounds.BundledSound.parseCatalog(File(T.specDir, "sound_catalog.json").readText())
         assertEquals(
-            listOf("birds", "songbirds", "woodland", "ocean", "beach", "water", "brook", "chimes", "bamboo", "daybreak", "melody"),
+            listOf("birds", "songbirds", "woodland", "ocean", "beach", "water", "brook", "chimes", "melody"),
             list.map { it.id },
         )
     }

@@ -88,28 +88,6 @@
     "source": "PLACEHOLDER"
   },
   {
-    "id": "bamboo",
-    "displayName": "Bamboo chimes",
-    "stemFile": "stems/bamboo_v1.wav",
-    "stemSha256": "1bbc0a8a91ec6809cd4639922d9c9f590003d4f80fac187c2c50095072deb339",
-    "iosFile": "mellow_bamboo_v1.wav",
-    "iosSha256": "6a768515d5c7ad7582582fa4afcc9799d23d716af55ebc6c6ded83985976f579",
-    "androidRaw": "mellow_bamboo_v1",
-    "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
-    "source": "PLACEHOLDER"
-  },
-  {
-    "id": "daybreak",
-    "displayName": "Daybreak",
-    "stemFile": "stems/daybreak_v1.wav",
-    "stemSha256": "eec799304513e5224f3c2790c4cda80a4c44b7eb3062fa073b0a89d80af22b69",
-    "iosFile": "mellow_daybreak_v1.wav",
-    "iosSha256": "3ba0d85f3f6ceb0b8e7750acd8278be6ecb6108f9bd16f8a7f7b63ebf3417ce8",
-    "androidRaw": "mellow_daybreak_v1",
-    "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
-    "source": "PLACEHOLDER"
-  },
-  {
     "id": "melody",
     "displayName": "Soft melody",
     "stemFile": "stems/melody_v1.wav",

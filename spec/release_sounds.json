@@ -59,20 +59,6 @@
       "source": "ElevenLabs Sound Effects v3"
     },
     {
-      "id": "bamboo",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Soft bamboo and_2026-12-01T15_03_47.mp3",
-      "sourceSha256": "cf06895f9443632a1d9a509b01d1c97ae616b5e79068620259748423134f25ae",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
-    },
-    {
-      "id": "daybreak",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Waking up to de_2026-12-01T15_04_45.mp3",
-      "sourceSha256": "9f6e46ed2c4439b92fc83f61fdd5b499524439cc3969bc330b91d61378b277bb",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
-    },
-    {
       "id": "melody",
       "sourceFile": "ElevenLabs_audio_composition_2026-12-01T15_05_55.mp3",
       "sourceSha256": "f04a40fdbd69690746ccf36e3d8e72d1ae9efe01fcf6512b5d84ada9fea54b37",

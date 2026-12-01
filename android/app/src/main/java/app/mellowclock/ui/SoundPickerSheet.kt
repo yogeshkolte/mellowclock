@@ -92,8 +92,6 @@ private fun SoundRow(sound: BundledSound, isSelected: Boolean, isPlaying: Boolea
         "woodland" -> stringResource(R.string.sub_woodland)
         "beach" -> stringResource(R.string.sub_beach)
         "brook" -> stringResource(R.string.sub_brook)
-        "bamboo" -> stringResource(R.string.sub_bamboo)
-        "daybreak" -> stringResource(R.string.sub_daybreak)
         "melody" -> stringResource(R.string.sub_melody)
         else -> ""
     }

@@ -14,12 +14,12 @@ struct SoundPickerView: View {
         "birds": "Morning songbirds", "songbirds": "Birdsong at first light", "woodland": "Birds in a distant wood",
         "ocean": "Slow waves on a beach", "beach": "A calm tropical shore",
         "water": "Stream over stones", "brook": "A brook through the forest",
-        "chimes": "Soft wind chimes", "bamboo": "Hollow bamboo chimes",
-        "daybreak": "A quiet morning that slowly builds", "melody": "A gentle tune",
+        "chimes": "Soft wind chimes",
+        "melody": "A gentle tune",
     ]
     private static let icons = [
         "birds": "bird", "songbirds": "bird", "woodland": "tree", "ocean": "water.waves", "beach": "beach.umbrella",
-        "water": "drop", "brook": "leaf", "chimes": "bell", "bamboo": "wind", "daybreak": "sunrise", "melody": "music.note",
+        "water": "drop", "brook": "leaf", "chimes": "bell", "melody": "music.note",
     ]
 
     var body: some View {
