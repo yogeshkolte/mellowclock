@@ -23,14 +23,14 @@ import java.util.Locale
 /** Colour tokens from the MellowClock design system ("Still water": calm teal with a soft sky-blue accent), the same as iOS. */
 private val Dark = darkColorScheme(
     primary = Color(0xFF8FD0CF), onPrimary = Color(0xFF003738),
-    primaryContainer = Color(0xFF1A4F51), onPrimaryContainer = Color(0xFFBFE4E3),
-    secondary = Color(0xFFB0CCCD), secondaryContainer = Color(0xFF324B4D), onSecondaryContainer = Color(0xFFCCE8E9),
+    primaryContainer = Color(0xFF1F5558), onPrimaryContainer = Color(0xFFBFE4E3),
+    secondary = Color(0xFFB0CCCD), secondaryContainer = Color(0xFF345053), onSecondaryContainer = Color(0xFFCCE8E9),
     tertiary = Color(0xFFAEC6F5), tertiaryContainer = Color(0xFF2F4775), onTertiaryContainer = Color(0xFFD6E3FF),
     error = Color(0xFFFFB4AB), errorContainer = Color(0xFF93000A), onErrorContainer = Color(0xFFFFDAD6),
-    surface = Color(0xFF0F1819), background = Color(0xFF0F1819), onSurface = Color(0xFFDDE8E8), onBackground = Color(0xFFDDE8E8),
-    surfaceContainerLow = Color(0xFF172021), surfaceContainerHigh = Color(0xFF212B2C),
-    surfaceContainerHighest = Color(0xFF2C3637), onSurfaceVariant = Color(0xFFBEC8C8),
-    outline = Color(0xFF889393), outlineVariant = Color(0xFF3F4949),
+    surface = Color(0xFF14272A), background = Color(0xFF14272A), onSurface = Color(0xFFDDE8E8), onBackground = Color(0xFFDDE8E8),
+    surfaceContainerLow = Color(0xFF1C3235), surfaceContainerHigh = Color(0xFF243A3D),
+    surfaceContainerHighest = Color(0xFF2E4447), onSurfaceVariant = Color(0xFFBEC8C8),
+    outline = Color(0xFF8A9A9B), outlineVariant = Color(0xFF3E5355),
 )
 
 private val Light = lightColorScheme(
