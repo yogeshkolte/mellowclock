@@ -46,7 +46,7 @@ class AlarmFlowTest {
         while (!check() && System.currentTimeMillis() < end) Thread.sleep(250)
     }
 
-    @Test fun alarmRingsAndDismissTurnsOneTimeAlarmOff() = runBlocking {
+    @Test fun alarmRingsAndDismissTurnsOneTimeAlarmOff() = runBlocking<Unit> {
         val a = nextMinuteAlarm("birds")
         assertEquals(AlarmRepository.Result.Done, graph.repository.save(a))
         waitFor(130_000) { RingingState.current.value != null }
@@ -59,7 +59,7 @@ class AlarmFlowTest {
         assertEquals(AlarmState.UserOff, graph.store.current.alarm(a.id)!!.state)
     }
 
-    @Test fun missingSoundAtRingTimeShowsTheErrorWithNoSound() = runBlocking {
+    @Test fun missingSoundAtRingTimeShowsTheErrorWithNoSound() = runBlocking<Unit> {
         val a = nextMinuteAlarm("birds")
         assertEquals(AlarmRepository.Result.Done, graph.repository.save(a))
         // Swap the sound for one that doesn't exist, without a Reconciler pass.

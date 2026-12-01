@@ -14,9 +14,9 @@
     "id": "ocean",
     "displayName": "Ocean waves",
     "stemFile": "stems/ocean_v1.wav",
-    "stemSha256": "6b166262d7a27e1b93a5fbad8e6fb5344464927371f8f3805123d2bdf955a4ae",
+    "stemSha256": "1803ee4f8f9e0ee9f3aba37fb63b7ff0c77951b0ac96772f59eb84b8849a0637",
     "iosFile": "mellow_ocean_v1.wav",
-    "iosSha256": "c987d4cf3f3ab6301f2ed8842df21fdffe9c714a90d6de2a7cf4d39fbb3e0e5b",
+    "iosSha256": "81f7df504a8f9a288369093ca06097719bba28c9cf960329f09c92f3ee7fdb23",
     "androidRaw": "mellow_ocean_v1",
     "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
     "source": "PLACEHOLDER"

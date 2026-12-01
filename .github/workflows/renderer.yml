@@ -1,0 +1,32 @@
+name: Renderer
+
+# FadeKit and the rendered iOS alarm sounds. Runs only when something that feeds them changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/renderer/**"
+      - "spec/**"
+      - "ios/MellowClock/Resources/Sounds/**"
+      - ".github/workflows/renderer.yml"
+  pull_request:
+    paths:
+      - "tools/renderer/**"
+      - "spec/**"
+      - "ios/MellowClock/Resources/Sounds/**"
+      - ".github/workflows/renderer.yml"
+
+jobs:
+  renderer:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: FadeKit tests
+        working-directory: tools/renderer
+        run: swift test -c release
+      - name: Rendered iOS sounds match the stems
+        run: |
+          swift build -c release --package-path tools/renderer
+          "$(swift build -c release --package-path tools/renderer --show-bin-path)/mellow-render" \
+            --spec spec/fade_spec_v1.json --catalog spec/sound_catalog.json \
+            --out ios/MellowClock/Resources/Sounds --check

@@ -111,7 +111,7 @@ def ocean(rng):
         out = []
         for i in range(c):
             swell = (0.5 - 0.5 * math.cos(TAU * (i % N) / period)) ** 2
-            out.append(rumble[i] * 6.0 * (0.4 + 0.6 * swell) + hiss[i] * 0.35 * (0.1 + 0.9 * swell))
+            out.append(rumble[i] * 3.0 * (0.4 + 0.6 * swell) + hiss[i] * 0.35 * (0.1 + 0.9 * swell))
         return out
     return loop_noise(make)
 

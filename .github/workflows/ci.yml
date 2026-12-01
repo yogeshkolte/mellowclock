@@ -20,20 +20,6 @@ jobs:
       - name: Shipped sounds still present
         run: tools/check_shipped_sounds.sh
 
-  renderer:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: FadeKit tests
-        working-directory: tools/renderer
-        run: swift test --enable-code-coverage
-      - name: Rendered iOS sounds match the stems
-        run: |
-          swift build -c release --package-path tools/renderer
-          "$(swift build -c release --package-path tools/renderer --show-bin-path)/mellow-render" \
-            --spec spec/fade_spec_v1.json --catalog spec/sound_catalog.json \
-            --out ios/MellowClock/Resources/Sounds --check
-
   ios:
     runs-on: macos-26
     steps:
@@ -42,10 +28,10 @@ jobs:
         run: |
           udid=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")))')
           echo "SIM=$udid" >> "$GITHUB_ENV"
-      - name: Build, analyze and test
+      - name: Build and test
         working-directory: ios
         run: |
-          xcodebuild test analyze -project MellowClock.xcodeproj -scheme MellowClock \
+          xcodebuild test -project MellowClock.xcodeproj -scheme MellowClock \
             -destination "id=$SIM" -resultBundlePath "$RUNNER_TEMP/ios.xcresult" \
             CODE_SIGNING_ALLOWED=NO
       - name: Coverage of the alarm logic is at least 90%

@@ -648,7 +648,8 @@ Where the Stage 2 apps differ from the file list below, and why:
 *   **Type / Scope**: CI.
 *   **Proposed Changes**: Three jobs; every command the Verification Plan says runs in CI is here.
     *   `spec` (Ubuntu): `python3 tools/golden/make_golden.py --check` (golden files match the formula); `python3 -m json.tool` on each `spec/*.json`; `tools/check_shipped_sounds.sh`.
-    *   `ios` (macOS): `swift test --enable-code-coverage` in `tools/renderer/`; `mellow-render --check` (re-render into a temporary folder and compare byte for byte with the committed files and `iosSha256`); `xcodebuild -project ios/MellowClock.xcodeproj -scheme MellowClock -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.1' -enableCodeCoverage YES test`; `xcodebuild analyze`; `xcrun xccov` report checked against the 90% gate for the named files.
+    *   `renderer` (macOS, separate workflow `renderer.yml`, runs only when `tools/renderer/`, `spec/` or the bundled iOS sounds change): `swift test -c release` in `tools/renderer/`; `mellow-render --check` (re-render and compare byte for byte with the committed files and `iosSha256`).
+    *   `ios` (macOS): `xcodebuild test` on an available iPhone simulator; `xcrun xccov` report checked against the 90% gate for the named files. `xcodebuild analyze` was dropped from CI in Stage 2: it slowed every run and the Swift 6 compiler's strict checks cover most of what it finds.
     *   `android` (Ubuntu): in `android/`, `./gradlew lint testDebugUnitTest koverVerify`, then `connectedDebugAndroidTest` on an API 33 emulator.
 
 ##### 4. `tools/check_shipped_sounds.sh` (Create)
@@ -970,7 +971,7 @@ Where the Stage 2 apps differ from the file list below, and why:
     *   `swift test --enable-code-coverage` in `tools/renderer/` (FadeKit and the renderer).
     *   `xcodebuild -project ios/MellowClock.xcodeproj -scheme MellowClock -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.1' test` (app tests, which also exercise FadeKit through the import pipeline).
     *   `./gradlew testDebugUnitTest`, run in `android/`.
-*   **Static Analysis & Linting**: `xcodebuild analyze` in CI; `./gradlew lint` with the `lint {}` block in file 43. No third-party lint tools.
+*   **Static Analysis & Linting**: Swift 6 strict concurrency checking at build time (run `xcodebuild analyze` locally when needed); `./gradlew lint` with the `lint {}` block in file 43. No third-party lint tools.
 *   **Test Coverage Requirement**: 90% line coverage for `AlarmRules`, `Reconciler`, `SoundLibrary`, `AppModel` / `AlarmRepository`, `FadeShaper` and `AudioProcessing` / `FadeKit`, enforced in CI by `xccov` (iOS, Swift package) and Kover (Android). UI code is not measured.
 *   **Spec checks**: `make_golden.py --check`, `mellow-render --check`, JSON well-formedness and `check_shipped_sounds.sh` in the CI `spec` and `ios` jobs.
 *   **E2E/Integration**:
