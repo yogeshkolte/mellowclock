@@ -20,29 +20,29 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Colour tokens from the MellowClock design system (cool dusk palette), the same as iOS. */
+/** Colour tokens from the MellowClock design system ("Still water": calm teal with a soft sky-blue accent), the same as iOS. */
 private val Dark = darkColorScheme(
-    primary = Color(0xFFB9C3FF), onPrimary = Color(0xFF1F2A60),
-    primaryContainer = Color(0xFF364178), onPrimaryContainer = Color(0xFFDDE1FF),
-    secondary = Color(0xFFC3C5DD), secondaryContainer = Color(0xFF434659), onSecondaryContainer = Color(0xFFDFE1F9),
-    tertiary = Color(0xFFF2B8A0), tertiaryContainer = Color(0xFF653D2B), onTertiaryContainer = Color(0xFFFFDBCC),
+    primary = Color(0xFF8FD0CF), onPrimary = Color(0xFF003738),
+    primaryContainer = Color(0xFF1A4F51), onPrimaryContainer = Color(0xFFBFE4E3),
+    secondary = Color(0xFFB0CCCD), secondaryContainer = Color(0xFF324B4D), onSecondaryContainer = Color(0xFFCCE8E9),
+    tertiary = Color(0xFFAEC6F5), tertiaryContainer = Color(0xFF2F4775), onTertiaryContainer = Color(0xFFD6E3FF),
     error = Color(0xFFFFB4AB), errorContainer = Color(0xFF93000A), onErrorContainer = Color(0xFFFFDAD6),
-    surface = Color(0xFF111318), background = Color(0xFF111318), onSurface = Color(0xFFE2E2E9), onBackground = Color(0xFFE2E2E9),
-    surfaceContainerLow = Color(0xFF1A1B21), surfaceContainerHigh = Color(0xFF282A2F),
-    surfaceContainerHighest = Color(0xFF33353A), onSurfaceVariant = Color(0xFFC5C6D0),
-    outline = Color(0xFF8F909A), outlineVariant = Color(0xFF45464F),
+    surface = Color(0xFF0F1819), background = Color(0xFF0F1819), onSurface = Color(0xFFDDE8E8), onBackground = Color(0xFFDDE8E8),
+    surfaceContainerLow = Color(0xFF172021), surfaceContainerHigh = Color(0xFF212B2C),
+    surfaceContainerHighest = Color(0xFF2C3637), onSurfaceVariant = Color(0xFFBEC8C8),
+    outline = Color(0xFF889393), outlineVariant = Color(0xFF3F4949),
 )
 
 private val Light = lightColorScheme(
-    primary = Color(0xFF4D5A92), onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFDDE1FF), onPrimaryContainer = Color(0xFF071453),
-    secondary = Color(0xFF5B5D72), secondaryContainer = Color(0xFFE0E1F9), onSecondaryContainer = Color(0xFF181A2C),
-    tertiary = Color(0xFF8A4F38), tertiaryContainer = Color(0xFFFFDBCC), onTertiaryContainer = Color(0xFF351000),
+    primary = Color(0xFF2F6F72), onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFBFE4E3), onPrimaryContainer = Color(0xFF002022),
+    secondary = Color(0xFF4A6365), secondaryContainer = Color(0xFFCCE8E9), onSecondaryContainer = Color(0xFF051F21),
+    tertiary = Color(0xFF4A6592), tertiaryContainer = Color(0xFFD6E3FF), onTertiaryContainer = Color(0xFF0A1D3F),
     error = Color(0xFFBA1A1A), errorContainer = Color(0xFFFFDAD6), onErrorContainer = Color(0xFF410002),
-    surface = Color(0xFFFAF8FF), background = Color(0xFFFAF8FF), onSurface = Color(0xFF1A1B21), onBackground = Color(0xFF1A1B21),
-    surfaceContainerLow = Color(0xFFF4F3FA), surfaceContainerHigh = Color(0xFFE8E7EF),
-    surfaceContainerHighest = Color(0xFFE2E2E9), onSurfaceVariant = Color(0xFF45464F),
-    outline = Color(0xFF767680), outlineVariant = Color(0xFFC6C6D0),
+    surface = Color(0xFFF5F9F9), background = Color(0xFFF5F9F9), onSurface = Color(0xFF172324), onBackground = Color(0xFF172324),
+    surfaceContainerLow = Color(0xFFEEF4F4), surfaceContainerHigh = Color(0xFFE3EAEA),
+    surfaceContainerHighest = Color(0xFFDDE4E4), onSurfaceVariant = Color(0xFF3F4949),
+    outline = Color(0xFF6F7979), outlineVariant = Color(0xFFBEC8C8),
 )
 
 /** The clock sizes from the design system; the rest is the Material 3 type scale (Roboto). */

@@ -1,29 +1,29 @@
 import SwiftUI
 import UIKit
 
-/// Colour tokens from the MellowClock design system (cool dusk palette), dark and light.
+/// Colour tokens from the MellowClock design system ("Still water": calm teal with a soft sky-blue accent), dark and light.
 enum Palette {
-    static let primary = dynamic(0xb9c3ff, 0x4d5a92)
-    static let onPrimary = dynamic(0x1f2a60, 0xffffff)
-    static let primaryContainer = dynamic(0x364178, 0xdde1ff)
-    static let onPrimaryContainer = dynamic(0xdde1ff, 0x071453)
-    static let secondary = dynamic(0xc3c5dd, 0x5b5d72)
-    static let secondaryContainer = dynamic(0x434659, 0xe0e1f9)
-    static let onSecondaryContainer = dynamic(0xdfe1f9, 0x181a2c)
-    static let tertiary = dynamic(0xf2b8a0, 0x8a4f38)
-    static let tertiaryContainer = dynamic(0x653d2b, 0xffdbcc)
-    static let onTertiaryContainer = dynamic(0xffdbcc, 0x351000)
+    static let primary = dynamic(0x8fd0cf, 0x2f6f72)
+    static let onPrimary = dynamic(0x003738, 0xffffff)
+    static let primaryContainer = dynamic(0x1a4f51, 0xbfe4e3)
+    static let onPrimaryContainer = dynamic(0xbfe4e3, 0x002022)
+    static let secondary = dynamic(0xb0cccd, 0x4a6365)
+    static let secondaryContainer = dynamic(0x324b4d, 0xcce8e9)
+    static let onSecondaryContainer = dynamic(0xcce8e9, 0x051f21)
+    static let tertiary = dynamic(0xaec6f5, 0x4a6592)
+    static let tertiaryContainer = dynamic(0x2f4775, 0xd6e3ff)
+    static let onTertiaryContainer = dynamic(0xd6e3ff, 0x0a1d3f)
     static let error = dynamic(0xffb4ab, 0xba1a1a)
     static let errorContainer = dynamic(0x93000a, 0xffdad6)
     static let onErrorContainer = dynamic(0xffdad6, 0x410002)
-    static let surface = dynamic(0x111318, 0xfaf8ff)
-    static let surfaceLow = dynamic(0x1a1b21, 0xf4f3fa)
-    static let surfaceHigh = dynamic(0x282a2f, 0xe8e7ef)
-    static let surfaceHighest = dynamic(0x33353a, 0xe2e2e9)
-    static let onSurface = dynamic(0xe2e2e9, 0x1a1b21)
-    static let onSurfaceVariant = dynamic(0xc5c6d0, 0x45464f)
-    static let outline = dynamic(0x8f909a, 0x767680)
-    static let outlineVariant = dynamic(0x45464f, 0xc6c6d0)
+    static let surface = dynamic(0x0f1819, 0xf5f9f9)
+    static let surfaceLow = dynamic(0x172021, 0xeef4f4)
+    static let surfaceHigh = dynamic(0x212b2c, 0xe3eaea)
+    static let surfaceHighest = dynamic(0x2c3637, 0xdde4e4)
+    static let onSurface = dynamic(0xdde8e8, 0x172324)
+    static let onSurfaceVariant = dynamic(0xbec8c8, 0x3f4949)
+    static let outline = dynamic(0x889393, 0x6f7979)
+    static let outlineVariant = dynamic(0x3f4949, 0xbec8c8)
 
     private static func dynamic(_ dark: UInt32, _ light: UInt32) -> Color {
         Color(uiColor: UIColor { $0.userInterfaceStyle == .light ? ui(light) : ui(dark) })

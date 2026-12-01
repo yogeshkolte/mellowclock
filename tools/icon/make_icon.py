@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Draws the MellowClock app icon (a peach sun rising behind a periwinkle horizon on dusk ink)
+"""Draws the MellowClock app icon (a pale sky-blue sun rising behind a teal horizon on still-water ink)
 as a 1024x1024 PNG, standard library only. Usage: make_icon.py <out.png>"""
 import math, struct, sys, zlib
 
 N = 1024
-INK, HALO, SUN, HORIZON = (0x11, 0x13, 0x18), (0x1b, 0x1f, 0x33), (0xf2, 0xb8, 0xa0), (0xb9, 0xc3, 0xff)
+INK, HALO, SUN, HORIZON = (0x0f, 0x18, 0x19), (0x16, 0x2c, 0x2e), (0xae, 0xc6, 0xf5), (0x8f, 0xd0, 0xcf)
 
 def mix(a, b, t):
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
