@@ -1,0 +1,6 @@
+// MellowClock iOS build settings. Change the bundle ID here only (design file 21).
+MELLOW_BUNDLE_ID = app.mellowclock.ios
+PRODUCT_BUNDLE_IDENTIFIER = $(MELLOW_BUNDLE_ID)
+IPHONEOS_DEPLOYMENT_TARGET = 26.1
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1

@@ -619,6 +619,19 @@ The author makes each go/no-go decision. Every file below names its stage.
 | 3. Import pipeline (**v1.1**, deferred by D3) | Files 29, 38 (iOS); 50 (Android); the import parts of files 36 and 60 | CUJ 3, 4, 5 pass; all golden import cases pass on both platforms. v1.0 skips this stage: Stage 4 follows Stage 2. |
 | 4. Parity pass and release | File 65; `PARITY.md` | Every `PARITY.md` row passes; the release gate (Non-Functional Requirements) is met. |
 
+#### Stage 2 build notes
+
+Where the Stage 2 apps differ from the file list below, and why:
+
+*   **Placeholder sounds.** The four source recordings are not in yet, so `spec/stems/` holds synthetic, loopable placeholders made by `tools/placeholder/make_placeholder_stems.py`. Their `licence` and `source` in `sound_catalog.json` say `PLACEHOLDER`. They must be replaced with licensed recordings before release; then run `make_golden.py` and `mellow-render` again.
+*   **iOS font.** The iOS app uses the system font at the design-system sizes and weights instead of bundling Roboto. Android uses Roboto, its default.
+*   **iOS and FadeKit.** The v1.0 iOS app does not link FadeKit: it has no import (D3), and the WAV header check is a few lines in `SoundLibrary.swift`. FadeKit is added in Stage 3 with import.
+*   **`ImportedSound` (iOS)** lives in `Model/MellowAlarm.swift` with the other store types, not in its own file. v1.0 only round-trips it.
+*   **Android SDK levels.** `compileSdk` is 37 because Compose 1.12 requires it; `targetSdk` stays 36. On Android 13 the ringing service starts without a service type (types exist from Android 14).
+*   **Onboarding test alarm.** Both apps schedule it under an ID that is not in the store. iOS keeps a registry so the Reconciler does not cancel it; Android uses one fixed ID (`AlarmRepository.TEST_ALARM_ID`) that `AlarmReceiver` lets ring with the default sound.
+*   **Blocked-alarm notification (Android).** The Reconciler calls back for each alarm it blocks, and the app posts the notification whether or not it is on screen.
+*   **Tests.** Robolectric tests run on API 35, because API 36 needs Java 21 and the build uses Java 17. `AlarmServiceTest` does not cover the once-a-second retry for an `unreadable` sound: bundled sounds are raw resources that cannot be unreadable, so this path matters only for imported sounds (v1.1). The iOS coverage gate measures the alarm logic files (`AlarmRules`, `Reconciler`, `SoundLibrary`, `AlarmStore`, `AlarmStoreFile`); `AppModel` is at 79% and is not gated.
+
 ### Target Files to Create/Modify
 
 #### Repository root (Stage 1)

@@ -10,6 +10,7 @@ DerivedData/
 
 # Gradle / Android Studio (build/ holds the generated Android res/raw copies)
 .gradle/
+.kotlin/
 build/
 .idea/
 local.properties

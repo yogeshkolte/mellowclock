@@ -3,44 +3,44 @@
     "id": "birds",
     "displayName": "Birds",
     "stemFile": "stems/birds_v1.wav",
-    "stemSha256": "",
+    "stemSha256": "14983c1fce1cdaefbbe77db4923497f110b151be4cc76a0457279b0bd2a3a7db",
     "iosFile": "mellow_birds_v1.wav",
-    "iosSha256": "",
+    "iosSha256": "8b4a0d6c724effaf06241909f33186cb8cf32599d38d3ded99e87e73cce2ca1d",
     "androidRaw": "mellow_birds_v1",
-    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
-    "source": "PENDING"
+    "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
+    "source": "PLACEHOLDER"
   },
   {
     "id": "ocean",
     "displayName": "Ocean waves",
     "stemFile": "stems/ocean_v1.wav",
-    "stemSha256": "",
+    "stemSha256": "6b166262d7a27e1b93a5fbad8e6fb5344464927371f8f3805123d2bdf955a4ae",
     "iosFile": "mellow_ocean_v1.wav",
-    "iosSha256": "",
+    "iosSha256": "c987d4cf3f3ab6301f2ed8842df21fdffe9c714a90d6de2a7cf4d39fbb3e0e5b",
     "androidRaw": "mellow_ocean_v1",
-    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
-    "source": "PENDING"
+    "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
+    "source": "PLACEHOLDER"
   },
   {
     "id": "water",
     "displayName": "Flowing water",
     "stemFile": "stems/water_v1.wav",
-    "stemSha256": "",
+    "stemSha256": "04ab23b5b1904fe4e2efa3fe5192dbe7061d007232f928ecc90fafd20052774a",
     "iosFile": "mellow_water_v1.wav",
-    "iosSha256": "",
+    "iosSha256": "c445294ac167c022b14cc22bce4b29465b4edaf246feace362ceb5e849735aba",
     "androidRaw": "mellow_water_v1",
-    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
-    "source": "PENDING"
+    "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
+    "source": "PLACEHOLDER"
   },
   {
     "id": "chimes",
     "displayName": "Chimes",
     "stemFile": "stems/chimes_v1.wav",
-    "stemSha256": "",
+    "stemSha256": "68a6ee74bab7f07bfeea38791188ed62deaf569f50295fb07a88eef1635c0f63",
     "iosFile": "mellow_chimes_v1.wav",
-    "iosSha256": "",
+    "iosSha256": "b88615003a72064c6011233ded9643bd8fbc468d0d9a4bb890c664fdd0726944",
     "androidRaw": "mellow_chimes_v1",
-    "licence": "PENDING: recording not chosen yet (see spec/SOUND_SOURCES.md)",
-    "source": "PENDING"
+    "licence": "PLACEHOLDER: synthetic sound made by tools/placeholder/make_placeholder_stems.py. Replace with a licensed recording before release (spec/SOUND_SOURCES.md).",
+    "source": "PLACEHOLDER"
   }
 ]

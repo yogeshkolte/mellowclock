@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-facing text (design file 61). Messages marked PARITY are word for word from spec/PARITY.md. -->
+<resources>
+    <string name="app_name">MellowClock</string>
+    <string name="alarm">Alarm</string>
+    <string name="test_alarm">Test alarm</string>
+    <string name="alarms">Alarms</string>
+    <string name="channel_alarm">Ringing alarms</string>
+    <string name="channel_blocked">Alarms turned off</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="ok">OK</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="settings">Settings</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="no_alarms">No alarms yet</string>
+
+    <!-- PARITY -->
+    <string name="banner_schedule_failed">%1$s alarm could not be set. MellowClock will try again.</string>
+    <string name="card_blocked_missing">Off: sound \'%1$s\' can\'t be found.</string>
+    <string name="card_blocked_deleted">Off: sound \'%1$s\' was deleted.</string>
+    <string name="banner_blocked_missing">%1$s alarm is off: its sound \'%2$s\' can\'t be found. Choose another sound.</string>
+    <string name="banner_blocked_deleted">%1$s alarm is off: its sound \'%2$s\' was deleted. Choose another sound.</string>
+    <string name="sound_back">Sound available again. Turn alarm on?</string>
+    <string name="alarm_limit">You can have up to 50 alarms.</string>
+    <string name="needs_notifications">MellowClock needs notifications to show the alarm and its Dismiss button</string>
+    <string name="stops_by_itself_at">Stops by itself at %1$s</string>
+
+    <string name="store_unreadable">MellowClock couldn\'t read your alarms. Nothing was changed.</string>
+    <string name="conflict">Another alarm (%1$s) already rings at this time on the same day.</string>
+    <string name="invalid">This alarm can\'t be saved.</string>
+    <string name="save_failed">MellowClock couldn\'t save your alarms. Try again.</string>
+    <string name="turn_on">Turn on</string>
+    <string name="not_now">Not now</string>
+    <string name="ringing_now">%1$s is ringing</string>
+
+    <string name="next_alarm">Next alarm in %1$s · %2$s</string>
+    <string name="alarm_in">Alarm in %1$s</string>
+    <string name="quiet_start">Starts quietly, full volume after 24 seconds</string>
+    <string name="until_days">%1$d d %2$d h</string>
+    <string name="until_hours">%1$d h %2$d min</string>
+    <string name="until_minutes">%1$d min</string>
+    <string name="once">Once</string>
+    <string name="weekdays">Weekdays</string>
+    <string name="weekends">Weekends</string>
+    <string name="every_day">Every day</string>
+    <string name="repeat">Repeat</string>
+    <string name="wheel_hour">Hour</string>
+    <string name="wheel_minute">Minute</string>
+    <string name="wheel_am_pm">AM or PM</string>
+    <string name="wheel_next">Next</string>
+    <string name="wheel_previous">Previous</string>
+    <string name="label_hint">Label (optional)</string>
+    <string name="sound">Sound</string>
+    <string name="new_alarm">New alarm</string>
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="delete_alarm">Delete alarm</string>
+    <string name="delete_alarm_question">Delete this alarm?</string>
+    <string name="cancel">Cancel</string>
+    <string name="alarm_switch">%1$s alarm</string>
+
+    <string name="choose_sound">Choose a sound</string>
+    <string name="included">Included</string>
+    <string name="preview_note">Previews play with the fade, at media volume.</string>
+    <string name="preview">Preview %1$s</string>
+    <string name="stop_preview">Stop preview</string>
+    <string name="playing_preview">Playing preview</string>
+    <string name="sound_selected">%1$s · selected</string>
+    <string name="sub_birds">Morning songbirds</string>
+    <string name="sub_ocean">Slow waves on a beach</string>
+    <string name="sub_water">Stream over stones</string>
+    <string name="sub_chimes">Soft wind chimes</string>
+
+    <string name="onboarding_title">Wake up quietly</string>
+    <string name="onboarding_fade">Each alarm starts very quietly at the time you set and reaches full volume after 24 seconds.</string>
+    <string name="onboarding_volume">Your phone\'s alarm volume sets how loud the end is. Turn it up if you sleep deeply.</string>
+    <string name="onboarding_notifications">MellowClock needs notifications to show the alarm and its Dismiss button.</string>
+    <string name="test_in_minute">Test in 1 minute</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="done">Done</string>
+    <string name="test_set">Test alarm set for %1$s. Lock your phone and wait.</string>
+    <string name="test_failed">The test alarm couldn\'t be set.</string>
+
+    <string name="settings_alarms">Alarms</string>
+    <string name="settings_volume">Alarms start quietly and reach full volume after 24 seconds. The alarm volume sets how loud the end is.</string>
+    <string name="health_ok">Notifications, full-screen alarms and Do Not Disturb are set up for alarms to ring.</string>
+    <string name="health_notifications">Notifications are off, so alarms can\'t show their Dismiss button.</string>
+    <string name="health_full_screen">Full-screen alarms are off. Alarms ring, but you dismiss them from the notification.</string>
+    <string name="health_dnd">Do Not Disturb is blocking alarms.</string>
+    <string name="health_battery">Battery optimisation may stop MellowClock on this phone. Allow it to run in the background.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="export_diagnostics">Export diagnostics</string>
+    <string name="diagnostics_note">A list of recent alarm events, saved only on this phone. Nothing is sent unless you share it.</string>
+    <string name="sound_licences">Sound licences</string>
+    <string name="back">Back</string>
+</resources>

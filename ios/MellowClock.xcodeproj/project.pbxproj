@@ -1,0 +1,627 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		065F6BCFD524819DD3D69312 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B9330260ED51E86730A8E /* SettingsView.swift */; };
+		1BB21D627F0FF2EC56C6BF33 /* mellow_ocean_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = CA5274DF79C448276B37E746 /* mellow_ocean_v1.wav */; };
+		1FD176E1A82B83FAF4940116 /* mellow_chimes_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 7E920207FBBFA77AA57DE213 /* mellow_chimes_v1.wav */; };
+		244B900281C56C94EC9EC982 /* MellowAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82BAF443377968691465BF04 /* MellowAlarm.swift */; };
+		24F39F3BFDA33191B9E97E56 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C553113EDC6874C478753E80 /* OnboardingView.swift */; };
+		2EEB9DEB61B19268309989B2 /* mellow_water_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9BB2D448E3CBFEA2D3F12545 /* mellow_water_v1.wav */; };
+		414775D5753DB3E2A91B555A /* alarm_store_v1.json in Resources */ = {isa = PBXBuildFile; fileRef = 5E4EFBF8FC007425A60F797D /* alarm_store_v1.json */; };
+		4998CB0770EB387A7A941F87 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D0CBC6AF3322528579A13B31 /* Assets.xcassets */; };
+		4D8188F85594CFA0C87E022C /* AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9E7D4E33C72A53215FC0B0 /* AlarmStore.swift */; };
+		4D8C381D928337E2B647C943 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0E7BC332E1B70539544ED05F /* PrivacyInfo.xcprivacy */; };
+		5CFAAAD9143CDE7B0176A547 /* sound_catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = F37D2462565975DB1BC8489F /* sound_catalog.json */; };
+		7D8253D25FAC4BD45248723F /* mellow_birds_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B16DF05103465DD0ED51F786 /* mellow_birds_v1.wav */; };
+		82127E125BD0F3EC11E9BE34 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD40BE790D0A0ED87BE168D2 /* Theme.swift */; };
+		83603CD396ABABD1FFB0CE9F /* fade_spec_v1.json in Resources */ = {isa = PBXBuildFile; fileRef = AA32505D73A51C428E5E5A94 /* fade_spec_v1.json */; };
+		A2F716FAE570BC8CE2B87353 /* SoundLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7237E7FCB62039CFC6455DBD /* SoundLibrary.swift */; };
+		AD75276F06263305F8AAC39E /* AlarmRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */; };
+		B5B6DB90D87071E7B63B0617 /* AlarmRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAB23DA05E43713D2BD92C6 /* AlarmRulesTests.swift */; };
+		B5C8FEFD6B0E948938726BA4 /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA7CC7B5C6346C85954DF4A /* SoundPickerView.swift */; };
+		BC3FEF68DED726342388F7B2 /* ReconcilerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAD963211D6DA1BDCC73E37 /* ReconcilerTests.swift */; };
+		C5A7D01E74E079EF14E380ED /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1849AF97E3F3CBC285B3AA /* TestSupport.swift */; };
+		C64E4E4A6CA1D1CF780AD5A0 /* EventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F71B0963D7B4AD0C334AB9C9 /* EventLog.swift */; };
+		C75B65E4ED23B31222EA24B9 /* Reconciler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07497122F2617555D393FDB5 /* Reconciler.swift */; };
+		CAD38C9DDDFEC71967847118 /* AlarmScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB6FAAE844BCFBC1A6B07668 /* AlarmScheduler.swift */; };
+		CB7BB68906E52E2D42BAFD1E /* MellowClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E7DE5A79A0B89AF407D4174 /* MellowClockApp.swift */; };
+		D7FC61D8B69ADA012DC584ED /* AlarmListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6186304A1AC5A51C20EFF22 /* AlarmListView.swift */; };
+		DFDA39A00A6D0A77501382B3 /* AlarmStoreFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03A28DBC18BC438C12DF038 /* AlarmStoreFile.swift */; };
+		E148752C8186686CCD5C3974 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B2DF59D0EFA23022359CC7 /* AppModel.swift */; };
+		F3374E172989DEB247F707D1 /* AlarmEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E4820670798DD753275386 /* AlarmEditorView.swift */; };
+		F42718081A86B3FE4EC37AA6 /* AlarmStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06455E78C26C5C0742A10D2 /* AlarmStoreTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E130378A188A24D2EA74420C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C890E0F2DD774F63FBA3740C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5F04F9C4D593C747EAE94429;
+			remoteInfo = MellowClock;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03E4820670798DD753275386 /* AlarmEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmEditorView.swift; sourceTree = "<group>"; };
+		062172128D236C94A64DFA26 /* MellowClockTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MellowClockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		07497122F2617555D393FDB5 /* Reconciler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reconciler.swift; sourceTree = "<group>"; };
+		0E7BC332E1B70539544ED05F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		27B2DF59D0EFA23022359CC7 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		2E1849AF97E3F3CBC285B3AA /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		419B9330260ED51E86730A8E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRules.swift; sourceTree = "<group>"; };
+		5E4EFBF8FC007425A60F797D /* alarm_store_v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = alarm_store_v1.json; sourceTree = "<group>"; };
+		7237E7FCB62039CFC6455DBD /* SoundLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundLibrary.swift; sourceTree = "<group>"; };
+		7E920207FBBFA77AA57DE213 /* mellow_chimes_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_chimes_v1.wav; sourceTree = "<group>"; };
+		82BAF443377968691465BF04 /* MellowAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MellowAlarm.swift; sourceTree = "<group>"; };
+		88914F27E84BB51A91614D35 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8AAD963211D6DA1BDCC73E37 /* ReconcilerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconcilerTests.swift; sourceTree = "<group>"; };
+		8E7DE5A79A0B89AF407D4174 /* MellowClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MellowClockApp.swift; sourceTree = "<group>"; };
+		95C77F8136C61B86BBC8ED62 /* MellowClock.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MellowClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9773C96A80CFC54D52F2AF9B /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		9BB2D448E3CBFEA2D3F12545 /* mellow_water_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_water_v1.wav; sourceTree = "<group>"; };
+		AA32505D73A51C428E5E5A94 /* fade_spec_v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fade_spec_v1.json; sourceTree = "<group>"; };
+		AAA7CC7B5C6346C85954DF4A /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
+		AB9E7D4E33C72A53215FC0B0 /* AlarmStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStore.swift; sourceTree = "<group>"; };
+		AD40BE790D0A0ED87BE168D2 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B06455E78C26C5C0742A10D2 /* AlarmStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStoreTests.swift; sourceTree = "<group>"; };
+		B16DF05103465DD0ED51F786 /* mellow_birds_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_birds_v1.wav; sourceTree = "<group>"; };
+		BCAB23DA05E43713D2BD92C6 /* AlarmRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRulesTests.swift; sourceTree = "<group>"; };
+		C03A28DBC18BC438C12DF038 /* AlarmStoreFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStoreFile.swift; sourceTree = "<group>"; };
+		C553113EDC6874C478753E80 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		CA5274DF79C448276B37E746 /* mellow_ocean_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_ocean_v1.wav; sourceTree = "<group>"; };
+		D0CBC6AF3322528579A13B31 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D6186304A1AC5A51C20EFF22 /* AlarmListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmListView.swift; sourceTree = "<group>"; };
+		DB6FAAE844BCFBC1A6B07668 /* AlarmScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmScheduler.swift; sourceTree = "<group>"; };
+		F37D2462565975DB1BC8489F /* sound_catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sound_catalog.json; sourceTree = "<group>"; };
+		F71B0963D7B4AD0C334AB9C9 /* EventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLog.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		06AC7F2C9EE2BA76364101DC /* Scheduling */ = {
+			isa = PBXGroup;
+			children = (
+				DB6FAAE844BCFBC1A6B07668 /* AlarmScheduler.swift */,
+				07497122F2617555D393FDB5 /* Reconciler.swift */,
+			);
+			path = Scheduling;
+			sourceTree = "<group>";
+		};
+		288B2BF21266602D3F7D08C4 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */,
+				C03A28DBC18BC438C12DF038 /* AlarmStoreFile.swift */,
+				82BAF443377968691465BF04 /* MellowAlarm.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		328694B5D9527000BC2F0E47 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				7237E7FCB62039CFC6455DBD /* SoundLibrary.swift */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		3B5BE44963CDE153569D30FF /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				03E4820670798DD753275386 /* AlarmEditorView.swift */,
+				D6186304A1AC5A51C20EFF22 /* AlarmListView.swift */,
+				C553113EDC6874C478753E80 /* OnboardingView.swift */,
+				419B9330260ED51E86730A8E /* SettingsView.swift */,
+				AAA7CC7B5C6346C85954DF4A /* SoundPickerView.swift */,
+				AD40BE790D0A0ED87BE168D2 /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		504EF30D318FAD7876D2D48F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				27B2DF59D0EFA23022359CC7 /* AppModel.swift */,
+				8E7DE5A79A0B89AF407D4174 /* MellowClockApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		568806A21B449CDA1F0DA51B /* spec */ = {
+			isa = PBXGroup;
+			children = (
+				AA32505D73A51C428E5E5A94 /* fade_spec_v1.json */,
+				F37D2462565975DB1BC8489F /* sound_catalog.json */,
+				C9494167672792E8AEF05BF6 /* golden */,
+			);
+			path = spec;
+			sourceTree = "<group>";
+		};
+		6DFAC86FB0D792EF18BBEF3A /* mellowclock */ = {
+			isa = PBXGroup;
+			children = (
+				568806A21B449CDA1F0DA51B /* spec */,
+			);
+			name = mellowclock;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		86118CF5AA43E744EC9B93B2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				95C77F8136C61B86BBC8ED62 /* MellowClock.app */,
+				062172128D236C94A64DFA26 /* MellowClockTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		99361F96453F176AD82358DB /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				AB9E7D4E33C72A53215FC0B0 /* AlarmStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		A46D473AB278B082AB16EDB2 /* MellowClockTests */ = {
+			isa = PBXGroup;
+			children = (
+				BCAB23DA05E43713D2BD92C6 /* AlarmRulesTests.swift */,
+				B06455E78C26C5C0742A10D2 /* AlarmStoreTests.swift */,
+				8AAD963211D6DA1BDCC73E37 /* ReconcilerTests.swift */,
+				2E1849AF97E3F3CBC285B3AA /* TestSupport.swift */,
+			);
+			path = MellowClockTests;
+			sourceTree = "<group>";
+		};
+		ADA737E6C3F834FFFD0302B8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D0CBC6AF3322528579A13B31 /* Assets.xcassets */,
+				F4C9C19281063C946D1A41FA /* Sounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BA5B47FD8DC30BB2904D9C2A /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				9773C96A80CFC54D52F2AF9B /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		C91231398BF2FB7350534409 = {
+			isa = PBXGroup;
+			children = (
+				BA5B47FD8DC30BB2904D9C2A /* Config */,
+				F675DD8236027B06449E0DCB /* MellowClock */,
+				6DFAC86FB0D792EF18BBEF3A /* mellowclock */,
+				A46D473AB278B082AB16EDB2 /* MellowClockTests */,
+				86118CF5AA43E744EC9B93B2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C9494167672792E8AEF05BF6 /* golden */ = {
+			isa = PBXGroup;
+			children = (
+				5E4EFBF8FC007425A60F797D /* alarm_store_v1.json */,
+			);
+			path = golden;
+			sourceTree = "<group>";
+		};
+		F4C9C19281063C946D1A41FA /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				B16DF05103465DD0ED51F786 /* mellow_birds_v1.wav */,
+				7E920207FBBFA77AA57DE213 /* mellow_chimes_v1.wav */,
+				CA5274DF79C448276B37E746 /* mellow_ocean_v1.wav */,
+				9BB2D448E3CBFEA2D3F12545 /* mellow_water_v1.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		F675DD8236027B06449E0DCB /* MellowClock */ = {
+			isa = PBXGroup;
+			children = (
+				88914F27E84BB51A91614D35 /* Info.plist */,
+				0E7BC332E1B70539544ED05F /* PrivacyInfo.xcprivacy */,
+				504EF30D318FAD7876D2D48F /* App */,
+				F85DC46AE56034C1FCD5BE10 /* Diagnostics */,
+				288B2BF21266602D3F7D08C4 /* Model */,
+				ADA737E6C3F834FFFD0302B8 /* Resources */,
+				06AC7F2C9EE2BA76364101DC /* Scheduling */,
+				328694B5D9527000BC2F0E47 /* Sounds */,
+				99361F96453F176AD82358DB /* Storage */,
+				3B5BE44963CDE153569D30FF /* UI */,
+			);
+			path = MellowClock;
+			sourceTree = "<group>";
+		};
+		F85DC46AE56034C1FCD5BE10 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				F71B0963D7B4AD0C334AB9C9 /* EventLog.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3DB9C4078769D0994BAECE56 /* MellowClockTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0ACF70C5FFDCC6C6722E3EA /* Build configuration list for PBXNativeTarget "MellowClockTests" */;
+			buildPhases = (
+				1473658E394F28EDEF6007FD /* Sources */,
+				DB3CED10EFDA3E47897D72B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F7A95B78A35EAAB3F00DFD3E /* PBXTargetDependency */,
+			);
+			name = MellowClockTests;
+			packageProductDependencies = (
+			);
+			productName = MellowClockTests;
+			productReference = 062172128D236C94A64DFA26 /* MellowClockTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5F04F9C4D593C747EAE94429 /* MellowClock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F3E53B801DA8EC372D2EEDB /* Build configuration list for PBXNativeTarget "MellowClock" */;
+			buildPhases = (
+				B9393F84CC924C7D3571661C /* Sources */,
+				7BD05FC83A9DB4917E4836A0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MellowClock;
+			packageProductDependencies = (
+			);
+			productName = MellowClock;
+			productReference = 95C77F8136C61B86BBC8ED62 /* MellowClock.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C890E0F2DD774F63FBA3740C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3DB9C4078769D0994BAECE56 = {
+						ProvisioningStyle = Automatic;
+					};
+					5F04F9C4D593C747EAE94429 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0F5E09E695B261B9145DD4F5 /* Build configuration list for PBXProject "MellowClock" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C91231398BF2FB7350534409;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 86118CF5AA43E744EC9B93B2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5F04F9C4D593C747EAE94429 /* MellowClock */,
+				3DB9C4078769D0994BAECE56 /* MellowClockTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7BD05FC83A9DB4917E4836A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4998CB0770EB387A7A941F87 /* Assets.xcassets in Resources */,
+				4D8C381D928337E2B647C943 /* PrivacyInfo.xcprivacy in Resources */,
+				83603CD396ABABD1FFB0CE9F /* fade_spec_v1.json in Resources */,
+				7D8253D25FAC4BD45248723F /* mellow_birds_v1.wav in Resources */,
+				1FD176E1A82B83FAF4940116 /* mellow_chimes_v1.wav in Resources */,
+				1BB21D627F0FF2EC56C6BF33 /* mellow_ocean_v1.wav in Resources */,
+				2EEB9DEB61B19268309989B2 /* mellow_water_v1.wav in Resources */,
+				5CFAAAD9143CDE7B0176A547 /* sound_catalog.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB3CED10EFDA3E47897D72B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				414775D5753DB3E2A91B555A /* alarm_store_v1.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1473658E394F28EDEF6007FD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5B6DB90D87071E7B63B0617 /* AlarmRulesTests.swift in Sources */,
+				F42718081A86B3FE4EC37AA6 /* AlarmStoreTests.swift in Sources */,
+				BC3FEF68DED726342388F7B2 /* ReconcilerTests.swift in Sources */,
+				C5A7D01E74E079EF14E380ED /* TestSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B9393F84CC924C7D3571661C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3374E172989DEB247F707D1 /* AlarmEditorView.swift in Sources */,
+				D7FC61D8B69ADA012DC584ED /* AlarmListView.swift in Sources */,
+				AD75276F06263305F8AAC39E /* AlarmRules.swift in Sources */,
+				CAD38C9DDDFEC71967847118 /* AlarmScheduler.swift in Sources */,
+				4D8188F85594CFA0C87E022C /* AlarmStore.swift in Sources */,
+				DFDA39A00A6D0A77501382B3 /* AlarmStoreFile.swift in Sources */,
+				E148752C8186686CCD5C3974 /* AppModel.swift in Sources */,
+				C64E4E4A6CA1D1CF780AD5A0 /* EventLog.swift in Sources */,
+				244B900281C56C94EC9EC982 /* MellowAlarm.swift in Sources */,
+				CB7BB68906E52E2D42BAFD1E /* MellowClockApp.swift in Sources */,
+				24F39F3BFDA33191B9E97E56 /* OnboardingView.swift in Sources */,
+				C75B65E4ED23B31222EA24B9 /* Reconciler.swift in Sources */,
+				065F6BCFD524819DD3D69312 /* SettingsView.swift in Sources */,
+				A2F716FAE570BC8CE2B87353 /* SoundLibrary.swift in Sources */,
+				B5C8FEFD6B0E948938726BA4 /* SoundPickerView.swift in Sources */,
+				82127E125BD0F3EC11E9BE34 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F7A95B78A35EAAB3F00DFD3E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5F04F9C4D593C747EAE94429 /* MellowClock */;
+			targetProxy = E130378A188A24D2EA74420C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		24B4B08EC4CBC7965FD1E676 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MellowClock/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		31A287427D955CE4B9CF1272 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MELLOW_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MellowClock.app/MellowClock";
+			};
+			name = Debug;
+		};
+		3578DDB7DE75222731330396 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9773C96A80CFC54D52F2AF9B /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		72FE2CD72E5A91ABE8327F11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MELLOW_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MellowClock.app/MellowClock";
+			};
+			name = Release;
+		};
+		7941CE566E3CADD6A9E071DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9773C96A80CFC54D52F2AF9B /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		FB9055723ECB9D8AA1F6BB8A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MellowClock/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0F5E09E695B261B9145DD4F5 /* Build configuration list for PBXProject "MellowClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3578DDB7DE75222731330396 /* Debug */,
+				7941CE566E3CADD6A9E071DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1F3E53B801DA8EC372D2EEDB /* Build configuration list for PBXNativeTarget "MellowClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB9055723ECB9D8AA1F6BB8A /* Debug */,
+				24B4B08EC4CBC7965FD1E676 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A0ACF70C5FFDCC6C6722E3EA /* Build configuration list for PBXNativeTarget "MellowClockTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31A287427D955CE4B9CF1272 /* Debug */,
+				72FE2CD72E5A91ABE8327F11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C890E0F2DD774F63FBA3740C /* Project object */;
+}

@@ -1,0 +1,72 @@
+# MellowClock iOS app. The committed MellowClock.xcodeproj is generated from this file:
+#   cd ios && xcodegen generate
+# Bundle ID and deployment target are in Config/Base.xcconfig. Signing team: pass
+# DEVELOPMENT_TEAM=<team> to xcodebuild, or pick it in Xcode.
+name: MellowClock
+options:
+  deploymentTarget:
+    iOS: "26.1"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  MellowClock:
+    type: application
+    platform: iOS
+    sources:
+      - path: MellowClock
+        excludes:
+          - "Resources/Sounds"
+      # Rendered alarm files, copied to the bundle root (AlarmKit finds sounds there; Spike 0 Q1).
+      - path: MellowClock/Resources/Sounds
+        buildPhase: resources
+        type: group
+      # Shared spec data: the app reads the bundled-sound list from the catalogue.
+      - path: ../spec/sound_catalog.json
+        buildPhase: resources
+      - path: ../spec/fade_spec_v1.json
+        buildPhase: resources
+    info:
+      path: MellowClock/Info.plist
+      properties:
+        CFBundleDisplayName: MellowClock
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSAlarmKitUsageDescription: "MellowClock uses alarms to wake you at the time you set."
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  MellowClockTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MellowClockTests
+      - path: ../spec/golden/alarm_store_v1.json
+        buildPhase: resources
+    dependencies:
+      - target: MellowClock
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(MELLOW_BUNDLE_ID).tests
+schemes:
+  MellowClock:
+    build:
+      targets:
+        MellowClock: all
+        MellowClockTests: [test]
+    test:
+      targets: [MellowClockTests]
+      gatherCoverageData: true
+      coverageTargets: [MellowClock]

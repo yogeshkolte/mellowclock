@@ -1,6 +1,6 @@
 # MellowClock
 
-A free alarm clock for iOS and Android that wakes you gently. At the alarm time the sound starts quiet (−24 dB) and rises to full volume over 24 seconds. Bundled sounds: birds, ocean waves, flowing water and chimes. You can also import your own.
+A free alarm clock for iOS and Android that wakes you gently. At the alarm time the sound starts quiet (−24 dB) and rises to full volume over 24 seconds. Bundled sounds: birds, ocean waves, flowing water and chimes. Importing your own sounds comes in v1.1.
 
 There are two native apps, SwiftUI on iOS 26.1+ and Kotlin with Jetpack Compose on Android 13+, built from one shared spec. The design is in [docs/designs/mellowclock.md](docs/designs/mellowclock.md).
 
@@ -8,9 +8,9 @@ There are two native apps, SwiftUI on iOS 26.1+ and Kotlin with Jetpack Compose 
 
 | Stage | State |
 | :-- | :-- |
-| 0. Spike 0 (device test) | Test apps built; device runs in progress. See [spike/RESULTS.md](spike/RESULTS.md). |
-| 1. Shared spec and renderer | Built and tested. Waiting on the four source recordings ([spec/SOUND_SOURCES.md](spec/SOUND_SOURCES.md)). |
-| 2. Core alarm apps | Not started (after the Spike 0 go/no-go). |
+| 0. Spike 0 (device test) | Done: Go. See [spike/RESULTS.md](spike/RESULTS.md). |
+| 1. Shared spec and renderer | Built and tested. The bundled sounds are synthetic placeholders until the four source recordings arrive ([spec/SOUND_SOURCES.md](spec/SOUND_SOURCES.md)). |
+| 2. Core alarm apps | Both apps built with unit tests; device testing and 5 real nights per platform still to do. |
 
 ## Layout
 
@@ -19,10 +19,13 @@ There are two native apps, SwiftUI on iOS 26.1+ and Kotlin with Jetpack Compose 
 | `docs/designs/` | The design document. |
 | `spec/` | The shared contract both apps follow: `fade_spec_v1.json` (every fade and import number), `sound_catalog.json`, `PARITY.md`, `golden/` test data, `stems/` source audio. |
 | `tools/golden/make_golden.py` | Computes `spec/golden/` from the formula alone. Python standard library only. |
-| `tools/renderer/` | Swift package: `FadeKit` (fade, import processing, WAV I/O; also used by the iOS app) and `mellow-render` (turns stems into iOS alarm files). |
+| `tools/renderer/` | Swift package: `FadeKit` (fade, import processing, WAV I/O; the iOS app uses it from v1.1, with import) and `mellow-render` (turns stems into iOS alarm files). |
 | `tools/check_shipped_sounds.sh` | CI check that no shipped sound file has been removed. |
+| `tools/placeholder/` | Makes the placeholder stems used until the real recordings arrive. |
+| `tools/icon/` | Draws the app icon. |
 | `spike/` | Spike 0 test apps and results. Kept as a record. |
-| `ios/`, `android/` | The apps (Stage 2). |
+| `ios/` | The iOS app. `project.yml` generates `MellowClock.xcodeproj` with XcodeGen. |
+| `android/` | The Android app. |
 
 ## Common tasks
 
@@ -51,6 +54,24 @@ swift run -c release --package-path tools/renderer mellow-render --out ios/Mello
 ```
 
 Add `--check` to compare against the committed files without writing anything.
+
+Build and test the iOS app (after editing `ios/project.yml`, run `xcodegen` in `ios/` first):
+
+```bash
+xcodebuild test -project ios/MellowClock.xcodeproj -scheme MellowClock -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+```
+
+Build, lint and test the Android app, with the 90% coverage gate:
+
+```bash
+cd android && ./gradlew assembleDebug lint testDebugUnitTest koverVerify
+```
+
+The Android alarm flow test needs an emulator or phone, and sets real alarms:
+
+```bash
+cd android && ./gradlew connectedDebugAndroidTest
+```
 
 ## Adding a bundled sound
 
