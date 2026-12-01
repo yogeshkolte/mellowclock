@@ -21,7 +21,8 @@ jobs:
         run: tools/check_shipped_sounds.sh
       - name: Only placeholder sounds are committed
         # The real sounds are private (spec/release_sounds.json); they must never land in this public repo.
-        run: python3 -I -c "import json,sys; bad=[e['id'] for e in json.load(open('spec/sound_catalog.json')) if not e['licence'].startswith('PLACEHOLDER')]; sys.exit(f'real sounds committed: {bad}') if bad else print('placeholders only')"
+        run: |
+          python3 -I -c "import json,sys; bad=[e['id'] for e in json.load(open('spec/sound_catalog.json')) if not e['licence'].startswith('PLACEHOLDER')]; sys.exit(f'real sounds committed: {bad}') if bad else print('placeholders only')"
 
   ios:
     runs-on: macos-26
