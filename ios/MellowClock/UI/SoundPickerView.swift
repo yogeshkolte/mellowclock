@@ -11,10 +11,16 @@ struct SoundPickerView: View {
     @Environment(\.dismiss) private var dismiss
 
     private static let subtitles = [
-        "birds": "Morning songbirds", "ocean": "Slow waves on a beach",
-        "water": "Stream over stones", "chimes": "Soft wind chimes",
+        "birds": "Morning songbirds", "songbirds": "Birdsong at first light", "woodland": "Birds in a distant wood",
+        "ocean": "Slow waves on a beach", "beach": "A calm tropical shore",
+        "water": "Stream over stones", "brook": "A brook through the forest",
+        "chimes": "Soft wind chimes", "bamboo": "Hollow bamboo chimes",
+        "daybreak": "A quiet morning that slowly builds", "melody": "A gentle tune",
     ]
-    private static let icons = ["birds": "bird", "ocean": "water.waves", "water": "drop", "chimes": "bell"]
+    private static let icons = [
+        "birds": "bird", "songbirds": "bird", "woodland": "tree", "ocean": "water.waves", "beach": "beach.umbrella",
+        "water": "drop", "brook": "leaf", "chimes": "bell", "bamboo": "wind", "daybreak": "sunrise", "melody": "music.note",
+    ]
 
     var body: some View {
         NavigationStack {

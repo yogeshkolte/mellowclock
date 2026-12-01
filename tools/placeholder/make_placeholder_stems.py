@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes synthetic placeholder stems to spec/stems/ until the real recordings exist.
 
-The four bundled sounds (birds, ocean, water, chimes) are recordings the author chooses
-(spec/SOUND_SOURCES.md). Until then the apps need something to build and test with, so
+The bundled sounds are recordings the author chooses (spec/release_sounds.json); the real
+audio is private and swapped in only by tools/release/release_build.py. Until then the apps need something to build and test with, so
 this script makes loopable synthetic stand-ins in the stem format from fade_spec_v1.json:
 mono, sampleRateHz, 16-bit, exactly clipSeconds long, roughly -18 dBFS RMS and peaks
 below -1 dBFS. Event sounds (chimes, birds, bubbles) are written into a circular buffer,
@@ -155,7 +155,10 @@ def write_wav(path, x):
 
 
 def main():
-    makers = {"birds": birds, "ocean": ocean, "water": water, "chimes": chimes}
+    makers = {"birds": birds, "ocean": ocean, "water": water, "chimes": chimes,
+              # The other bundled sounds reuse the four synths; the seed (from the ID) makes each one different.
+              "songbirds": birds, "woodland": birds, "beach": ocean, "brook": water,
+              "bamboo": chimes, "daybreak": birds, "melody": chimes}
     catalog = json.load(open(CATALOG))
     for e in catalog:
         rng = random.Random("mellowclock-placeholder-" + e["id"])

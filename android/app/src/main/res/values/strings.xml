@@ -70,6 +70,13 @@
     <string name="sub_ocean">Slow waves on a beach</string>
     <string name="sub_water">Stream over stones</string>
     <string name="sub_chimes">Soft wind chimes</string>
+    <string name="sub_songbirds">Birdsong at first light</string>
+    <string name="sub_woodland">Birds in a distant wood</string>
+    <string name="sub_beach">A calm tropical shore</string>
+    <string name="sub_brook">A brook through the forest</string>
+    <string name="sub_bamboo">Hollow bamboo chimes</string>
+    <string name="sub_daybreak">A quiet morning that slowly builds</string>
+    <string name="sub_melody">A gentle tune</string>
 
     <string name="onboarding_title">Wake up quietly</string>
     <string name="onboarding_fade">Each alarm starts very quietly at the time you set and reaches full volume after 24 seconds.</string>

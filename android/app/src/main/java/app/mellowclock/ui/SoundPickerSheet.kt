@@ -3,6 +3,8 @@ package app.mellowclock.ui
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,7 +60,7 @@ fun SoundPickerSheet(graph: AppGraph, selected: String, onDismiss: () -> Unit, o
     val preview = remember { Preview(context, graph) }
     DisposableEffect(Unit) { onDispose { preview.stop() } }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.navigationBarsPadding().padding(bottom = 16.dp)) {
+        Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
             Text(stringResource(R.string.choose_sound), style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             Text(stringResource(R.string.included), style = MaterialTheme.typography.labelLarge,
@@ -86,6 +88,13 @@ private fun SoundRow(sound: BundledSound, isSelected: Boolean, isPlaying: Boolea
         "ocean" -> stringResource(R.string.sub_ocean)
         "water" -> stringResource(R.string.sub_water)
         "chimes" -> stringResource(R.string.sub_chimes)
+        "songbirds" -> stringResource(R.string.sub_songbirds)
+        "woodland" -> stringResource(R.string.sub_woodland)
+        "beach" -> stringResource(R.string.sub_beach)
+        "brook" -> stringResource(R.string.sub_brook)
+        "bamboo" -> stringResource(R.string.sub_bamboo)
+        "daybreak" -> stringResource(R.string.sub_daybreak)
+        "melody" -> stringResource(R.string.sub_melody)
         else -> ""
     }
     Row(

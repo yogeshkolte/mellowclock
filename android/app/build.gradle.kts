@@ -70,6 +70,15 @@ androidComponents {
     }
 }
 
+// Store builds must carry the real sounds, which tools/release/release_build.py swaps in.
+// (On packaging, not preReleaseBuild: lint runs that too.)
+tasks.matching { it.name == "packageRelease" || it.name == "packageReleaseBundle" }.configureEach {
+    doFirst {
+        val left = catalog.filter { it.getValue("licence").startsWith("PLACEHOLDER") }.map { it.getValue("id") }
+        if (left.isNotEmpty()) throw GradleException("placeholder sounds $left: build store releases with tools/release/release_build.py android")
+    }
+}
+
 // Unit tests read the shared fixtures straight from spec/.
 tasks.withType<Test>().configureEach { systemProperty("mellow.specDir", specDir.asFile.absolutePath) }
 

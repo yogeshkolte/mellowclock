@@ -32,6 +32,17 @@ targets:
         buildPhase: resources
       - path: ../spec/fade_spec_v1.json
         buildPhase: resources
+    preBuildScripts:
+      # Store builds must carry the real sounds, which tools/release/release_build.py swaps in.
+      - name: No placeholder sounds in Release builds
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/../spec/sound_catalog.json
+        script: |
+          if [ "$CONFIGURATION" = "Release" ] && grep -q '"PLACEHOLDER' "$SRCROOT/../spec/sound_catalog.json"; then
+            echo "error: placeholder sounds: build store releases with tools/release/release_build.py ios"
+            exit 1
+          fi
     info:
       path: MellowClock/Info.plist
       properties:

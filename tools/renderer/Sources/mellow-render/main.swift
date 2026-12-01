@@ -24,6 +24,23 @@ let cwd = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let specURL = URL(fileURLWithPath: arg("--spec") ?? "spec/fade_spec_v1.json", relativeTo: cwd)
 let catalogURL = URL(fileURLWithPath: arg("--catalog") ?? "spec/sound_catalog.json", relativeTo: cwd)
 let outDir = URL(fileURLWithPath: arg("--out") ?? "ios/MellowClock/Resources/Sounds", relativeTo: cwd)
+// mellow-render stem --in <audio file> --out <stem.wav> [--spec spec/fade_spec_v1.json]
+// Makes a catalog stem from any audio file (WAV, MP3, M4A...): the same steps as importing a
+// sound in the app (trim, 29.5 s excerpt, -16 LUFS, loop crossfade), without the fade.
+if CommandLine.arguments.dropFirst().first == "stem" {
+    guard let input = arg("--in"), let output = arg("--out") else { fail("stem needs --in <audio file> and --out <stem.wav>") }
+    let stemSpec: FadeSpec
+    do { stemSpec = try FadeSpec.load(from: specURL) } catch { fail("can't read spec: \(error)") }
+    let out = URL(fileURLWithPath: output, relativeTo: cwd)
+    do {
+        try FileManager.default.createDirectory(at: out.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try await Importer.importFile(at: URL(fileURLWithPath: input, relativeTo: cwd), to: out, spec: stemSpec, platform: .android)
+    } catch { fail("\(input): \(error)") }
+    guard let data = try? Data(contentsOf: out) else { fail("can't read \(output)") }
+    print("stem  \(output)  \(WavIO.sha256Hex(data))")
+    exit(0)
+}
+
 let check = CommandLine.arguments.contains("--check")
 let requireAll = CommandLine.arguments.contains("--require-all")
 
