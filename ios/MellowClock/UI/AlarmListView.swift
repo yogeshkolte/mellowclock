@@ -1,18 +1,21 @@
 import SwiftUI
 
 /// The alarm list (design file 34): cards with a switch, error strips for blocked alarms,
-/// banners for missing authorization and failed scheduling, and the add button.
+/// banners for missing authorization and failed scheduling, and the add button. Swipe a card
+/// left, or press and hold it, to delete it (with a confirmation).
 struct AlarmListView: View {
     let model: AppModel
     @State private var editing: MellowAlarm?
     @State private var pickingSoundFor: MellowAlarm?
     @State private var message: String?
     @State private var showSettings = false
+    @State private var deleting: MellowAlarm?
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 8) {
+            // A List (not a ScrollView) so cards get swipe actions; styled to look like plain cards.
+            List {
+                Group {
                     NextAlarmLine(alarms: model.alarms)
                         .padding(.bottom, 8)
                     Banners(status: model.reconciler.status, alarms: model.alarms)
@@ -24,11 +27,25 @@ struct AlarmListView: View {
                                   soundName: model.library.displayName(alarm.soundId, imported: model.store.file.sounds) ?? alarm.soundId,
                                   onTap: { open(alarm) },
                                   onToggle: { on in toggle(alarm, on: on) })
+                            // Swipe left or press and hold for Delete; VoiceOver offers it as an action.
+                            .swipeActions(edge: .trailing) {
+                                Button("Delete", systemImage: "trash") { deleting = alarm }
+                                    .tint(Palette.error)
+                            }
+                            .contentShape(.contextMenuPreview, .rect(cornerRadius: 16))
+                            .contextMenu {
+                                Button("Delete alarm", systemImage: "trash", role: .destructive) { deleting = alarm }
+                            }
+                            .accessibilityAction(named: "Delete alarm") { deleting = alarm }
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 96)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .contentMargins(.bottom, 96, for: .scrollContent)
             .background(Palette.surface)
             .navigationTitle("Alarms")
             .toolbar {
@@ -52,6 +69,10 @@ struct AlarmListView: View {
         .alert("Sound available again. Turn alarm on?", isPresented: soundBackBinding, presenting: soundBackAlarm) { alarm in
             Button("Turn on") { Task { show(await model.turnOnAfterSoundBack(alarm.id)) } }
             Button("Not now", role: .cancel) {}
+        }
+        .confirmationDialog("Delete this alarm?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                            titleVisibility: .visible, presenting: deleting) { alarm in
+            Button("Delete alarm", role: .destructive) { Task { show(await model.deleteAlarm(alarm.id)) } }
         }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}

@@ -1,7 +1,7 @@
 package app.mellowclock.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,10 +18,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -47,7 +52,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -69,7 +76,8 @@ import java.time.Instant
 /**
  * The alarm list (design file 60, matching iOS file 34): cards with a switch, error strips for
  * blocked alarms, banners, and the add button. While an alarm rings, a Dismiss bar sits at the
- * top: with notifications revoked, the sound plays with nothing else on screen (Spike 0).
+ * top: with notifications revoked, the sound plays with nothing else on screen (Spike 0). Swipe a
+ * card left, or press and hold it, to delete it (with a confirmation).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,6 +91,7 @@ fun AlarmListScreen(graph: AppGraph, onEdit: (MellowAlarm, Boolean) -> Unit, onS
     var message by remember { mutableStateOf<String?>(null) }
     var pickingSoundFor by remember { mutableStateOf<MellowAlarm?>(null) }
     var soundBackDeclined by remember { mutableStateOf(emptySet<java.util.UUID>()) }
+    var deleting by remember { mutableStateOf<MellowAlarm?>(null) }
     val repo = graph.repository
 
     fun act(block: suspend AlarmRepository.() -> AlarmRepository.Result) {
@@ -154,15 +163,28 @@ fun AlarmListScreen(graph: AppGraph, onEdit: (MellowAlarm, Boolean) -> Unit, onS
             }
             if (file.alarms.isEmpty()) item { EmptyState() }
             items(file.alarms, key = { it.id }) { alarm ->
+                // Swipe left for Delete; the card springs back and the confirmation decides.
+                val swipe = rememberSwipeToDismissBoxState()
+                SwipeToDismissBox(
+                    state = swipe,
+                    enableDismissFromStartToEnd = false,
+                    onDismiss = {
+                        deleting = alarm
+                        scope.launch { swipe.reset() }
+                    },
+                    backgroundContent = { DeleteBackground() },
+                ) {
                 AlarmCard(
                     alarm = alarm,
                     soundName = graph.library.displayName(alarm.soundId, file.sounds) ?: alarm.soundId,
                     onOpen = { open(alarm) },
+                    onDelete = { deleting = alarm },
                     onToggle = { on ->
                         if (alarm.state is AlarmState.Blocked) pickingSoundFor = alarm
                         else act { setArmed(alarm.id, on) }
                     },
                 )
+                }
             }
         }
     }
@@ -183,6 +205,19 @@ fun AlarmListScreen(graph: AppGraph, onEdit: (MellowAlarm, Boolean) -> Unit, onS
             dismissButton = {
                 TextButton(onClick = { soundBackDeclined = soundBackDeclined + soundBack.id }) { Text(stringResource(R.string.not_now)) }
             },
+        )
+    }
+    deleting?.let { alarm ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            text = { Text(stringResource(R.string.delete_alarm_question)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    deleting = null
+                    act { deleteAlarm(alarm.id) }
+                }) { Text(stringResource(R.string.delete_alarm), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     message?.let { MessageDialog(it) { message = null } }
@@ -229,6 +264,17 @@ fun Banner(text: String, modifier: Modifier = Modifier) {
     }
 }
 
+/** Shown behind a card as it is swiped left. */
+@Composable
+private fun DeleteBackground() {
+    Box(
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(16.dp)).padding(horizontal = 24.dp),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Icon(Icons.Filled.Delete, stringResource(R.string.delete_alarm), tint = MaterialTheme.colorScheme.onErrorContainer)
+    }
+}
+
 @Composable
 private fun EmptyState() {
     Column(Modifier.fillMaxWidth().padding(top = 160.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -239,17 +285,32 @@ private fun EmptyState() {
 }
 
 @Composable
-private fun AlarmCard(alarm: MellowAlarm, soundName: String, onOpen: () -> Unit, onToggle: (Boolean) -> Unit) {
+private fun AlarmCard(alarm: MellowAlarm, soundName: String, onOpen: () -> Unit, onDelete: () -> Unit, onToggle: (Boolean) -> Unit) {
     val context = LocalContext.current
     val on = alarm.state == AlarmState.Armed
     val reason = alarm.state.blockedReason
     val (time, period) = AlarmText.time(context, alarm.hour, alarm.minute)
     val colors = MaterialTheme.colorScheme
+    var menu by remember { mutableStateOf(false) }
+    val deleteLabel = stringResource(R.string.delete_alarm)
+    // Press and hold for Delete; TalkBack offers it as an action on the card.
     Column(
         Modifier.fillMaxWidth().background(colors.surfaceContainerLow, RoundedCornerShape(16.dp))
-            .clickable(onClick = onOpen).padding(16.dp),
+            .combinedClickable(onClick = onOpen, onLongClick = { menu = true }, onLongClickLabel = deleteLabel)
+            .semantics { customActions = listOf(CustomAccessibilityAction(deleteLabel) { onDelete(); true }) }
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(
+                text = { Text(deleteLabel, color = colors.error) },
+                leadingIcon = { Icon(Icons.Filled.Delete, null, tint = colors.error) },
+                onClick = {
+                    menu = false
+                    onDelete()
+                },
+            )
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom) {
                 val textColor = if (on || reason != null) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.75f)
