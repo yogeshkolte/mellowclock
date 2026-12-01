@@ -1,8 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Peach sun over a periwinkle horizon, matching the iOS icon (tools/icon/make_icon.py). -->
+<!-- The fade ring, matching the iOS icon (tools/icon/make_icon.py): a clock rim that brightens
+     clockwise from almost invisible at 12 to full cream back at 12, like an alarm that starts
+     quietly. Hands at 7:00. Kept inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#AEC6F5" android:pathData="M54,40a18,18 0,0 0,-18,18h36a18,18 0,0 0,-18,-18z" />
-    <path android:fillColor="#8FD0CF" android:pathData="M30,60h48v4h-48z" />
-    <path android:fillColor="#8FD0CF" android:fillAlpha="0.5" android:pathData="M38,68h32v3h-32z" />
+    <!-- soft glow at the bright end -->
+    <path android:pathData="M54,24a8,8 0,1 1,0,16a8,8 0,1 1,0,-16z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="32" android:gradientRadius="8"
+                android:startColor="#4DF4F1E8" android:endColor="#00F4F1E8" />
+        </aapt:attr>
+    </path>
+    <!-- the ring; a sweep gradient starts at 3 o'clock, so the group turns it to start at 12 -->
+    <group android:rotation="-90" android:pivotX="54" android:pivotY="54">
+        <path android:strokeWidth="5.2" android:pathData="M54,32a22,22 0,1 1,0,44a22,22 0,1 1,0,-44z">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="sweep" android:centerX="54" android:centerY="54">
+                    <item android:offset="0" android:color="#2E2F6F72" />
+                    <item android:offset="0.5" android:color="#7A6E9FA0" />
+                    <item android:offset="0.8" android:color="#C7BFD3CF" />
+                    <item android:offset="1" android:color="#FFF4F1E8" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+    <!-- round cap at 12, the centre dot and the hands at 7:00 -->
+    <path android:fillColor="#F4F1E8" android:pathData="M54,29.4a2.6,2.6 0,1 1,0,5.2a2.6,2.6 0,1 1,0,-5.2z" />
+    <path android:fillColor="#F4F1E8" android:pathData="M54,51.7a2.3,2.3 0,1 1,0,4.6a2.3,2.3 0,1 1,0,-4.6z" />
+    <path android:strokeColor="#F4F1E8" android:strokeWidth="2.45" android:strokeLineCap="round"
+        android:pathData="M54,54L54,39.6M54,54L49.3,62.1" />
 </vector>

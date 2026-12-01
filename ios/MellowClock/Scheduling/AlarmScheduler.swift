@@ -84,3 +84,24 @@ struct AlarmKitScheduler: AlarmScheduling {
         return Weekday.allCases[all.firstIndex(of: d) ?? 0]
     }
 }
+
+#if DEBUG
+/// Debug builds only: a stand-in for AlarmKit that says alarms are allowed and keeps scheduled
+/// alarms in memory. The simulator can't grant AlarmKit permission, so App Store screenshots are
+/// taken with this. Turn it on with the launch argument `-MellowScreenshots YES`.
+final class ScreenshotScheduler: AlarmScheduling, @unchecked Sendable {
+    private let lock = NSLock()
+    private var alarms: [UUID: ScheduledAlarm] = [:]
+
+    func authorization() async -> AlarmAuthorization { .authorized }
+    func requestAuthorization() async -> AlarmAuthorization { .authorized }
+
+    func schedule(id: UUID, hour: Int, minute: Int, repeatDays: [Weekday], title: String, soundName: String) async throws {
+        lock.withLock { alarms[id] = ScheduledAlarm(id: id, hour: hour, minute: minute, repeatDays: repeatDays.sorted()) }
+    }
+
+    func cancel(id: UUID) throws { _ = lock.withLock { alarms.removeValue(forKey: id) } }
+
+    func scheduled() throws -> [ScheduledAlarm] { lock.withLock { Array(alarms.values) } }
+}
+#endif

@@ -27,3 +27,6 @@ __pycache__/
 *.mp3
 *.m4a
 *.flac
+
+# App Store submission working files (plan, listing copy, screenshots, marketing): kept local only.
+appstore/

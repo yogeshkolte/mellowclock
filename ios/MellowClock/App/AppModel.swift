@@ -40,8 +40,14 @@ final class AppModel {
     }
 
     static func live() -> AppModel {
-        AppModel(store: AlarmStore(url: AlarmStore.defaultURL()), library: .main(),
-                 scheduler: AlarmKitScheduler(), log: EventLog(url: EventLog.defaultURL()))
+        #if DEBUG
+        let scheduler: AlarmScheduling = UserDefaults.standard.bool(forKey: "MellowScreenshots")
+            ? ScreenshotScheduler() : AlarmKitScheduler()
+        #else
+        let scheduler: AlarmScheduling = AlarmKitScheduler()
+        #endif
+        return AppModel(store: AlarmStore(url: AlarmStore.defaultURL()), library: .main(),
+                        scheduler: scheduler, log: EventLog(url: EventLog.defaultURL()))
     }
 
     var alarms: [MellowAlarm] { store.alarms }
