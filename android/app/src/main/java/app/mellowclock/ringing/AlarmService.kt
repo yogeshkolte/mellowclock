@@ -15,7 +15,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import android.text.format.DateFormat
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -23,6 +22,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import app.mellowclock.AlarmRepository
 import app.mellowclock.R
+import app.mellowclock.ui.AlarmText
 import app.mellowclock.diagnostics.EventLog
 import app.mellowclock.graph
 import app.mellowclock.model.AlarmState
@@ -36,7 +36,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.Instant
-import java.util.Date
 import java.util.UUID
 
 /** What is ringing now, for the alarm screen and the alarm list's Dismiss bar. */
@@ -221,7 +220,7 @@ class AlarmService : Service() {
         super.onDestroy()
     }
 
-    private fun time(ms: Long) = DateFormat.getTimeFormat(this).format(Date(ms))
+    private fun time(ms: Long) = AlarmText.clock(this, Instant.ofEpochMilli(ms))
 
     companion object {
         const val ACTION_START = "app.mellowclock.START"

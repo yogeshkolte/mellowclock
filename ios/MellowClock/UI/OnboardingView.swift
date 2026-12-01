@@ -18,7 +18,7 @@ struct OnboardingView: View {
                 Text("Your phone's ringer volume sets how loud the end is. Turn it up if you sleep deeply.")
                 Text("MellowClock needs permission to ring alarms and show them on the lock screen.")
                 if let testAt {
-                    Text("Test alarm set for \(testAt.formatted(date: .omitted, time: .shortened)). Lock your phone and wait.")
+                    Text("Test alarm set for \(AlarmText.clock(testAt)). Lock your phone and wait.")
                         .foregroundStyle(Palette.tertiary)
                 }
                 if testFailed {

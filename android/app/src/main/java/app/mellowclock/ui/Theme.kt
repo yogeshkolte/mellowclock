@@ -1,7 +1,6 @@
 package app.mellowclock.ui
 
 import android.content.Context
-import android.text.format.DateFormat
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -58,10 +57,12 @@ fun MellowTheme(content: @Composable () -> Unit) {
 
 /** Shared text for the alarm list, editor and alarm screen. */
 object AlarmText {
-    /** "7:00" and "AM", or "07:00" and null in 24-hour format. */
+    /**
+     * "7:00" and "AM". The app always shows 12-hour time with AM/PM, matching the alarm editor,
+     * even when the phone uses 24-hour time.
+     */
     fun time(context: Context, hour: Int, minute: Int): Pair<String, String?> {
         val t = LocalTime.of(hour, minute)
-        if (DateFormat.is24HourFormat(context)) return t.format(DateTimeFormatter.ofPattern("HH:mm")) to null
         val locale = Locale.getDefault()
         return t.format(DateTimeFormatter.ofPattern("h:mm", locale)) to t.format(DateTimeFormatter.ofPattern("a", locale))
     }

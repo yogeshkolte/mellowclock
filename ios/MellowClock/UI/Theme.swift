@@ -47,20 +47,21 @@ extension Font {
 
 /// Shared text for the alarm list and editor.
 enum AlarmText {
+    /// "7:00" and "AM". The app always shows 12-hour time with AM/PM, matching the alarm editor,
+    /// even when the phone uses 24-hour time.
     static func time(hour: Int, minute: Int) -> (time: String, period: String?) {
-        var c = DateComponents()
-        c.hour = hour
-        c.minute = minute
-        let date = Calendar.current.date(from: c) ?? .now
-        let uses12h = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") ?? true
-        if uses12h {
-            let t = date.formatted(.dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
-            // The calendar's own AM/PM symbols. Splitting a formatted "7 AM" on a space fails:
-            // iOS separates them with a narrow no-break space.
-            let p = hour < 12 ? Calendar.current.amSymbol : Calendar.current.pmSymbol
-            return (t, p)
-        }
-        return (String(format: "%02d:%02d", hour, minute), nil)
+        let h12 = hour % 12 == 0 ? 12 : hour % 12
+        // The calendar's own AM/PM symbols. Splitting a formatted "7 AM" on a space fails:
+        // iOS separates them with a narrow no-break space.
+        let period = hour < 12 ? Calendar.current.amSymbol : Calendar.current.pmSymbol
+        return (String(format: "%d:%02d", h12, minute), period)
+    }
+
+    /// "7:00 AM" for a moment in time.
+    static func clock(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let (t, p) = time(hour: c.hour ?? 0, minute: c.minute ?? 0)
+        return p.map { "\(t) \($0)" } ?? t
     }
 
     static func repeatSummary(_ days: [Weekday]) -> String {

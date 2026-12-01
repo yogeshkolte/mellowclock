@@ -125,7 +125,7 @@ private struct NextAlarmLine: View {
     var body: some View {
         TimelineView(.everyMinute) { context in
             if let next = alarms.filter({ $0.state == .armed }).compactMap(\.nextFireAt).filter({ $0 > context.date }).min() {
-                Text("Next alarm in \(AlarmText.until(next, from: context.date)) · \(next.formatted(.dateTime.weekday(.abbreviated).hour().minute()))")
+                Text("Next alarm in \(AlarmText.until(next, from: context.date)) · \(next.formatted(.dateTime.weekday(.abbreviated))) \(AlarmText.clock(next))")
                     .font(.bodyMedium)
                     .foregroundStyle(Palette.onSurfaceVariant)
             }
