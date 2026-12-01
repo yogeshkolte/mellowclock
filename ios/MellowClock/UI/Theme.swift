@@ -1,35 +1,58 @@
 import SwiftUI
 import UIKit
 
-/// Colour tokens from the MellowClock design system ("Still water": calm teal with a soft sky-blue accent), dark and light.
-enum Palette {
-    static let primary = dynamic(0x8fd0cf, 0x2f6f72)
-    static let onPrimary = dynamic(0x003738, 0xffffff)
-    static let primaryContainer = dynamic(0x1f5558, 0xbfe4e3)
-    static let onPrimaryContainer = dynamic(0xbfe4e3, 0x002022)
-    static let secondary = dynamic(0xb0cccd, 0x4a6365)
-    static let secondaryContainer = dynamic(0x345053, 0xcce8e9)
-    static let onSecondaryContainer = dynamic(0xcce8e9, 0x051f21)
-    static let tertiary = dynamic(0xaec6f5, 0x4a6592)
-    static let tertiaryContainer = dynamic(0x2f4775, 0xd6e3ff)
-    static let onTertiaryContainer = dynamic(0xd6e3ff, 0x0a1d3f)
-    static let error = dynamic(0xffb4ab, 0xba1a1a)
-    static let errorContainer = dynamic(0x93000a, 0xffdad6)
-    static let onErrorContainer = dynamic(0xffdad6, 0x410002)
-    static let surface = dynamic(0x14272a, 0xf5f9f9)
-    static let surfaceLow = dynamic(0x1c3235, 0xeef4f4)
-    static let surfaceHigh = dynamic(0x243a3d, 0xe3eaea)
-    static let surfaceHighest = dynamic(0x2e4447, 0xdde4e4)
-    static let onSurface = dynamic(0xdde8e8, 0x172324)
-    static let onSurfaceVariant = dynamic(0xbec8c8, 0x3f4949)
-    static let outline = dynamic(0x8a9a9b, 0x6f7979)
-    static let outlineVariant = dynamic(0x3e5355, 0xbec8c8)
+/// The theme the person picked in Settings, saved on this iPhone.
+@MainActor @Observable
+final class ThemeStore {
+    static let shared = ThemeStore()
+    static let key = "theme"
 
-    private static func dynamic(_ dark: UInt32, _ light: UInt32) -> Color {
-        Color(uiColor: UIColor { $0.userInterfaceStyle == .light ? ui(light) : ui(dark) })
+    private let defaults: UserDefaults
+
+    var theme: ThemeID {
+        didSet { defaults.set(theme.rawValue, forKey: Self.key) }
     }
 
-    private static func ui(_ hex: UInt32) -> UIColor {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        theme = defaults.string(forKey: Self.key).flatMap(ThemeID.init(rawValue:)) ?? .stillWater
+    }
+}
+
+/// Colour tokens from the MellowClock design system for the current theme, dark and light.
+/// Reading one inside a view's body makes that view redraw when the theme changes.
+@MainActor
+enum Palette {
+    static var primary: Color { color(\.primary) }
+    static var onPrimary: Color { color(\.onPrimary) }
+    static var primaryContainer: Color { color(\.primaryContainer) }
+    static var onPrimaryContainer: Color { color(\.onPrimaryContainer) }
+    static var secondary: Color { color(\.secondary) }
+    static var secondaryContainer: Color { color(\.secondaryContainer) }
+    static var onSecondaryContainer: Color { color(\.onSecondaryContainer) }
+    static var tertiary: Color { color(\.tertiary) }
+    static var tertiaryContainer: Color { color(\.tertiaryContainer) }
+    static var onTertiaryContainer: Color { color(\.onTertiaryContainer) }
+    static var error: Color { color(\.error) }
+    static var errorContainer: Color { color(\.errorContainer) }
+    static var onErrorContainer: Color { color(\.onErrorContainer) }
+    static var surface: Color { color(\.surface) }
+    static var surfaceLow: Color { color(\.surfaceLow) }
+    static var surfaceHigh: Color { color(\.surfaceHigh) }
+    static var surfaceHighest: Color { color(\.surfaceHighest) }
+    static var onSurface: Color { color(\.onSurface) }
+    static var onSurfaceVariant: Color { color(\.onSurfaceVariant) }
+    static var outline: Color { color(\.outline) }
+    static var outlineVariant: Color { color(\.outlineVariant) }
+
+    private static func color(_ token: KeyPath<ThemeColors, UInt32> & Sendable) -> Color {
+        let theme = ThemeStore.shared.theme
+        return Color(uiColor: UIColor { traits in
+            ui((traits.userInterfaceStyle == .light ? theme.light : theme.dark)[keyPath: token])
+        })
+    }
+
+    nonisolated private static func ui(_ hex: UInt32) -> UIColor {
         UIColor(red: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255,
                 blue: CGFloat(hex & 0xff) / 255, alpha: 1)
     }

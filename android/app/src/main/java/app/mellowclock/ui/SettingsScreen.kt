@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -47,11 +49,11 @@ import java.io.File
 
 /**
  * Settings (design file 60, matching iOS file 37): health-check warnings with a button to the
- * system setting for each, the volume note, the diagnostics export and the licences.
+ * system setting for each, the volume note, the colour theme, the diagnostics export and the licences.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onLicences: () -> Unit) {
+fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onTheme: () -> Unit, onLicences: () -> Unit) {
     val context = LocalContext.current
     var health by remember { mutableStateOf(Health.check(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { health = Health.check(context) }
@@ -92,6 +94,14 @@ fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onLicences: () -> Unit) 
             }
             Text(stringResource(R.string.settings_volume), style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider()
+            Text(stringResource(R.string.settings_look), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.theme)) },
+                supportingContent = { Text(stringResource(ThemePrefs.current(context).value.label)) },
+                trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                modifier = Modifier.clickable(onClick = onTheme),
+            )
             HorizontalDivider()
             TextButton(onClick = { exportDiagnostics(context, graph) }) { Text(stringResource(R.string.export_diagnostics)) }
             Text(stringResource(R.string.diagnostics_note), style = MaterialTheme.typography.bodySmall,

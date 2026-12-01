@@ -93,4 +93,15 @@
     <string name="diagnostics_note">A list of recent alarm events, saved only on this phone. Nothing is sent unless you share it.</string>
     <string name="sound_licences">Sound licences</string>
     <string name="back">Back</string>
+    <string name="settings_look">Look</string>
+    <string name="theme">Theme</string>
+    <string name="theme_made_for">Made for the %1$s sound</string>
+    <string name="theme_still_water">Still water</string>
+    <string name="theme_forest_morning">Forest morning</string>
+    <string name="theme_open_sea">Open sea</string>
+    <string name="theme_dusk_chimes">Dusk chimes</string>
+    <string name="theme_cherry_blossom">Cherry blossom</string>
+    <string name="theme_northern_lights">Northern lights</string>
+    <string name="theme_mountain_mist">Mountain mist</string>
+    <string name="theme_moonlit_night">Moonlit night</string>
 </resources>

@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.edit
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -19,30 +20,22 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Colour tokens from the MellowClock design system ("Still water": calm teal with a soft sky-blue accent), the same as iOS. */
-private val Dark = darkColorScheme(
-    primary = Color(0xFF8FD0CF), onPrimary = Color(0xFF003738),
-    primaryContainer = Color(0xFF1F5558), onPrimaryContainer = Color(0xFFBFE4E3),
-    secondary = Color(0xFFB0CCCD), secondaryContainer = Color(0xFF345053), onSecondaryContainer = Color(0xFFCCE8E9),
-    tertiary = Color(0xFFAEC6F5), tertiaryContainer = Color(0xFF2F4775), onTertiaryContainer = Color(0xFFD6E3FF),
-    error = Color(0xFFFFB4AB), errorContainer = Color(0xFF93000A), onErrorContainer = Color(0xFFFFDAD6),
-    surface = Color(0xFF14272A), background = Color(0xFF14272A), onSurface = Color(0xFFDDE8E8), onBackground = Color(0xFFDDE8E8),
-    surfaceContainerLow = Color(0xFF1C3235), surfaceContainerHigh = Color(0xFF243A3D),
-    surfaceContainerHighest = Color(0xFF2E4447), onSurfaceVariant = Color(0xFFBEC8C8),
-    outline = Color(0xFF8A9A9B), outlineVariant = Color(0xFF3E5355),
-)
+/** The theme picked in Settings, saved on this phone. Colours for every theme are in Themes.kt. */
+object ThemePrefs {
+    private const val KEY = "theme"
+    private var state: MutableState<AppTheme>? = null
 
-private val Light = lightColorScheme(
-    primary = Color(0xFF2F6F72), onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFBFE4E3), onPrimaryContainer = Color(0xFF002022),
-    secondary = Color(0xFF4A6365), secondaryContainer = Color(0xFFCCE8E9), onSecondaryContainer = Color(0xFF051F21),
-    tertiary = Color(0xFF4A6592), tertiaryContainer = Color(0xFFD6E3FF), onTertiaryContainer = Color(0xFF0A1D3F),
-    error = Color(0xFFBA1A1A), errorContainer = Color(0xFFFFDAD6), onErrorContainer = Color(0xFF410002),
-    surface = Color(0xFFF5F9F9), background = Color(0xFFF5F9F9), onSurface = Color(0xFF172324), onBackground = Color(0xFF172324),
-    surfaceContainerLow = Color(0xFFEEF4F4), surfaceContainerHigh = Color(0xFFE3EAEA),
-    surfaceContainerHighest = Color(0xFFDDE4E4), onSurfaceVariant = Color(0xFF3F4949),
-    outline = Color(0xFF6F7979), outlineVariant = Color(0xFFBEC8C8),
-)
+    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
+
+    /** The current theme. Reading it in a composable recolours the screen when it changes. */
+    fun current(context: Context): MutableState<AppTheme> =
+        state ?: mutableStateOf(AppTheme.fromKey(prefs(context).getString(KEY, null))).also { state = it }
+
+    fun set(context: Context, theme: AppTheme) {
+        prefs(context).edit { putString(KEY, theme.key) }
+        current(context).value = theme
+    }
+}
 
 /** The clock sizes from the design system; the rest is the Material 3 type scale (Roboto). */
 object ClockText {
@@ -52,7 +45,8 @@ object ClockText {
 
 @Composable
 fun MellowTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, typography = Typography(), content = content)
+    val theme = ThemePrefs.current(LocalContext.current).value
+    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) theme.dark else theme.light, typography = Typography(), content = content)
 }
 
 /** Shared text for the alarm list, editor and alarm screen. */
