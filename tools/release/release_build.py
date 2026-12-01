@@ -15,6 +15,10 @@ Usage (from the repository root):
   tools/release/release_build.py sounds            stems and iOS files only, to listen to
   tools/release/release_build.py ios               signed App Store archive (.xcarchive)
   tools/release/release_build.py android           release app bundle (.aab)
+  tools/release/release_build.py android-device    debug build with the real sounds, installed on the
+                                                   connected Android phone (ANDROID_SERIAL)
+  tools/release/release_build.py ios-device        debug build with the real sounds, installed on the
+                                                   iPhone MELLOW_IOS_DEVICE (UDID)
 
 Environment:
   MELLOW_SOUNDS_DIR   the folder with the source files (default: the synced Google Drive
@@ -57,14 +61,15 @@ def sounds_dir(manifest):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    if mode not in ("sounds", "ios", "android"):
-        die("usage: release_build.py sounds|ios|android")
+    if mode not in ("sounds", "ios", "android", "android-device", "ios-device"):
+        die("usage: release_build.py sounds|ios|android|android-device|ios-device")
+    test_only = mode in ("sounds", "android-device", "ios-device")
     # The private sounds never go near CI.
     if os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS"):
         die("refusing to run in CI: the real sounds are private and only built on the owner's Mac")
 
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    if dirty and mode != "sounds":
+    if dirty and not test_only:
         die("commit or stash your changes first, so the build matches a commit")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -85,7 +90,7 @@ def main():
     # 1. A plain copy of the commit, with no .git.
     work = pathlib.Path(tempfile.mkdtemp(prefix="mellowclock-release-")) / "mellowclock"
     work.mkdir()
-    if dirty:  # sounds mode only: include uncommitted work, so you can listen before committing
+    if dirty:  # test modes only: include uncommitted work, so you can try it before committing
         files = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                                capture_output=True, check=True).stdout
         files = b"\0".join(f for f in files.split(b"\0") if f and (ROOT / f.decode()).exists())
@@ -120,6 +125,22 @@ def main():
             shutil.copy(work / "spec" / e["stemFile"], dest / f"{e['id']}_stem_android.wav")
             shutil.copy(work / "ios/MellowClock/Resources/Sounds" / e["iosFile"], dest / f"{e['id']}_ios_with_fade.wav")
         print(f"\nSounds to listen to: {dest}")
+    elif mode == "android-device":
+        env = dict(os.environ)
+        env.setdefault("ANDROID_HOME", str(pathlib.Path.home() / "Library/Android/sdk"))
+        if not env.get("ANDROID_SERIAL"):
+            die("set ANDROID_SERIAL to the phone's serial (adb devices), so the build can't go to the wrong device")
+        run(["./gradlew", "installDebug"], cwd=work / "android", env=env)
+        print(f"\nInstalled on {env['ANDROID_SERIAL']} (debug build, real sounds)")
+    elif mode == "ios-device":
+        team = os.environ.get("DEVELOPMENT_TEAM") or die("set DEVELOPMENT_TEAM to your Apple team ID")
+        device = os.environ.get("MELLOW_IOS_DEVICE") or die("set MELLOW_IOS_DEVICE to the iPhone's UDID (xcrun devicectl list devices)")
+        dd = work.parent / "dd"
+        run(["xcodebuild", "build", "-project", "ios/MellowClock.xcodeproj", "-scheme", "MellowClock", "-configuration", "Debug",
+             "-destination", f"id={device}", "-derivedDataPath", dd, f"DEVELOPMENT_TEAM={team}", "-allowProvisioningUpdates", "-quiet"], cwd=work)
+        run(["xcrun", "devicectl", "device", "install", "app", "--device", device,
+             dd / "Build/Products/Debug-iphoneos/MellowClock.app"], cwd=work)
+        print(f"\nInstalled on {device} (debug build, real sounds)")
     elif mode == "ios":
         team = os.environ.get("DEVELOPMENT_TEAM") or die("set DEVELOPMENT_TEAM to your Apple team ID")
         archive_path = out / "MellowClock.xcarchive"
