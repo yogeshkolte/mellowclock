@@ -4,67 +4,74 @@
   "sounds": [
     {
       "id": "birds",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Peaceful mornin_2026-12-01T15_07_52.mp3",
-      "sourceSha256": "3e837172b352b1dc97779706f14e88a420c4654fd53b94d0b748c203cbea5948",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Cheerful mornin.mp3",
+      "sourceSha256": "0ffed332b3837551c96d951422f39b75b818100f761dbf28fdd67a1b4990295d",
+      "sourceSeconds": [
+        7.0,
+        22.0
+      ],
+      "sourceSecondsWhy": "The birds go quiet after about 22 s (down to -56 dB), which would make the alarm end quieter than it began. 7-22 s is steady singing; it is looped to fill the clip, so the last seconds land on the loudest singing.",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "songbirds",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Soft morning bi_2026-12-01T14_52_22.mp3",
-      "sourceSha256": "28b365a2e2ee282a86d9b7a25a3ec162faf6305b7a55ff90cf1b15d8bafda96e",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Happy songbirds.mp3",
+      "sourceSha256": "591a1320816c0f04a1ba35748f3beffdec572140ba7d781b195cdb26d35f4609",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "woodland",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Distant woodlan_2026-12-01T14_54_21.mp3",
-      "sourceSha256": "c7e6ea539876beb269d4eaa02b2802adc9593db49871a05fa3a9d152728eced0",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Many sweet deli.mp3",
+      "sourceSha256": "de32f0fae4ae55c8ced3309633ce64776407292422934f83b39e0b475b9ddbf9",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "ocean",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Gentle rhythmic_2026-12-01T14_57_22.mp3",
-      "sourceSha256": "da0ff6bf867c96ca81a46ddf67b4b5ca4f1118eea51c997a2373aba4175bf2a0",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Soft sunny ocea.mp3",
+      "sourceSha256": "0ade53c078e2b0cd67e1b3fe4c178748cd4e63de6de8ca476e8608c992136116",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "beach",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Calm tropical b_2026-12-01T14_58_09.mp3",
-      "sourceSha256": "e62d99696e996003deb5198ee476c974e85522d46256b0735864fe88068981f9",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Bright peaceful.mp3",
+      "sourceSha256": "f494ce2c21368e20ddf78189edda581d5ec186239ae00b07bae9a2dae12c927c",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "water",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Calm alpine str_2026-12-01T15_01_25 (1).mp3",
-      "sourceSha256": "8118f9860df4a165d97732a21461d5a694e65369601da134617242d20ce596dc",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Sweet bubbling.mp3",
+      "sourceSha256": "e507601d3dd76c50e510e8022a3c67095579a6487a8a43b98955bb861a49e3cb",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "brook",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Gentle forest b_2026-12-01T15_00_22.mp3",
-      "sourceSha256": "3c6ea9dcda1f169d55fc3c369bf75d65226352591c9576f202a1f53ecc19c50b",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Delicate playfu.mp3",
+      "sourceSha256": "6e4daa1a38b4f2bf9ddcbeca93750db471bc8e042057771888d7599fe1b6e9bd",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "chimes",
-      "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Soft metal wind_2026-12-01T15_09_55.mp3",
-      "sourceSha256": "f7119a94fc2662d93fc1fdcad1e6ff83e12d1c494059e2ed6e11e5cf7f9d95af",
-      "sourceSeconds": [1.8, 13.8],
-      "sourceSecondsWhy": "The bells die away over the 30 s file (about -17 dB by 24 s), which cancels the fade. 1.8-13.8 s stays within 1 dB and is looped to fill the clip.",
-      "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
-      "source": "ElevenLabs Sound Effects v3"
+      "sourceFile": "Sweet crystal.mp3",
+      "sourceSha256": "65c5f4d4eff3236d3af630848ff647e12bd947072526b25ca32dc96d43262139",
+      "levelOut": true,
+      "levelOutWhy": "The bells die away by about 30 dB over the 20 s file, which would cancel the fade; levelOut raises the later part to an even level.",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
     },
     {
       "id": "melody",
-      "sourceFile": "ElevenLabs_audio_composition_2026-12-01T15_05_55.mp3",
-      "sourceSha256": "f04a40fdbd69690746ccf36e3d8e72d1ae9efe01fcf6512b5d84ada9fea54b37",
-      "licence": "Generated with ElevenLabs (audio composition) on a paid plan (2026-12-01): commercial use allowed, no credit required.",
+      "sourceFile": "Waking up to de.mp3",
+      "sourceSha256": "9f6e46ed2c4439b92fc83f61fdd5b499524439cc3969bc330b91d61378b277bb",
+      "levelOut": true,
+      "levelOutWhy": "The music dies away by about 35 dB over the 20 s file, which would cancel the fade; levelOut raises the later part to an even level.",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-01): commercial use allowed, no credit required.",
       "source": "ElevenLabs"
     }
   ]

@@ -7,7 +7,8 @@ only on the owner's Mac. It:
      made here can be committed or pushed;
   2. reads each sound in spec/release_sounds.json from the synced Google Drive folder and stops
      if a file is missing or its SHA-256 differs;
-  3. makes the stems (mellow-render stem), renders the iOS alarm files (mellow-render) and
+  3. cuts a stretch (sourceSeconds) or evens out a clip that dies away (levelOut) where the
+     manifest asks, makes the stems (mellow-render stem), renders the iOS alarm files (mellow-render) and
      writes the licences into that copy's catalog, then stops if any placeholder is left;
   4. builds what you ask for into an output folder outside the repo.
 
@@ -50,6 +51,52 @@ def sha256(path):
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def level_out(source, dest, max_boost_db=30.0):
+    """Decodes `source` to 16-bit WAV (afconvert) and evens out its level: a clip that dies away
+    (a struck bell, a piano phrase) is raised bit by bit to the level of its loudest second, so the
+    alarm's own fade is what the listener hears. Short swells and strikes stay as they are, because
+    the level is measured over about a second. The tail that is more than `max_boost_db` below the
+    loudest second is dropped instead of raised, so background noise isn't boosted."""
+    import array, math
+    full = dest.with_name(dest.stem + "_full.wav")
+    subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", str(source), str(full)], check=True)
+    with wave.open(str(full)) as w:
+        params, rate, ch = w.getparams(), w.getframerate(), w.getnchannels()
+        data = array.array("h", w.readframes(w.getnframes()))
+    win = rate // 4  # 250 ms steps
+    frames = len(data) // ch
+    steps = frames // win
+    if steps < 4:
+        die(f"{source.name}: too short to level out")
+    ms = [sum(v * v for v in data[i * win * ch:(i + 1) * win * ch]) / (win * ch) for i in range(steps)]
+    # Level over about a second (five steps), centred on each step.
+    env = [math.sqrt(sum(ms[max(0, i - 2):i + 3]) / len(ms[max(0, i - 2):i + 3])) + 1e-9 for i in range(steps)]
+    ref = max(env)
+    floor = ref * 10 ** (-max_boost_db / 20)
+    keep = max(i for i, e in enumerate(env) if e >= floor) + 1  # steps to keep
+    gains = [ref / e for e in env[:keep]]
+    out = array.array("h")
+    peak = 0.0
+    scaled = []
+    for f in range(keep * win):
+        # gain moves smoothly from one step's centre to the next
+        pos = f / win - 0.5
+        i = min(max(int(math.floor(pos)), 0), keep - 1)
+        j = min(i + 1, keep - 1)
+        t = min(max(pos - i, 0.0), 1.0)
+        g = gains[i] * (1 - t) + gains[j] * t
+        for c in range(ch):
+            v = data[f * ch + c] * g
+            scaled.append(v)
+            peak = max(peak, abs(v))
+    k = min(1.0, 32000 / peak) if peak else 1.0  # no clipping; the stem step sets the loudness later
+    out.extend(int(round(v * k)) for v in scaled)
+    with wave.open(str(dest), "wb") as o:
+        o.setparams(params)
+        o.writeframes(out.tobytes())
+    return dest
 
 
 def cut(source, start, end, dest):
@@ -129,6 +176,8 @@ def main():
         stem_in = src / s["sourceFile"]
         if "sourceSeconds" in s:  # use only this stretch; the stem step loops it to fill the clip
             stem_in = cut(stem_in, *s["sourceSeconds"], work.parent / f"{s['id']}_cut.wav")
+        if s.get("levelOut"):  # raise a clip that dies away, so the fade isn't cancelled
+            stem_in = level_out(stem_in, work.parent / f"{s['id']}_level.wav")
         run([render, "stem", "--in", stem_in, "--out", work / "spec" / e["stemFile"]], cwd=work)
         e["stemSha256"] = sha256(work / "spec" / e["stemFile"])
         e["licence"], e["source"] = s["licence"], s["source"]
