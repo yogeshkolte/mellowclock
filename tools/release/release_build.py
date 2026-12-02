@@ -25,10 +25,12 @@ Environment:
                       folder named in spec/release_sounds.json)
   MELLOW_RELEASE_OUT  where results go (default: ~/MellowClockReleases/<commit>)
   DEVELOPMENT_TEAM    Apple team ID, for ios
-  MELLOW_UPLOAD_KEYSTORE, MELLOW_UPLOAD_KEYSTORE_PASSWORD, MELLOW_UPLOAD_KEY_ALIAS,
-  MELLOW_UPLOAD_KEY_PASSWORD   Play upload key, for android (without them the bundle is unsigned)
+  MELLOW_UPLOAD_KEYSTORE  Play upload keystore, for android (default ~/MellowClockKeys/mellowclock-upload.jks;
+                          if there is none, the bundle is unsigned). The script asks for the passwords
+                          unless MELLOW_UPLOAD_KEYSTORE_PASSWORD / MELLOW_UPLOAD_KEY_PASSWORD are set.
+  MELLOW_UPLOAD_KEY_ALIAS key alias (default: upload)
 """
-import glob, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, wave
+import getpass, glob, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, wave
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -171,19 +173,28 @@ def main():
         env = dict(os.environ)
         env.setdefault("ANDROID_HOME", str(pathlib.Path.home() / "Library/Android/sdk"))
         cmd = ["./gradlew", "bundleRelease"]
-        keys = ["MELLOW_UPLOAD_KEYSTORE", "MELLOW_UPLOAD_KEYSTORE_PASSWORD", "MELLOW_UPLOAD_KEY_ALIAS", "MELLOW_UPLOAD_KEY_PASSWORD"]
-        signed = all(os.environ.get(k) for k in keys)
+        default_store = pathlib.Path.home() / "MellowClockKeys/mellowclock-upload.jks"
+        store = os.environ.get("MELLOW_UPLOAD_KEYSTORE") or (str(default_store) if default_store.is_file() else "")
+        signed = bool(store)
         if signed:
-            # Android Gradle's injected signing properties: the key stays outside the repo.
-            cmd += [f"-Pandroid.injected.signing.store.file={env[keys[0]]}",
-                    f"-Pandroid.injected.signing.store.password={env[keys[1]]}",
-                    f"-Pandroid.injected.signing.key.alias={env[keys[2]]}",
-                    f"-Pandroid.injected.signing.key.password={env[keys[3]]}"]
-        print("+ ./gradlew bundleRelease" + (" (signed with the upload key)" if signed else ""), flush=True)
-        subprocess.run(cmd, cwd=work / "android", env=env, check=True)
+            if not pathlib.Path(store).expanduser().is_file():
+                die(f"keystore not found: {store}")
+            store_pw = os.environ.get("MELLOW_UPLOAD_KEYSTORE_PASSWORD") or getpass.getpass(f"Password for {store}: ")
+            key_pw = os.environ.get("MELLOW_UPLOAD_KEY_PASSWORD") or \
+                getpass.getpass("Key password (press Enter if it's the same): ") or store_pw
+            # Android Gradle's injected signing properties, passed through the environment
+            # (ORG_GRADLE_PROJECT_*) so the passwords never appear in the command line or an error.
+            p = "ORG_GRADLE_PROJECT_android.injected.signing."
+            env[p + "store.file"] = str(pathlib.Path(store).expanduser())
+            env[p + "store.password"] = store_pw
+            env[p + "key.alias"] = os.environ.get("MELLOW_UPLOAD_KEY_ALIAS", "upload")
+            env[p + "key.password"] = key_pw
+        print("+ ./gradlew bundleRelease" + (f" (signed with {store})" if signed else ""), flush=True)
+        if subprocess.run(cmd, cwd=work / "android", env=env).returncode != 0:
+            die("gradle bundleRelease failed (see above); a wrong password shows as 'keystore password was incorrect'")
         aab = out / "mellowclock-release.aab"
         shutil.copy(work / "android/app/build/outputs/bundle/release/app-release.aab", aab)
-        print(f"\nApp bundle: {aab}" + ("" if signed else "\nNot signed: set the MELLOW_UPLOAD_KEY* variables to sign it for Play."))
+        print(f"\nApp bundle: {aab}" + ("" if signed else "\nNot signed: no upload keystore found (set MELLOW_UPLOAD_KEYSTORE)."))
 
     shutil.rmtree(work.parent, ignore_errors=True)
 
