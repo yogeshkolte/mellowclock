@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """Draws the MellowClock app icon as a 1024x1024 PNG with no transparency, standard library only.
 
-The icon is a "fade ring": a clock face whose rim brightens as it goes round, from almost
-invisible at 12 o'clock to full cream when it comes back to 12, like an alarm that starts
-quietly and reaches full volume. The hands show 7:00, a morning alarm. Still-water teal
-background. The Android adaptive icon (res/drawable/ic_launcher_*.xml) draws the same shapes.
+The "Aurora" icon from the 2026-12 design pack, redrawn full-bleed without the pack's inner tile:
+on a midnight background with a soft green glow below, a mint ring holds a rising half-sun, with
+a dot beneath it, and a blue arc above like a sound starting to spread. The Android adaptive icon
+(res/drawable/ic_launcher_*.xml) draws the same shapes; keep the numbers below in step with it.
 
 Usage: make_icon.py <out.png>
 """
 import math, struct, sys, zlib
 
 N = 1024
-TOP, BOTTOM = (0x24, 0x5A, 0x5E), (0x0F, 0x2E, 0x31)    # background gradient
-FAINT, CREAM = (0x2F, 0x6F, 0x72), (0xF4, 0xF1, 0xE8)   # ring start and end colours
-C = (0.5, 0.5)                                          # centre, in units of the icon width
-R, RING_W = 0.30, 0.036                                 # ring radius and half-width
-HAND_W = 0.017                                          # hand half-width
-MINUTE = (0.5, 0.5 - 0.20)                              # minute hand tip, at 12
-HOUR_ANGLE = math.radians(210)                          # hour hand at 7, clockwise from 12
-HOUR = (0.5 + 0.13 * math.sin(HOUR_ANGLE), 0.5 - 0.13 * math.cos(HOUR_ANGLE))
+BG = (0x0B, 0x10, 0x1D)                                 # midnight
+GLOW = (0x14, 0x3E, 0x39)                               # green glow under the glyph
+MINT, ARC = (0x4B, 0xE6, 0xD2), (0x62, 0x8C, 0xD2)
+# Shapes in units of the icon width, matching the 108dp Android viewport (54 + 72 * (u - 0.5)).
+C = 0.5
+RING_R, RING_W = 12.03 / 72, 1.225 / 72                 # ring radius and half-width
+SUN_Y, SUN_R = 0.5 + 2.85 / 72, 10.4 / 72               # half-sun: flat side at SUN_Y
+DOT_Y, DOT_R = 0.5 + 16.82 / 72, 3.06 / 72
+ARC_R, ARC_W = 20.59 / 72, 0.9175 / 72
+ARC_HALF = math.radians(55)                             # arc spans 55 degrees either side of 12
 
 
 def mix(a, b, t):
@@ -30,31 +32,23 @@ def cover(sd):
     return max(0.0, min(1.0, 0.5 - sd * N))
 
 
-def capsule(px, py, a, b, w):
-    ax, ay = a; bx, by = b
-    dx, dy = bx - ax, by - ay
-    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
-    return math.hypot(px - ax - t * dx, py - ay - t * dy) - w
-
-
 def pixel(x, y):
     px, py = (x + 0.5) / N, (y + 0.5) / N
-    c = mix(TOP, BOTTOM, py)
-    dx, dy = px - C[0], py - C[1]
+    g = math.hypot(px - 0.5, (py - 0.82) * 1.6)
+    c = mix(BG, GLOW, max(0.0, 1 - g / 0.42) ** 1.6)
+    dx, dy = px - C, py - C
     d = math.hypot(dx, dy)
-    # soft glow round the bright end of the ring (12 o'clock)
-    g = math.hypot(px - C[0], py - (C[1] - R))
-    c = mix(c, CREAM, 0.30 * math.exp(-(g / 0.075) ** 2))
-    # the ring: t runs 0 -> 1 clockwise from 12
-    t = (math.atan2(dx, -dy) / (2 * math.pi)) % 1.0
-    ring = cover(abs(d - R) - RING_W)
-    if ring:
-        c = mix(c, mix(FAINT, CREAM, t ** 1.3), ring * (0.18 + 0.82 * t ** 1.2))
-    # round cap where the ring is brightest, drawn over the faint start
-    c = mix(c, CREAM, cover(math.hypot(px - C[0], py - (C[1] - R)) - RING_W))
-    # hands at 7:00 and the centre dot
-    hands = min(capsule(px, py, C, MINUTE, HAND_W), capsule(px, py, C, HOUR, HAND_W), d - 0.032)
-    c = mix(c, CREAM, cover(hands))
+    # arc above the ring, with square ends
+    ang = abs(math.atan2(dx, -dy))
+    arc = max(abs(d - ARC_R) - ARC_W, (ang - ARC_HALF) * d)
+    c = mix(c, ARC, cover(arc))
+    # ring
+    c = mix(c, MINT, cover(abs(d - RING_R) - RING_W))
+    # half-sun: a disc cut flat at SUN_Y, kept inside the ring
+    sun = max(math.hypot(dx, py - SUN_Y) - SUN_R, py - SUN_Y, d - (RING_R - RING_W))
+    c = mix(c, MINT, cover(sun))
+    # dot
+    c = mix(c, MINT, cover(math.hypot(dx, py - DOT_Y) - DOT_R))
     return tuple(round(v) for v in c)
 
 

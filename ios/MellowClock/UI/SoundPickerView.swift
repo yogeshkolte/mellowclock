@@ -36,7 +36,7 @@ struct SoundPickerView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Palette.surfaceHigh)
+            .mellowScreen()
             .navigationTitle("Choose a sound")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -82,7 +82,7 @@ struct SoundPickerView: View {
             .buttonStyle(.borderless)
             .frame(width: 48, height: 48)
         }
-        .listRowBackground(isSelected ? Palette.primaryContainer : Color.clear)
+        .listRowBackground(isSelected ? Palette.primaryContainer : Palette.surfaceLow)
     }
 }
 

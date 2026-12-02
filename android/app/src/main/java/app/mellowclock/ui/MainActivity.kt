@@ -68,7 +68,7 @@ private fun MellowRoot() {
         }
         Screen.Settings -> {
             BackHandler { screen = Screen.List }
-            SettingsScreen(graph, onBack = { screen = Screen.List }, onTheme = { screen = Screen.Theme })
+            SettingsScreen(onBack = { screen = Screen.List }, onTheme = { screen = Screen.Theme })
         }
         Screen.Theme -> {
             BackHandler { screen = Screen.Settings }

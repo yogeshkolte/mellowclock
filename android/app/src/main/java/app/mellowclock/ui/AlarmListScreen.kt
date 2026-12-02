@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -26,6 +27,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -130,7 +132,7 @@ fun AlarmListScreen(graph: AppGraph, onEdit: (MellowAlarm, Boolean) -> Unit, onS
                 start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(),
                 bottom = padding.calculateBottomPadding() + 96.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ringing?.let { r ->
                 item {
@@ -172,7 +174,8 @@ fun AlarmListScreen(graph: AppGraph, onEdit: (MellowAlarm, Boolean) -> Unit, onS
                         deleting = alarm
                         scope.launch { swipe.reset() }
                     },
-                    backgroundContent = { DeleteBackground() },
+                    // Only while swiping: the glass and aurora cards are see-through.
+                    backgroundContent = { if (swipe.dismissDirection == SwipeToDismissBoxValue.EndToStart) DeleteBackground() },
                 ) {
                 AlarmCard(
                     alarm = alarm,
@@ -268,7 +271,8 @@ fun Banner(text: String, modifier: Modifier = Modifier) {
 @Composable
 private fun DeleteBackground() {
     Box(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(16.dp)).padding(horizontal = 24.dp),
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(LocalStyle.current.style.cornerRadius))
+            .padding(horizontal = 24.dp),
         contentAlignment = Alignment.CenterEnd,
     ) {
         Icon(Icons.Filled.Delete, stringResource(R.string.delete_alarm), tint = MaterialTheme.colorScheme.onErrorContainer)
@@ -295,7 +299,7 @@ private fun AlarmCard(alarm: MellowAlarm, soundName: String, onOpen: () -> Unit,
     val deleteLabel = stringResource(R.string.delete_alarm)
     // Press and hold for Delete; TalkBack offers it as an action on the card.
     Column(
-        Modifier.fillMaxWidth().background(colors.surfaceContainerLow, RoundedCornerShape(16.dp))
+        Modifier.fillMaxWidth().mellowCard(highlighted = on).clip(RoundedCornerShape(LocalStyle.current.style.cornerRadius))
             .combinedClickable(onClick = onOpen, onLongClick = { menu = true }, onLongClickLabel = deleteLabel)
             .semantics { customActions = listOf(CustomAccessibilityAction(deleteLabel) { onDelete(); true }) }
             .padding(16.dp),

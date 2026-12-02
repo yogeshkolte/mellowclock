@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed-icon version of the fade ring: the system tints it, so only alpha matters. -->
+<!-- Themed-icon version of the Aurora glyph: the system tints it, so only alpha matters. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:rotation="-90" android:pivotX="54" android:pivotY="54">
-        <path android:strokeWidth="5.2" android:pathData="M54,32a22,22 0,1 1,0,44a22,22 0,1 1,0,-44z">
-            <aapt:attr name="android:strokeColor">
-                <gradient android:type="sweep" android:centerX="54" android:centerY="54">
-                    <item android:offset="0" android:color="#33FFFFFF" />
-                    <item android:offset="1" android:color="#FFFFFFFF" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
-    <path android:fillColor="#FFFFFFFF" android:pathData="M54,29.4a2.6,2.6 0,1 1,0,5.2a2.6,2.6 0,1 1,0,-5.2z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M54,51.7a2.3,2.3 0,1 1,0,4.6a2.3,2.3 0,1 1,0,-4.6z" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.45" android:strokeLineCap="round"
-        android:pathData="M54,54L54,39.6M54,54L49.3,62.1" />
+    <!-- arc above the ring -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.835"
+        android:pathData="M37.13,42.19A20.59,20.59 0,0 1,70.87,42.19" />
+    <!-- ring -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.45"
+        android:pathData="M54,41.97a12.03,12.03 0,1 1,0,24.06a12.03,12.03 0,1 1,0,-24.06z" />
+    <!-- rising half-sun inside the ring -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M43.6,56.85A10.4,10.4 0,0 1,64.4,56.85Z" />
+    <!-- dot below -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,67.76a3.06,3.06 0,1 1,0,6.12a3.06,3.06 0,1 1,0,-6.12z" />
 </vector>

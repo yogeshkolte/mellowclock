@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Still-water teal gradient behind the fade ring, matching the iOS icon (tools/icon/make_icon.py). -->
+<!-- Midnight with a soft green glow low down, matching the iOS icon (tools/icon/make_icon.py). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0B101D" android:pathData="M0,0h108v108h-108z" />
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="108"
-                android:startColor="#245A5E" android:endColor="#0F2E31" />
+            <gradient android:type="radial" android:centerX="54" android:centerY="77" android:gradientRadius="30"
+                android:startColor="#FF143E39" android:endColor="#00143E39" />
         </aapt:attr>
     </path>
 </vector>

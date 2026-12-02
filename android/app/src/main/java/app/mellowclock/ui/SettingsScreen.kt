@@ -1,6 +1,5 @@
 package app.mellowclock.ui
 
-import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -24,7 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,22 +33,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import app.mellowclock.AppGraph
 import app.mellowclock.R
 import app.mellowclock.diagnostics.Health
-import java.io.File
 
 /**
  * Settings (design file 60, matching iOS file 37): health-check warnings with a button to the
- * system setting for each, the volume note, the colour theme, and the diagnostics export.
+ * system setting for each, the volume note, and the style and colour theme.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onTheme: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onTheme: () -> Unit) {
     val context = LocalContext.current
     var health by remember { mutableStateOf(Health.check(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { health = Health.check(context) }
@@ -95,14 +90,13 @@ fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onTheme: () -> Unit) {
             Text(stringResource(R.string.settings_look), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             ListItem(
                 headlineContent = { Text(stringResource(R.string.theme)) },
-                supportingContent = { Text(stringResource(ThemePrefs.current(context).value.label)) },
+                supportingContent = {
+                    Text(stringResource(R.string.theme_summary, stringResource(ThemePrefs.style(context).value.shortLabel),
+                        stringResource(ThemePrefs.current(context).value.label)))
+                },
                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
                 modifier = Modifier.clickable(onClick = onTheme),
             )
-            HorizontalDivider()
-            TextButton(onClick = { exportDiagnostics(context, graph) }) { Text(stringResource(R.string.export_diagnostics)) }
-            Text(stringResource(R.string.diagnostics_note), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -114,15 +108,4 @@ private fun Warning(text: String, intent: () -> Intent) {
     OutlinedButton(onClick = {
         runCatching { context.startActivity(intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }) { Text(stringResource(R.string.open_settings)) }
-}
-
-/** Copies the event log to the cache and opens the share sheet. Nothing is sent otherwise. */
-private fun exportDiagnostics(context: Context, graph: AppGraph) {
-    val dir = File(context.cacheDir, "diagnostics").apply { mkdirs() }
-    val out = File(dir, "mellowclock-events.jsonl")
-    out.writeText(graph.log.entries().joinToString("\n", postfix = "\n"))
-    val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", out)
-    val send = Intent(Intent.ACTION_SEND).setType("application/jsonl").putExtra(Intent.EXTRA_STREAM, uri)
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    context.startActivity(Intent.createChooser(send, context.getString(R.string.export_diagnostics)))
 }

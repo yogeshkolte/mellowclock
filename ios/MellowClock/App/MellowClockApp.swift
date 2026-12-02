@@ -12,7 +12,7 @@ struct MellowClockApp: App {
                 .overlay {
                     if !onboardingDone { OnboardingView(model: model) { onboardingDone = true } }
                 }
-                .preferredColorScheme(nil)
+                .preferredColorScheme(ThemeStore.shared.style.forcedScheme)
                 // Runs the Reconciler on launch and every time the app comes to the foreground.
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     if phase == .active { Task { await model.reconcile() } }

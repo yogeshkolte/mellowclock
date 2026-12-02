@@ -32,7 +32,7 @@ struct AlarmListView: View {
                                 Button("Delete", systemImage: "trash") { deleting = alarm }
                                     .tint(Palette.error)
                             }
-                            .contentShape(.contextMenuPreview, .rect(cornerRadius: 16))
+                            .contentShape(.contextMenuPreview, .rect(cornerRadius: ThemeStore.shared.style.cornerRadius))
                             .contextMenu {
                                 Button("Delete alarm", systemImage: "trash", role: .destructive) { deleting = alarm }
                             }
@@ -41,12 +41,13 @@ struct AlarmListView: View {
                 }
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                // Room between cards for the clay shadows.
+                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .contentMargins(.bottom, 96, for: .scrollContent)
-            .background(Palette.surface)
+            .mellowScreen()
             .navigationTitle("Alarms")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -91,9 +92,8 @@ struct AlarmListView: View {
             Image(systemName: "plus")
                 .font(.title2)
                 .frame(width: 56, height: 56)
-                .background(Palette.primaryContainer, in: .rect(cornerRadius: 16))
+                .mellowCard(fill: Palette.primaryContainer, highlighted: true, cornerRadius: 18)
                 .foregroundStyle(Palette.onPrimaryContainer)
-                .shadow(color: .black.opacity(0.3), radius: 6, y: 4)
         }
         .accessibilityLabel("Add alarm")
         .opacity(model.canAddAlarm ? 1 : 0.38)
@@ -273,6 +273,6 @@ private struct AlarmCard: View {
             }
         }
         .padding(16)
-        .background(Palette.surfaceLow, in: .rect(cornerRadius: 16))
+        .mellowCard(highlighted: on)
     }
 }

@@ -1,33 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The fade ring, matching the iOS icon (tools/icon/make_icon.py): a clock rim that brightens
-     clockwise from almost invisible at 12 to full cream back at 12, like an alarm that starts
-     quietly. Hands at 7:00. Kept inside the 66dp safe zone. -->
+<!-- The Aurora glyph, matching the iOS icon (tools/icon/make_icon.py). Inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- soft glow at the bright end -->
-    <path android:pathData="M54,24a8,8 0,1 1,0,16a8,8 0,1 1,0,-16z">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="radial" android:centerX="54" android:centerY="32" android:gradientRadius="8"
-                android:startColor="#4DF4F1E8" android:endColor="#00F4F1E8" />
-        </aapt:attr>
-    </path>
-    <!-- the ring; a sweep gradient starts at 3 o'clock, so the group turns it to start at 12 -->
-    <group android:rotation="-90" android:pivotX="54" android:pivotY="54">
-        <path android:strokeWidth="5.2" android:pathData="M54,32a22,22 0,1 1,0,44a22,22 0,1 1,0,-44z">
-            <aapt:attr name="android:strokeColor">
-                <gradient android:type="sweep" android:centerX="54" android:centerY="54">
-                    <item android:offset="0" android:color="#2E2F6F72" />
-                    <item android:offset="0.5" android:color="#7A6E9FA0" />
-                    <item android:offset="0.8" android:color="#C7BFD3CF" />
-                    <item android:offset="1" android:color="#FFF4F1E8" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
-    <!-- round cap at 12, the centre dot and the hands at 7:00 -->
-    <path android:fillColor="#F4F1E8" android:pathData="M54,29.4a2.6,2.6 0,1 1,0,5.2a2.6,2.6 0,1 1,0,-5.2z" />
-    <path android:fillColor="#F4F1E8" android:pathData="M54,51.7a2.3,2.3 0,1 1,0,4.6a2.3,2.3 0,1 1,0,-4.6z" />
-    <path android:strokeColor="#F4F1E8" android:strokeWidth="2.45" android:strokeLineCap="round"
-        android:pathData="M54,54L54,39.6M54,54L49.3,62.1" />
+    <!-- arc above the ring -->
+    <path android:strokeColor="#628CD2" android:strokeWidth="1.835"
+        android:pathData="M37.13,42.19A20.59,20.59 0,0 1,70.87,42.19" />
+    <!-- ring -->
+    <path android:strokeColor="#4BE6D2" android:strokeWidth="2.45"
+        android:pathData="M54,41.97a12.03,12.03 0,1 1,0,24.06a12.03,12.03 0,1 1,0,-24.06z" />
+    <!-- rising half-sun inside the ring -->
+    <path android:fillColor="#4BE6D2" android:pathData="M43.6,56.85A10.4,10.4 0,0 1,64.4,56.85Z" />
+    <!-- dot below -->
+    <path android:fillColor="#4BE6D2" android:pathData="M54,67.76a3.06,3.06 0,1 1,0,6.12a3.06,3.06 0,1 1,0,-6.12z" />
 </vector>

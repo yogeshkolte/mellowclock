@@ -25,15 +25,21 @@ struct AlarmEditorView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 20) {
                     timeSection
-                    Divider().overlay(Palette.outlineVariant)
+                        .padding(.vertical, 12)
+                        .mellowCard()
                     RepeatSection(days: $draft.repeatDays)
-                    Divider().overlay(Palette.outlineVariant)
-                    TextField("Label (optional)", text: labelBinding)
-                        .padding(12)
-                        .background(Palette.surfaceHighest, in: .rect(cornerRadius: 4))
-                    soundRow
+                        .padding(16)
+                        .mellowCard()
+                    VStack(spacing: 12) {
+                        TextField("Label (optional)", text: labelBinding)
+                            .padding(12)
+                            .background(Palette.surfaceHighest, in: .rect(cornerRadius: 12))
+                        soundRow
+                    }
+                    .padding(16)
+                    .mellowCard()
                     if !isNew {
                         Button("Delete alarm", systemImage: "trash", role: .destructive) { confirmDelete = true }
                             .foregroundStyle(Palette.error)
@@ -42,7 +48,7 @@ struct AlarmEditorView: View {
                 }
                 .padding(16)
             }
-            .background(Palette.surface)
+            .mellowScreen()
             .navigationTitle(isNew ? "New alarm" : "Edit alarm")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -155,8 +161,8 @@ private struct RepeatSection: View {
                                 .font(.labelLarge)
                                 .padding(.horizontal, 12)
                                 .frame(height: 32)
-                                .background(selected ? Palette.secondaryContainer : .clear, in: .rect(cornerRadius: 8))
-                                .overlay { RoundedRectangle(cornerRadius: 8).stroke(selected ? .clear : Palette.outline) }
+                                    .background(selected ? Palette.secondaryContainer : .clear, in: .capsule)
+                                .overlay { Capsule().stroke(selected ? .clear : Palette.outline) }
                                 .foregroundStyle(selected ? Palette.onSecondaryContainer : Palette.onSurfaceVariant)
                         }
                         .buttonStyle(.plain)

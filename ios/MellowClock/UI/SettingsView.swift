@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Settings (design file 37): the AlarmKit permission with a link to system Settings, the
-/// colour theme and the diagnostics export.
+/// Settings (design file 37): the AlarmKit permission with a link to system Settings, and the
+/// style and colour theme.
 struct SettingsView: View {
     let model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -9,6 +9,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Group {
                 Section("Alarms") {
                     LabeledContent("Permission", value: permissionText)
                     if model.reconciler.status.authorization != .authorized {
@@ -24,15 +25,14 @@ struct SettingsView: View {
                     NavigationLink {
                         ThemePickerView(library: model.library)
                     } label: {
-                        LabeledContent("Theme", value: ThemeStore.shared.theme.name)
+                        LabeledContent("Theme", value: "\(ThemeStore.shared.style.shortName) · \(ThemeStore.shared.theme.name)")
                     }
                 }
-                Section {
-                    ShareLink("Export diagnostics", item: model.log.url)
-                } footer: {
-                    Text("A list of recent alarm events, saved only on this iPhone. Nothing is sent unless you share it.")
                 }
+                .listRowBackground(Palette.surfaceLow)
             }
+            .scrollContentBackground(.hidden)
+            .mellowScreen()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

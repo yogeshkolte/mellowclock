@@ -1,11 +1,12 @@
 import SwiftUI
 import UIKit
 
-/// The theme the person picked in Settings, saved on this iPhone.
+/// The colour theme and surface style the person picked in Settings, saved on this iPhone.
 @MainActor @Observable
 final class ThemeStore {
     static let shared = ThemeStore()
     static let key = "theme"
+    static let styleKey = "style"
 
     private let defaults: UserDefaults
 
@@ -13,14 +14,20 @@ final class ThemeStore {
         didSet { defaults.set(theme.rawValue, forKey: Self.key) }
     }
 
+    var style: StyleID {
+        didSet { defaults.set(style.rawValue, forKey: Self.styleKey) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         theme = defaults.string(forKey: Self.key).flatMap(ThemeID.init(rawValue:)) ?? .stillWater
+        style = defaults.string(forKey: Self.styleKey).flatMap(StyleID.init(rawValue:)) ?? .default
     }
 }
 
-/// Colour tokens from the MellowClock design system for the current theme, dark and light.
-/// Reading one inside a view's body makes that view redraw when the theme changes.
+/// Colour tokens from the MellowClock design system for the current theme, dark and light. The
+/// surface and text tokens come from the current style instead when it sets them (StyleSurfaces).
+/// Reading one inside a view's body makes that view redraw when the theme or style changes.
 @MainActor
 enum Palette {
     static var primary: Color { color(\.primary) }
@@ -47,14 +54,18 @@ enum Palette {
 
     private static func color(_ token: KeyPath<ThemeColors, UInt32> & Sendable) -> Color {
         let theme = ThemeStore.shared.theme
+        let style = ThemeStore.shared.style
         return Color(uiColor: UIColor { traits in
-            ui((traits.userInterfaceStyle == .light ? theme.light : theme.dark)[keyPath: token])
+            let dark = traits.userInterfaceStyle == .dark
+            if let argb = style.surfaces(dark: dark).override(token) { return ui(argb) }
+            return ui(0xFF000000 | (dark ? theme.dark : theme.light)[keyPath: token])
         })
     }
 
-    nonisolated private static func ui(_ hex: UInt32) -> UIColor {
-        UIColor(red: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255,
-                blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+    /// 0xAARRGGBB.
+    nonisolated private static func ui(_ argb: UInt32) -> UIColor {
+        UIColor(red: CGFloat((argb >> 16) & 0xff) / 255, green: CGFloat((argb >> 8) & 0xff) / 255,
+                blue: CGFloat(argb & 0xff) / 255, alpha: CGFloat(argb >> 24) / 255)
     }
 }
 

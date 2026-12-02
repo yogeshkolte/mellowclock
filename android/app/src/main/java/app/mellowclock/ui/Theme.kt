@@ -1,6 +1,14 @@
 package app.mellowclock.ui
 
+import android.app.Activity
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -20,10 +28,12 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** The theme picked in Settings, saved on this phone. Colours for every theme are in Themes.kt. */
+/** The colour theme and style picked in Settings, saved on this phone. Colours for every theme are in Themes.kt. */
 object ThemePrefs {
     private const val KEY = "theme"
+    private const val STYLE_KEY = "style"
     private var state: MutableState<AppTheme>? = null
+    private var styleState: MutableState<AppStyle>? = null
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
 
@@ -35,6 +45,15 @@ object ThemePrefs {
         prefs(context).edit { putString(KEY, theme.key) }
         current(context).value = theme
     }
+
+    /** The current style. Reading it in a composable restyles the screen when it changes. */
+    fun style(context: Context): MutableState<AppStyle> =
+        styleState ?: mutableStateOf(AppStyle.fromKey(prefs(context).getString(STYLE_KEY, null))).also { styleState = it }
+
+    fun setStyle(context: Context, style: AppStyle) {
+        prefs(context).edit { putString(STYLE_KEY, style.key) }
+        style(context).value = style
+    }
 }
 
 /** The clock sizes from the design system; the rest is the Material 3 type scale (Roboto). */
@@ -43,10 +62,34 @@ object ClockText {
     val hero = TextStyle(fontSize = 96.sp, fontWeight = FontWeight.ExtraLight)
 }
 
+/** The colour theme and style around every screen, with the style's background behind it. */
 @Composable
 fun MellowTheme(content: @Composable () -> Unit) {
-    val theme = ThemePrefs.current(LocalContext.current).value
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) theme.dark else theme.light, typography = Typography(), content = content)
+    val context = LocalContext.current
+    val theme = ThemePrefs.current(context).value
+    val style = ThemePrefs.style(context).value
+    val dark = style.forcedDark ?: isSystemInDarkTheme()
+    val base = if (dark) theme.dark else theme.light
+    // Status and navigation bar icons follow the style's mode, not the phone's.
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            (view.context as? Activity)?.window?.let { window ->
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
+        }
+    }
+    CompositionLocalProvider(LocalStyle provides StyleState(style, dark, base)) {
+        MaterialTheme(colorScheme = base.styled(style.surfaces(dark)), typography = Typography()) {
+            Box(Modifier.fillMaxSize()) {
+                StyleBackdrop()
+                content()
+            }
+        }
+    }
 }
 
 /** Shared text for the alarm list, editor and alarm screen. */

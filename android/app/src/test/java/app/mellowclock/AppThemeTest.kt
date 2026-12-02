@@ -1,5 +1,6 @@
 package app.mellowclock
 
+import app.mellowclock.ui.AppStyle
 import app.mellowclock.ui.AppTheme
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -20,4 +21,14 @@ class AppThemeTest {
 
     @Test fun `one theme is made for each bundled sound`() =
         assertEquals(listOf("birds", "chimes", "ocean", "water"), AppTheme.entries.mapNotNull { it.soundId }.sorted())
+
+    @Test fun `style keys match iOS and unknown ones fall back to aurora`() {
+        assertEquals(listOf("glass", "aurora", "clay"), AppStyle.entries.map { it.key })
+        assertEquals(AppStyle.AURORA, AppStyle.fromKey(null))
+        assertEquals(AppStyle.CLAY, AppStyle.fromKey("clay"))
+        assertEquals(AppStyle.AURORA, AppStyle.fromKey("neon"))
+    }
+
+    @Test fun `aurora is always dark, clay always light, glass follows the phone`() =
+        assertEquals(listOf(null, true, false), AppStyle.entries.map { it.forcedDark })
 }

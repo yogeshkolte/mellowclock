@@ -31,7 +31,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -129,7 +128,7 @@ fun AlarmEditorScreen(graph: AppGraph, original: MellowAlarm, isNew: Boolean, on
             Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().mellowCard().padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 WheelTimePicker(hour, minute, onChange = { h, m ->
                     hour = h
                     minute = m
@@ -148,9 +147,8 @@ fun AlarmEditorScreen(graph: AppGraph, original: MellowAlarm, isNew: Boolean, on
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            RepeatSection(days) { days = it }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Box(Modifier.fillMaxWidth().mellowCard().padding(16.dp)) { RepeatSection(days) { days = it } }
+            Column(Modifier.fillMaxWidth().mellowCard().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedTextField(
                 value = label,
                 onValueChange = { label = it.take(MellowAlarm.MAX_LABEL_LENGTH) },
@@ -172,6 +170,7 @@ fun AlarmEditorScreen(graph: AppGraph, original: MellowAlarm, isNew: Boolean, on
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             }
             if (!isNew) {
                 TextButton(onClick = { confirmDelete = true }) {

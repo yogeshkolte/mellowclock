@@ -94,8 +94,6 @@
     <string name="health_dnd">Do Not Disturb is blocking alarms.</string>
     <string name="health_battery">Battery optimisation may stop MellowClock on this phone. Allow it to run in the background.</string>
     <string name="open_settings">Open settings</string>
-    <string name="export_diagnostics">Export diagnostics</string>
-    <string name="diagnostics_note">A list of recent alarm events, saved only on this phone. Nothing is sent unless you share it.</string>
     <string name="back">Back</string>
     <string name="settings_look">Look</string>
     <string name="theme">Theme</string>
@@ -108,4 +106,16 @@
     <string name="theme_northern_lights">Northern lights</string>
     <string name="theme_mountain_mist">Mountain mist</string>
     <string name="theme_moonlit_night">Moonlit night</string>
+    <string name="style">Style</string>
+    <string name="colour">Colour</string>
+    <string name="theme_summary">%1$s · %2$s</string>
+    <string name="style_glass">Frosted glass</string>
+    <string name="style_glass_short">Glass</string>
+    <string name="style_glass_blurb">Light and airy. Follows your phone\'s light or dark mode.</string>
+    <string name="style_aurora">Aurora night</string>
+    <string name="style_aurora_short">Aurora</string>
+    <string name="style_aurora_blurb">Always dark, with a soft glow. Easy on the eyes at night.</string>
+    <string name="style_clay">Soft clay</string>
+    <string name="style_clay_short">Clay</string>
+    <string name="style_clay_blurb">Warm and matte. Always light.</string>
 </resources>

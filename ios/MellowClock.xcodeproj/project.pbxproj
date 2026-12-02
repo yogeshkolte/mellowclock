@@ -30,6 +30,7 @@
 		83603CD396ABABD1FFB0CE9F /* fade_spec_v1.json in Resources */ = {isa = PBXBuildFile; fileRef = AA32505D73A51C428E5E5A94 /* fade_spec_v1.json */; };
 		8BCAD8FAD431FBFE0EE9B49E /* mellow_brook_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 627284DCA34B217BB82E22A9 /* mellow_brook_v1.wav */; };
 		A2F716FAE570BC8CE2B87353 /* SoundLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7237E7FCB62039CFC6455DBD /* SoundLibrary.swift */; };
+		A6ACE4E67E1BEBB053408B70 /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4342513446486F1BD75E833E /* Style.swift */; };
 		AD75276F06263305F8AAC39E /* AlarmRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */; };
 		B5B6DB90D87071E7B63B0617 /* AlarmRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAB23DA05E43713D2BD92C6 /* AlarmRulesTests.swift */; };
 		B5C8FEFD6B0E948938726BA4 /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA7CC7B5C6346C85954DF4A /* SoundPickerView.swift */; };
@@ -65,6 +66,7 @@
 		27B2DF59D0EFA23022359CC7 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		2E1849AF97E3F3CBC285B3AA /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		419B9330260ED51E86730A8E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4342513446486F1BD75E833E /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
 		54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRules.swift; sourceTree = "<group>"; };
 		5E4EFBF8FC007425A60F797D /* alarm_store_v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = alarm_store_v1.json; sourceTree = "<group>"; };
 		627284DCA34B217BB82E22A9 /* mellow_brook_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_brook_v1.wav; sourceTree = "<group>"; };
@@ -136,6 +138,7 @@
 				C553113EDC6874C478753E80 /* OnboardingView.swift */,
 				419B9330260ED51E86730A8E /* SettingsView.swift */,
 				AAA7CC7B5C6346C85954DF4A /* SoundPickerView.swift */,
+				4342513446486F1BD75E833E /* Style.swift */,
 				AD40BE790D0A0ED87BE168D2 /* Theme.swift */,
 				7FE816FD1D9F39503FFE8773 /* ThemePickerView.swift */,
 				DC0BE015AB6F19B3AC1DBE2E /* Themes.swift */,
@@ -441,6 +444,7 @@
 				065F6BCFD524819DD3D69312 /* SettingsView.swift in Sources */,
 				A2F716FAE570BC8CE2B87353 /* SoundLibrary.swift in Sources */,
 				B5C8FEFD6B0E948938726BA4 /* SoundPickerView.swift in Sources */,
+				A6ACE4E67E1BEBB053408B70 /* Style.swift in Sources */,
 				82127E125BD0F3EC11E9BE34 /* Theme.swift in Sources */,
 				5D374120C719517EB75D4476 /* ThemePickerView.swift in Sources */,
 				7C8630DECC9E923C1FED5F01 /* Themes.swift in Sources */,

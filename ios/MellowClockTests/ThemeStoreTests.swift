@@ -32,6 +32,25 @@ struct ThemeStoreTests {
         #expect(ThemeStore(defaults: defaults).theme == .stillWater)
     }
 
+    @Test("A new install uses the aurora style; the picked style is saved and read back")
+    func style() {
+        let defaults = freshDefaults()
+        #expect(ThemeStore(defaults: defaults).style == .aurora)
+        ThemeStore(defaults: defaults).style = .clay
+        #expect(defaults.string(forKey: ThemeStore.styleKey) == "clay")
+        #expect(ThemeStore(defaults: defaults).style == .clay)
+        defaults.set("neon", forKey: ThemeStore.styleKey)
+        #expect(ThemeStore(defaults: defaults).style == .aurora)
+    }
+
+    @Test("Aurora is always dark, clay always light, glass follows the phone")
+    func styleSchemes() {
+        #expect(StyleID.allCases.map(\.rawValue) == ["glass", "aurora", "clay"])
+        #expect(StyleID.aurora.forcedScheme == .dark)
+        #expect(StyleID.clay.forcedScheme == .light)
+        #expect(StyleID.glass.forcedScheme == nil)
+    }
+
     @Test("Eight themes, one made for each bundled sound")
     func catalogue() {
         #expect(ThemeID.allCases.count == 8)
