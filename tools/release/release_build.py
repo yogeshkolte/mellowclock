@@ -28,7 +28,7 @@ Environment:
   MELLOW_UPLOAD_KEYSTORE, MELLOW_UPLOAD_KEYSTORE_PASSWORD, MELLOW_UPLOAD_KEY_ALIAS,
   MELLOW_UPLOAD_KEY_PASSWORD   Play upload key, for android (without them the bundle is unsigned)
 """
-import glob, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
+import glob, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, wave
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -48,6 +48,22 @@ def sha256(path):
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def cut(source, start, end, dest):
+    """Decodes `source` to 16-bit WAV (afconvert) and keeps only start..end seconds."""
+    full = dest.with_name(dest.stem + "_full.wav")
+    subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", str(source), str(full)], check=True)
+    with wave.open(str(full)) as w:
+        params, rate = w.getparams(), w.getframerate()
+        if not 0 <= start < end <= w.getnframes() / rate:
+            die(f"{source.name}: sourceSeconds {start}-{end} is outside the file")
+        w.setpos(int(start * rate))
+        frames = w.readframes(int((end - start) * rate))
+    with wave.open(str(dest), "wb") as o:
+        o.setparams(params)
+        o.writeframes(frames)
+    return dest
 
 
 def sounds_dir(manifest):
@@ -108,7 +124,10 @@ def main():
     by_id = {e["id"]: e for e in catalog}
     for s in manifest["sounds"]:
         e = by_id.get(s["id"]) or die(f"{s['id']} is not in the catalog")
-        run([render, "stem", "--in", src / s["sourceFile"], "--out", work / "spec" / e["stemFile"]], cwd=work)
+        stem_in = src / s["sourceFile"]
+        if "sourceSeconds" in s:  # use only this stretch; the stem step loops it to fill the clip
+            stem_in = cut(stem_in, *s["sourceSeconds"], work.parent / f"{s['id']}_cut.wav")
+        run([render, "stem", "--in", stem_in, "--out", work / "spec" / e["stemFile"]], cwd=work)
         e["stemSha256"] = sha256(work / "spec" / e["stemFile"])
         e["licence"], e["source"] = s["licence"], s["source"]
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n")

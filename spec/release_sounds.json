@@ -55,6 +55,8 @@
       "id": "chimes",
       "sourceFile": "ElevenLabs_audio_elevenlabs-sound-effects-v3_Soft metal wind_2026-12-01T15_09_55.mp3",
       "sourceSha256": "f7119a94fc2662d93fc1fdcad1e6ff83e12d1c494059e2ed6e11e5cf7f9d95af",
+      "sourceSeconds": [1.8, 13.8],
+      "sourceSecondsWhy": "The bells die away over the 30 s file (about -17 dB by 24 s), which cancels the fade. 1.8-13.8 s stays within 1 dB and is looped to fill the clip.",
       "licence": "Generated with ElevenLabs Sound Effects on a paid plan (2026-12-01): commercial use allowed, no credit required.",
       "source": "ElevenLabs Sound Effects v3"
     },
