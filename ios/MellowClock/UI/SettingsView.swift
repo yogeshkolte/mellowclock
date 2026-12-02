@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Settings (design file 37): the AlarmKit permission with a link to system Settings, the
-/// colour theme, the diagnostics export and the licences screen.
+/// colour theme and the diagnostics export.
 struct SettingsView: View {
     let model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -32,9 +32,6 @@ struct SettingsView: View {
                 } footer: {
                     Text("A list of recent alarm events, saved only on this iPhone. Nothing is sent unless you share it.")
                 }
-                Section {
-                    NavigationLink("Sound licences") { LicencesView(sounds: model.library.bundled) }
-                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -50,20 +47,5 @@ struct SettingsView: View {
         case .denied: "Not allowed"
         case .notDetermined: "Not asked yet"
         }
-    }
-}
-
-struct LicencesView: View {
-    let sounds: [BundledSound]
-
-    var body: some View {
-        List(sounds) { s in
-            VStack(alignment: .leading, spacing: 4) {
-                Text(s.displayName).font(.titleMedium)
-                Text(s.licence).font(.bodyMedium).foregroundStyle(Palette.onSurfaceVariant)
-                if s.source != "PLACEHOLDER" { Text(s.source).font(.footnote).foregroundStyle(Palette.onSurfaceVariant) }
-            }
-        }
-        .navigationTitle("Sound licences")
     }
 }

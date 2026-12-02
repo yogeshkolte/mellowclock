@@ -818,9 +818,9 @@ Where the Stage 2 apps differ from the file list below, and why:
 *   **Type / Scope**: SwiftUI sheet.
 *   **Proposed Changes**: Bundled and imported sounds, each with a preview button that plays the rendered file through `AVAudioPlayer` at media volume. "Import sound" opens `.fileImporter` with `[.audio]`. Swipe to delete an imported sound; if alarms use it, a confirmation dialog with the count, then `AppModel.deleteSound`. Import progress and rejection messages appear as a row in the sheet.
 
-##### 37. `ios/MellowClock/UI/OnboardingView.swift`, `SettingsView.swift`, `LicencesView.swift` (Create) — Stage 2
+##### 37. `ios/MellowClock/UI/OnboardingView.swift`, `SettingsView.swift` (Create) — Stage 2
 *   **Type / Scope**: SwiftUI screens.
-*   **Proposed Changes**: Onboarding explains that the alarm starts quietly and that the ringer volume sets the loudest point, requests AlarmKit authorization, and offers "Test in 1 minute": a temporary AlarmKit alarm that is never stored and does not count toward the limit or the same-minute rule. Settings shows the authorization state with a link to system Settings, the diagnostics export and the licences screen, which lists each bundled sound's licence from the catalogue.
+*   **Proposed Changes**: Onboarding explains that the alarm starts quietly and that the ringer volume sets the loudest point, requests AlarmKit authorization, and offers "Test in 1 minute": a temporary AlarmKit alarm that is never stored and does not count toward the limit or the same-minute rule. Settings shows the authorization state with a link to system Settings, the colour theme and the diagnostics export. There is no licences screen: the bundled sounds need no credit, so their licences stay in the catalogue only (removed 2026-12-01).
 
 ##### 38. `ios/MellowClock/UI/ImportProgressRow.swift` (Create) — Stage 3
 *   **Type / Scope**: SwiftUI component.
@@ -932,7 +932,7 @@ Where the Stage 2 apps differ from the file list below, and why:
 
 ##### 60. `android/app/src/main/java/app/mellowclock/ui/*` (Create) — Stage 2 (import parts Stage 3)
 *   **Type / Scope**: Compose screens.
-*   **Proposed Changes**: `MainActivity`, `AlarmListScreen`, `AlarmEditorScreen` (saving requires notification permission), `SoundPickerSheet` (import uses `ACTION_OPEN_DOCUMENT` with `audio/*`; progress and rejection rows), `OnboardingScreen`, `SettingsScreen` (health-check warnings with buttons to `ACTION_APP_NOTIFICATION_SETTINGS`, `ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT` and `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`; diagnostics export) and `LicencesScreen`. Behaviour matches the iOS screens (files 34–38). While `AlarmService` is playing, opening the app shows a Dismiss button at the top of `AlarmListScreen`: Spike 0 showed that with notifications revoked after an alarm was set, the sound plays with nothing else on screen.
+*   **Proposed Changes**: `MainActivity`, `AlarmListScreen`, `AlarmEditorScreen` (saving requires notification permission), `SoundPickerSheet` (import uses `ACTION_OPEN_DOCUMENT` with `audio/*`; progress and rejection rows), `OnboardingScreen`, `SettingsScreen` (health-check warnings with buttons to `ACTION_APP_NOTIFICATION_SETTINGS`, `ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT` and `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`; diagnostics export). Behaviour matches the iOS screens (files 34–38). While `AlarmService` is playing, opening the app shows a Dismiss button at the top of `AlarmListScreen`: Spike 0 showed that with notifications revoked after an alarm was set, the sound plays with nothing else on screen.
 
 ##### 61. `android/app/src/main/res/values/strings.xml` (Create) — Stage 2
 *   **Type / Scope**: Strings.

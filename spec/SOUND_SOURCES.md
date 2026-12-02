@@ -18,7 +18,7 @@ Stage 1 is finished once the four stems exist: `birds`, `ocean`, `water`, `chime
 | Option | Allows bundling? | Catch |
 | :-- | :-- | :-- |
 | **Record it yourself** | Yes, you own it. | Needs a quiet spot and a decent recorder. A phone works for chimes indoors. Birds need a dawn recording away from roads. |
-| **CC0 on Freesound** (freesound.org, filter License = "Creative Commons 0") | Yes. CC0 waives all rights: no credit needed, no limit on redistribution. | Freesound files carry different licences (CC0, CC BY, CC BY-NC, older Sampling+). Check each file's own page. **Do not use CC BY-NC** (it rules out a future ad-supported version) **or Sampling+**. CC BY is allowed but needs a credit in the app's licences screen. |
+| **CC0 on Freesound** (freesound.org, filter License = "Creative Commons 0") | Yes. CC0 waives all rights: no credit needed, no limit on redistribution. | Freesound files carry different licences (CC0, CC BY, CC BY-NC, older Sampling+). Check each file's own page. **Do not use CC BY-NC** (it rules out a future ad-supported version) **or Sampling+**. CC BY needs a credit, and the app has no credits screen, so avoid it. |
 | **Sonniss GDC bundle** (free yearly game-audio bundle) | Royalty-free for commercial use in a product. | Each year's licence differs. Some versions forbid republishing the sounds unchanged, and our Android stem is close to unchanged. Read the licence PDF that came with that year's download before using it. |
 | **Pixabay sound effects** | Using them inside an app is listed as allowed. | Its licence bans distributing content on a standalone basis, i.e. substantially unchanged. A WAV inside an app package can be extracted, so whether that counts is a grey area. Use only if you also edit the sound (excerpt, loop, fade). Second choice. |
 | BBC Sound Effects, YouTube Audio Library, most "free for personal use" sites | No. | Non-commercial or platform-only licences. Don't use. |
@@ -44,7 +44,7 @@ Stage 1 is finished once the four stems exist: `birds`, `ocean`, `water`, `chime
     *   `licence`: e.g. `"CC0 1.0"`, or the full licence name and version;
     *   `stemSha256`: the output of `shasum -a 256 spec/stems/<id>_v1.wav`.
 6. Run `python3 -I tools/golden/make_golden.py`, then `mellow-render`, then `swift test --package-path tools/renderer`.
-7. If any sound is CC BY, add its credit line to the app's licences screen (files 38 and 60 in the design).
+7. The app has no licences screen, so only use sounds that need no credit. A CC BY sound would need a credit screen added back first.
 
 ## Status
 

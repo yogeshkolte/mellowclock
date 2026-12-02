@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -44,16 +42,15 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import app.mellowclock.AppGraph
 import app.mellowclock.R
 import app.mellowclock.diagnostics.Health
-import app.mellowclock.sounds.BundledSound
 import java.io.File
 
 /**
  * Settings (design file 60, matching iOS file 37): health-check warnings with a button to the
- * system setting for each, the volume note, the colour theme, the diagnostics export and the licences.
+ * system setting for each, the volume note, the colour theme, and the diagnostics export.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onTheme: () -> Unit, onLicences: () -> Unit) {
+fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onTheme: () -> Unit) {
     val context = LocalContext.current
     var health by remember { mutableStateOf(Health.check(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { health = Health.check(context) }
@@ -106,8 +103,6 @@ fun SettingsScreen(graph: AppGraph, onBack: () -> Unit, onTheme: () -> Unit, onL
             TextButton(onClick = { exportDiagnostics(context, graph) }) { Text(stringResource(R.string.export_diagnostics)) }
             Text(stringResource(R.string.diagnostics_note), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
-            HorizontalDivider()
-            TextButton(onClick = onLicences) { Text(stringResource(R.string.sound_licences)) }
         }
     }
 }
@@ -130,29 +125,4 @@ private fun exportDiagnostics(context: Context, graph: AppGraph) {
     val send = Intent(Intent.ACTION_SEND).setType("application/jsonl").putExtra(Intent.EXTRA_STREAM, uri)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     context.startActivity(Intent.createChooser(send, context.getString(R.string.export_diagnostics)))
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun LicencesScreen(sounds: List<BundledSound>, onBack: () -> Unit) {
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text(stringResource(R.string.sound_licences)) },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
-        )
-    }) { padding ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
-            items(sounds, key = { it.id }) { s ->
-                ListItem(
-                    headlineContent = { Text(s.displayName) },
-                    supportingContent = {
-                        Column {
-                            Text(s.licence)
-                            if (s.source != "PLACEHOLDER") Text(s.source, style = MaterialTheme.typography.bodySmall)
-                        }
-                    },
-                )
-            }
-        }
-    }
 }

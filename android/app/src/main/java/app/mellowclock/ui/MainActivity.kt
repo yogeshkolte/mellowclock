@@ -26,7 +26,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The app's one activity: the alarm list, with the editor, settings, theme and licences on top. */
+/** The app's one activity: the alarm list, with the editor, settings and theme on top. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -40,7 +40,6 @@ private sealed interface Screen {
     data class Editor(val alarm: MellowAlarm, val isNew: Boolean) : Screen
     data object Settings : Screen
     data object Theme : Screen
-    data object Licences : Screen
 }
 
 @Composable
@@ -69,15 +68,11 @@ private fun MellowRoot() {
         }
         Screen.Settings -> {
             BackHandler { screen = Screen.List }
-            SettingsScreen(graph, onBack = { screen = Screen.List }, onTheme = { screen = Screen.Theme }, onLicences = { screen = Screen.Licences })
+            SettingsScreen(graph, onBack = { screen = Screen.List }, onTheme = { screen = Screen.Theme })
         }
         Screen.Theme -> {
             BackHandler { screen = Screen.Settings }
             ThemeScreen(graph.library, onBack = { screen = Screen.Settings })
-        }
-        Screen.Licences -> {
-            BackHandler { screen = Screen.Settings }
-            LicencesScreen(graph.library.bundled, onBack = { screen = Screen.Settings })
         }
     }
     if (!onboardingDone) {

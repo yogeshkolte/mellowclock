@@ -96,7 +96,6 @@
     <string name="open_settings">Open settings</string>
     <string name="export_diagnostics">Export diagnostics</string>
     <string name="diagnostics_note">A list of recent alarm events, saved only on this phone. Nothing is sent unless you share it.</string>
-    <string name="sound_licences">Sound licences</string>
     <string name="back">Back</string>
     <string name="settings_look">Look</string>
     <string name="theme">Theme</string>
