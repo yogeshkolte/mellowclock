@@ -55,10 +55,13 @@ enum Palette {
     private static func color(_ token: KeyPath<ThemeColors, UInt32> & Sendable) -> Color {
         let theme = ThemeStore.shared.theme
         let style = ThemeStore.shared.style
-        return Color(uiColor: UIColor { traits in
-            let dark = traits.userInterfaceStyle == .dark
-            if let argb = style.surfaces(dark: dark).override(token) { return ui(argb) }
-            return ui(0xFF000000 | (dark ? theme.dark : theme.light)[keyPath: token])
+        // Both values are worked out here, on the main actor. UIKit can call the provider below on
+        // a background thread (for example while a system alert is shown), so it must only pick one
+        // of two numbers: touching main-actor state there stops the app under Swift 6.
+        let light = style.surfaces(dark: false).override(token) ?? (0xFF000000 | theme.light[keyPath: token])
+        let dark = style.surfaces(dark: true).override(token) ?? (0xFF000000 | theme.dark[keyPath: token])
+        return Color(uiColor: UIColor { @Sendable traits in
+            ui(traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
 
