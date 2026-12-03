@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sounds are looked up by name from sound_catalog.json (getIdentifier), which the resource
+     shrinker can't see, so keep every raw resource. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/*" />

@@ -48,9 +48,17 @@ android {
         applicationId = "app.mellowclock.android" // Change the application ID here only.
         minSdk = 33
         targetSdk = 36 // Confirm against Play's target-API policy before each release.
-        versionCode = 2
+        versionCode = 3
         versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            // R8 shrinks and obfuscates the code (Play flags apps with no obfuscation).
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
     }
     buildFeatures { compose = true }
     androidResources { noCompress += "wav" }
