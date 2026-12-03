@@ -10,18 +10,6 @@ struct SoundPickerView: View {
     @State private var player = PreviewPlayer()
     @Environment(\.dismiss) private var dismiss
 
-    private static let subtitles = [
-        "birds": "Morning songbirds", "songbirds": "Birdsong at first light", "woodland": "Birds in a distant wood",
-        "ocean": "Slow waves on a beach", "beach": "A calm tropical shore",
-        "water": "Stream over stones", "brook": "A brook through the forest",
-        "chimes": "Soft wind chimes",
-        "melody": "A gentle tune",
-    ]
-    private static let icons = [
-        "birds": "bird", "songbirds": "bird", "woodland": "tree", "ocean": "water.waves", "beach": "beach.umbrella",
-        "water": "drop", "brook": "leaf", "chimes": "bell", "melody": "music.note",
-    ]
-
     var body: some View {
         NavigationStack {
             List {
@@ -57,14 +45,14 @@ struct SoundPickerView: View {
                 dismiss()
             } label: {
                 HStack(spacing: 16) {
-                    Image(systemName: isSelected ? "checkmark" : (isPlaying ? "waveform" : Self.icons[sound.id] ?? "music.note"))
+                    Image(systemName: isSelected ? "checkmark" : (isPlaying ? "waveform" : sound.iosIcon))
                         .frame(width: 40, height: 40)
                         .background(isSelected ? Palette.primary : (isPlaying ? Palette.tertiaryContainer : Palette.surfaceHighest), in: .circle)
                         .foregroundStyle(isSelected ? Palette.onPrimary : (isPlaying ? Palette.onTertiaryContainer : Palette.onSurfaceVariant))
                     VStack(alignment: .leading) {
                         Text(sound.displayName).font(.titleMedium).foregroundStyle(Palette.onSurface)
                         TimelineView(.periodic(from: .now, by: 1)) { _ in
-                            Text(isPlaying ? "Playing preview · \(player.progressText)" : (Self.subtitles[sound.id] ?? "") + (isSelected ? " · selected" : ""))
+                            Text(isPlaying ? "Playing preview · \(player.progressText)" : sound.subtitle + (isSelected ? " · selected" : ""))
                                 .font(.bodyMedium)
                                 .foregroundStyle(isPlaying ? Palette.onTertiaryContainer : Palette.onSurfaceVariant)
                         }

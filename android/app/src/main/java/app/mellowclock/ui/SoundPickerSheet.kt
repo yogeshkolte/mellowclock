@@ -87,18 +87,7 @@ fun SoundPickerSheet(graph: AppGraph, selected: String, onDismiss: () -> Unit, o
 @Composable
 private fun SoundRow(sound: BundledSound, isSelected: Boolean, isPlaying: Boolean, onPick: () -> Unit, onPreview: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val subtitle = when (sound.id) {
-        "birds" -> stringResource(R.string.sub_birds)
-        "ocean" -> stringResource(R.string.sub_ocean)
-        "water" -> stringResource(R.string.sub_water)
-        "chimes" -> stringResource(R.string.sub_chimes)
-        "songbirds" -> stringResource(R.string.sub_songbirds)
-        "woodland" -> stringResource(R.string.sub_woodland)
-        "beach" -> stringResource(R.string.sub_beach)
-        "brook" -> stringResource(R.string.sub_brook)
-        "melody" -> stringResource(R.string.sub_melody)
-        else -> ""
-    }
+    val subtitle = sound.subtitle
     Row(
         Modifier.fillMaxWidth().background(if (isSelected) colors.primaryContainer else colors.surfaceContainerLow)
             .clickable(onClick = onPick).semantics { selected = isSelected }.padding(horizontal = 24.dp, vertical = 8.dp),

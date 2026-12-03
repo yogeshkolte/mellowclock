@@ -4,6 +4,10 @@ import Foundation
 struct BundledSound: Decodable, Identifiable, Equatable, Sendable {
     var id: String
     var displayName: String
+    /// The line under the name in the sound picker.
+    var subtitle: String
+    /// The SF Symbol shown beside the name in the sound picker.
+    var iosIcon: String
     var iosFile: String
     var licence: String
     var source: String

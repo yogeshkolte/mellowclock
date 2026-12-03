@@ -48,8 +48,8 @@ android {
         applicationId = "app.mellowclock.android" // Change the application ID here only.
         minSdk = 33
         targetSdk = 36 // Confirm against Play's target-API policy before each release.
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

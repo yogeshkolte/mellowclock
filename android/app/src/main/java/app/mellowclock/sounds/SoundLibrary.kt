@@ -15,6 +15,8 @@ import java.io.InputStream
 data class BundledSound(
     val id: String,
     val displayName: String,
+    /** The line under the name in the sound picker. */
+    val subtitle: String,
     val androidRaw: String,
     val licence: String,
     val source: String,
@@ -24,7 +26,7 @@ data class BundledSound(
             (Json.parseToJsonElement(json) as JsonArray).map {
                 val o = it as JsonObject
                 fun s(k: String) = o.getValue(k).jsonPrimitive.content
-                BundledSound(s("id"), s("displayName"), s("androidRaw"), s("licence"), s("source"))
+                BundledSound(s("id"), s("displayName"), s("subtitle"), s("androidRaw"), s("licence"), s("source"))
             }
     }
 }

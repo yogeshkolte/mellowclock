@@ -75,7 +75,7 @@ class Sandbox(dir: File, val now: Instant = T.utc("2026-11-30T15:00:00Z")) {
     val unreadable = mutableSetOf<String>()
 
     val bundled = listOf("birds", "ocean", "water", "chimes").map {
-        BundledSound(it, it.replaceFirstChar(Char::uppercase), "mellow_${it}_v1", "PLACEHOLDER", "PLACEHOLDER")
+        BundledSound(it, it.replaceFirstChar(Char::uppercase), "", "mellow_${it}_v1", "PLACEHOLDER", "PLACEHOLDER")
     }.also { list -> list.forEach { raw[it.androidRaw] = T.wav() } }
 
     val library = SoundLibrary(bundled, { name ->

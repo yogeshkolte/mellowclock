@@ -53,7 +53,7 @@ struct Sandbox {
         try! FileManager.default.createDirectory(at: bundleDir, withIntermediateDirectories: true)
         try! FileManager.default.createDirectory(at: importedDir, withIntermediateDirectories: true)
         let ids = ["birds", "ocean", "water", "chimes"]
-        let bundled = ids.map { BundledSound(id: $0, displayName: $0.capitalized, iosFile: "mellow_\($0)_v1.wav", licence: "test", source: "test") }
+        let bundled = ids.map { BundledSound(id: $0, displayName: $0.capitalized, subtitle: "", iosIcon: "music.note", iosFile: "mellow_\($0)_v1.wav", licence: "test", source: "test") }
         for b in bundled { try! Sandbox.wav().write(to: bundleDir.appending(path: b.iosFile)) }
         library = SoundLibrary(bundled: bundled, bundleDir: bundleDir, importedDir: importedDir)
         store = AlarmStore(url: dir.appending(path: "alarms.json"))
