@@ -1,77 +1,54 @@
 {
-  "about": "The real alarm sounds for store builds. The audio is private and never committed: tools/release/release_build.sh reads it from the owner's synced Google Drive folder on their Mac, checks each file against sourceSha256, and swaps it in for the placeholder in a throwaway copy of the repo. CI never runs that script and has no access to the folder.",
+  "about": "The real alarm sounds for store builds. The audio is private and never committed: tools/release/release_build.sh reads it from the owner's synced Google Drive folder on their Mac, checks each file against sourceSha256, and makes the stem with the fade built into the file (mellow-render stem --built-in-fade) and swaps it in for the placeholder in a throwaway copy of the repo. CI never runs that script and has no access to the folder.",
   "sourceFolder": "My Drive/AlarmSounds",
   "sounds": [
     {
-      "id": "birds",
-      "sourceFile": "Cheerful mornin.mp3",
-      "sourceSha256": "0ffed332b3837551c96d951422f39b75b818100f761dbf28fdd67a1b4990295d",
-      "sourceSeconds": [
-        7.0,
-        22.0
-      ],
-      "sourceSecondsWhy": "The birds go quiet after about 22 s (down to -56 dB), which would make the alarm end quieter than it began. 7-22 s is steady singing; it is looped to fill the clip, so the last seconds land on the loudest singing.",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "songbirds",
-      "sourceFile": "Happy songbirds.mp3",
-      "sourceSha256": "591a1320816c0f04a1ba35748f3beffdec572140ba7d781b195cdb26d35f4609",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "woodland",
-      "sourceFile": "Many sweet deli.mp3",
-      "sourceSha256": "de32f0fae4ae55c8ced3309633ce64776407292422934f83b39e0b475b9ddbf9",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "ocean",
-      "sourceFile": "Soft sunny ocea.mp3",
-      "sourceSha256": "0ade53c078e2b0cd67e1b3fe4c178748cd4e63de6de8ca476e8608c992136116",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "beach",
-      "sourceFile": "Bright peaceful.mp3",
-      "sourceSha256": "f494ce2c21368e20ddf78189edda581d5ec186239ae00b07bae9a2dae12c927c",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "water",
-      "sourceFile": "Sweet bubbling.mp3",
-      "sourceSha256": "e507601d3dd76c50e510e8022a3c67095579a6487a8a43b98955bb861a49e3cb",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "brook",
-      "sourceFile": "Delicate playfu.mp3",
-      "sourceSha256": "6e4daa1a38b4f2bf9ddcbeca93750db471bc8e042057771888d7599fe1b6e9bd",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
-      "id": "chimes",
-      "sourceFile": "Sweet crystal.mp3",
-      "sourceSha256": "65c5f4d4eff3236d3af630848ff647e12bd947072526b25ca32dc96d43262139",
-      "levelOut": true,
-      "levelOutWhy": "The bells die away by about 30 dB over the 20 s file, which would cancel the fade; levelOut raises the later part to an even level.",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-02): commercial use allowed, no credit required.",
-      "source": "ElevenLabs"
-    },
-    {
       "id": "melody",
-      "sourceFile": "Waking up to de.mp3",
-      "sourceSha256": "9f6e46ed2c4439b92fc83f61fdd5b499524439cc3969bc330b91d61378b277bb",
-      "levelOut": true,
-      "levelOutWhy": "The music dies away by about 35 dB over the 20 s file, which would cancel the fade; levelOut raises the later part to an even level.",
-      "licence": "Generated with ElevenLabs on a paid plan (2026-12-01): commercial use allowed, no credit required.",
+      "sourceFile": "ElevenLabs_audio_sandbox_2026-12-04T17_10_08.mp3",
+      "sourceSha256": "e4c1a6d1484e4fa4d0392168a646789f83f4ed6077f71d80e71e1947e048ef2f",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
+    },
+    {
+      "id": "strings",
+      "sourceFile": "ElevenLabs_audio_sandbox_Meditative ambient music_2026-12-04T17_15_29.mp3",
+      "sourceSha256": "ef63c1b5c832c92d4b8cff4f212581bdfa3ad19d44804c90a2acf3974efb71a9",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
+    },
+    {
+      "id": "ambient",
+      "sourceFile": "ElevenLabs_audio_sandbox_Meditative ambient music_2026-12-04T17_13_16.mp3",
+      "sourceSha256": "b0c7515ec9bfbf229e1f5ff65dd2d7d115df9e77401395516233e39db4748a38",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
+    },
+    {
+      "id": "kalimba",
+      "sourceFile": "ElevenLabs_audio_elevenlabs-music-v2-5_Meditative ambi_2026-12-04T17_36_03.mp3",
+      "sourceSha256": "070bc1622d22edf2fc11d142a80e470c659972405a4f22981b1b8029376c0f6c",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
+    },
+    {
+      "id": "keys",
+      "sourceFile": "ElevenLabs_audio_sandbox_2026-12-04T19_06_10.mp3",
+      "sourceSha256": "e55c8fd945889de7f1c212577bec9f9f593a9c1ee22473f06cd0b34294ce955f",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
+    },
+    {
+      "id": "marimba",
+      "sourceFile": "ElevenLabs_audio_sandbox_2026-12-04T19_08_56.mp3",
+      "sourceSha256": "e58061e29d2567188541b5e71802c0027cc6a463653efec4b77b16cbef56c95d",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
+      "source": "ElevenLabs"
+    },
+    {
+      "id": "guitar",
+      "sourceFile": "ElevenLabs_audio_sandbox_2026-12-04T19_08_57.mp3",
+      "sourceSha256": "82686ab16b90389817d0b50525bf4d97cb7292a7b511733591faa2ee851ba29f",
+      "licence": "Generated with ElevenLabs on a paid plan (2026-12-04): commercial use allowed, no credit required.",
       "source": "ElevenLabs"
     }
   ]

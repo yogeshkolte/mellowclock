@@ -1,6 +1,6 @@
 # MellowClock
 
-A free alarm clock for iOS and Android that wakes you gently. At the alarm time the sound starts quiet (−24 dB) and rises to full volume over 24 seconds. Bundled sounds: birds, ocean waves, flowing water and chimes. Importing your own sounds comes in v1.1.
+A free alarm clock for iOS and Android that wakes you gently. At the alarm time the sound starts quiet (−24 dB) and rises to full volume over 24 seconds. Seven bundled music sounds: Music box, Cello and harp, Ambient calm, Kalimba, Soft keys, Strings and marimba, and Guitar and ocarina. Importing your own sounds comes in v1.1.
 
 There are two native apps, SwiftUI on iOS 26.1+ and Kotlin with Jetpack Compose on Android 13+, built from one shared spec. The design is in [docs/designs/mellowclock.md](docs/designs/mellowclock.md).
 

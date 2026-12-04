@@ -47,7 +47,7 @@ class AlarmFlowTest {
     }
 
     @Test fun alarmRingsAndDismissTurnsOneTimeAlarmOff() = runBlocking<Unit> {
-        val a = nextMinuteAlarm("birds")
+        val a = nextMinuteAlarm("melody")
         assertEquals(AlarmRepository.Result.Done, graph.repository.save(a))
         waitFor(130_000) { RingingState.current.value != null }
         val ringing = checkNotNull(RingingState.current.value) { "the alarm did not ring" }
@@ -60,7 +60,7 @@ class AlarmFlowTest {
     }
 
     @Test fun missingSoundAtRingTimeShowsTheErrorWithNoSound() = runBlocking<Unit> {
-        val a = nextMinuteAlarm("birds")
+        val a = nextMinuteAlarm("melody")
         assertEquals(AlarmRepository.Result.Done, graph.repository.save(a))
         // Swap the sound for one that doesn't exist, without a Reconciler pass.
         graph.store.update { f -> f.copy(alarms = f.alarms.map { it.copy(soundId = "gone") }) }

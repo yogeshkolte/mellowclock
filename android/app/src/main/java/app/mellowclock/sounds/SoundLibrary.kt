@@ -113,7 +113,7 @@ class SoundLibrary(
         list.firstOrNull { it.id.toString().equals(id, ignoreCase = true) }
 
     companion object {
-        const val DEFAULT_SOUND_ID = "chimes"
+        const val DEFAULT_SOUND_ID = "guitar"
 
         /** RIFF/WAVE with a `fmt ` chunk first, 16-bit PCM. */
         fun isWavHeader(b: ByteArray): Boolean {

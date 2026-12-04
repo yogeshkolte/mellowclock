@@ -29,10 +29,10 @@ enum ThemeID: String, CaseIterable, Identifiable, Sendable {
     /// The bundled sound this theme was made to go with, if any.
     var soundID: String? {
         switch self {
-        case .stillWater: "water"
-        case .forestMorning: "birds"
-        case .openSea: "ocean"
-        case .duskChimes: "chimes"
+        case .stillWater: "ambient"
+        case .forestMorning: "guitar"
+        case .openSea: "strings"
+        case .duskChimes: "kalimba"
         case .cherryBlossom: nil
         case .northernLights: nil
         case .mountainMist: nil

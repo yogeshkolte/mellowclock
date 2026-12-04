@@ -48,8 +48,8 @@ android {
         applicationId = "app.mellowclock.android" // Change the application ID here only.
         minSdk = 33
         targetSdk = 36 // Confirm against Play's target-API policy before each release.
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -97,7 +97,6 @@ kover {
             "app.mellowclock.scheduling.Reconciler*",
             "app.mellowclock.sounds.SoundLibrary*",
             "app.mellowclock.AlarmRepository*",
-            "app.mellowclock.ringing.FadeShaper*",
         ) } }
         verify { rule { minBound(90) } }
     }

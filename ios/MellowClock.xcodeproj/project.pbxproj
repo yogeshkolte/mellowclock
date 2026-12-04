@@ -7,16 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		05D78E58320906B3B862F786 /* mellow_beach_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 11A2451E341E34AA5BF31CF0 /* mellow_beach_v1.wav */; };
 		065F6BCFD524819DD3D69312 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B9330260ED51E86730A8E /* SettingsView.swift */; };
-		10B33BD5AE3FE89A3A9AB724 /* mellow_songbirds_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = F659640BAFF9AAD1172652F3 /* mellow_songbirds_v1.wav */; };
+		140BEF683CCD45AD1885550E /* mellow_strings_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = DEE444A525480D2046617CAB /* mellow_strings_v1.wav */; };
 		17303F7711FCEEEE202A40B1 /* mellow_melody_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1F4645AA58486BABDA8D984 /* mellow_melody_v1.wav */; };
-		1BB21D627F0FF2EC56C6BF33 /* mellow_ocean_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = CA5274DF79C448276B37E746 /* mellow_ocean_v1.wav */; };
-		1FD176E1A82B83FAF4940116 /* mellow_chimes_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 7E920207FBBFA77AA57DE213 /* mellow_chimes_v1.wav */; };
 		244B900281C56C94EC9EC982 /* MellowAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82BAF443377968691465BF04 /* MellowAlarm.swift */; };
 		24F39F3BFDA33191B9E97E56 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C553113EDC6874C478753E80 /* OnboardingView.swift */; };
-		2EEB9DEB61B19268309989B2 /* mellow_water_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9BB2D448E3CBFEA2D3F12545 /* mellow_water_v1.wav */; };
-		3E08AB2AC3DA57D530ECBDBA /* mellow_woodland_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B16E688A1BB2E7F2682BA66F /* mellow_woodland_v1.wav */; };
+		2854858834D985464C6469ED /* mellow_guitar_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 344C00C20CAD5F1E2B505A40 /* mellow_guitar_v1.wav */; };
 		414775D5753DB3E2A91B555A /* alarm_store_v1.json in Resources */ = {isa = PBXBuildFile; fileRef = 5E4EFBF8FC007425A60F797D /* alarm_store_v1.json */; };
 		4998CB0770EB387A7A941F87 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D0CBC6AF3322528579A13B31 /* Assets.xcassets */; };
 		4D8188F85594CFA0C87E022C /* AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9E7D4E33C72A53215FC0B0 /* AlarmStore.swift */; };
@@ -25,10 +21,11 @@
 		5D374120C719517EB75D4476 /* ThemePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE816FD1D9F39503FFE8773 /* ThemePickerView.swift */; };
 		6DFD39B4AB2CF70D6F23A980 /* ThemeStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABAFDE6AD6F5FEB9DF5B8DBB /* ThemeStoreTests.swift */; };
 		7C8630DECC9E923C1FED5F01 /* Themes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0BE015AB6F19B3AC1DBE2E /* Themes.swift */; };
-		7D8253D25FAC4BD45248723F /* mellow_birds_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B16DF05103465DD0ED51F786 /* mellow_birds_v1.wav */; };
 		82127E125BD0F3EC11E9BE34 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD40BE790D0A0ED87BE168D2 /* Theme.swift */; };
 		83603CD396ABABD1FFB0CE9F /* fade_spec_v1.json in Resources */ = {isa = PBXBuildFile; fileRef = AA32505D73A51C428E5E5A94 /* fade_spec_v1.json */; };
-		8BCAD8FAD431FBFE0EE9B49E /* mellow_brook_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 627284DCA34B217BB82E22A9 /* mellow_brook_v1.wav */; };
+		891920789F73A6D03B9D4A91 /* mellow_marimba_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 887A450C60097B2E2E7B9980 /* mellow_marimba_v1.wav */; };
+		8D633D2F6D8406E6C7B5B98C /* mellow_keys_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = E41D94F1D2A4A6C17F6C38A2 /* mellow_keys_v1.wav */; };
+		9043855DFF376514624F8038 /* mellow_kalimba_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 77DBB1BCB899DDB061B20A8C /* mellow_kalimba_v1.wav */; };
 		A2F716FAE570BC8CE2B87353 /* SoundLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7237E7FCB62039CFC6455DBD /* SoundLibrary.swift */; };
 		A6ACE4E67E1BEBB053408B70 /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4342513446486F1BD75E833E /* Style.swift */; };
 		AD75276F06263305F8AAC39E /* AlarmRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */; };
@@ -41,6 +38,7 @@
 		CAD38C9DDDFEC71967847118 /* AlarmScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB6FAAE844BCFBC1A6B07668 /* AlarmScheduler.swift */; };
 		CB7BB68906E52E2D42BAFD1E /* MellowClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E7DE5A79A0B89AF407D4174 /* MellowClockApp.swift */; };
 		D7FC61D8B69ADA012DC584ED /* AlarmListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6186304A1AC5A51C20EFF22 /* AlarmListView.swift */; };
+		DBF665226E5913F13240A762 /* mellow_ambient_v1.wav in Resources */ = {isa = PBXBuildFile; fileRef = E6A7968AD2B60A5EE47CB676 /* mellow_ambient_v1.wav */; };
 		DFDA39A00A6D0A77501382B3 /* AlarmStoreFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03A28DBC18BC438C12DF038 /* AlarmStoreFile.swift */; };
 		E148752C8186686CCD5C3974 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B2DF59D0EFA23022359CC7 /* AppModel.swift */; };
 		F3374E172989DEB247F707D1 /* AlarmEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E4820670798DD753275386 /* AlarmEditorView.swift */; };
@@ -62,24 +60,23 @@
 		062172128D236C94A64DFA26 /* MellowClockTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MellowClockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		07497122F2617555D393FDB5 /* Reconciler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reconciler.swift; sourceTree = "<group>"; };
 		0E7BC332E1B70539544ED05F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		11A2451E341E34AA5BF31CF0 /* mellow_beach_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_beach_v1.wav; sourceTree = "<group>"; };
 		27B2DF59D0EFA23022359CC7 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		2E1849AF97E3F3CBC285B3AA /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		344C00C20CAD5F1E2B505A40 /* mellow_guitar_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_guitar_v1.wav; sourceTree = "<group>"; };
 		419B9330260ED51E86730A8E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		4342513446486F1BD75E833E /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
 		54CFBAC7DBEE05CC12202291 /* AlarmRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRules.swift; sourceTree = "<group>"; };
 		5E4EFBF8FC007425A60F797D /* alarm_store_v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = alarm_store_v1.json; sourceTree = "<group>"; };
-		627284DCA34B217BB82E22A9 /* mellow_brook_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_brook_v1.wav; sourceTree = "<group>"; };
 		7237E7FCB62039CFC6455DBD /* SoundLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundLibrary.swift; sourceTree = "<group>"; };
-		7E920207FBBFA77AA57DE213 /* mellow_chimes_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_chimes_v1.wav; sourceTree = "<group>"; };
+		77DBB1BCB899DDB061B20A8C /* mellow_kalimba_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_kalimba_v1.wav; sourceTree = "<group>"; };
 		7FE816FD1D9F39503FFE8773 /* ThemePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePickerView.swift; sourceTree = "<group>"; };
 		82BAF443377968691465BF04 /* MellowAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MellowAlarm.swift; sourceTree = "<group>"; };
+		887A450C60097B2E2E7B9980 /* mellow_marimba_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_marimba_v1.wav; sourceTree = "<group>"; };
 		88914F27E84BB51A91614D35 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8AAD963211D6DA1BDCC73E37 /* ReconcilerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconcilerTests.swift; sourceTree = "<group>"; };
 		8E7DE5A79A0B89AF407D4174 /* MellowClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MellowClockApp.swift; sourceTree = "<group>"; };
 		95C77F8136C61B86BBC8ED62 /* MellowClock.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MellowClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9773C96A80CFC54D52F2AF9B /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
-		9BB2D448E3CBFEA2D3F12545 /* mellow_water_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_water_v1.wav; sourceTree = "<group>"; };
 		A1F4645AA58486BABDA8D984 /* mellow_melody_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_melody_v1.wav; sourceTree = "<group>"; };
 		AA32505D73A51C428E5E5A94 /* fade_spec_v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fade_spec_v1.json; sourceTree = "<group>"; };
 		AAA7CC7B5C6346C85954DF4A /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
@@ -87,18 +84,17 @@
 		ABAFDE6AD6F5FEB9DF5B8DBB /* ThemeStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeStoreTests.swift; sourceTree = "<group>"; };
 		AD40BE790D0A0ED87BE168D2 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B06455E78C26C5C0742A10D2 /* AlarmStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStoreTests.swift; sourceTree = "<group>"; };
-		B16DF05103465DD0ED51F786 /* mellow_birds_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_birds_v1.wav; sourceTree = "<group>"; };
-		B16E688A1BB2E7F2682BA66F /* mellow_woodland_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_woodland_v1.wav; sourceTree = "<group>"; };
 		BCAB23DA05E43713D2BD92C6 /* AlarmRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRulesTests.swift; sourceTree = "<group>"; };
 		C03A28DBC18BC438C12DF038 /* AlarmStoreFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStoreFile.swift; sourceTree = "<group>"; };
 		C553113EDC6874C478753E80 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		CA5274DF79C448276B37E746 /* mellow_ocean_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_ocean_v1.wav; sourceTree = "<group>"; };
 		D0CBC6AF3322528579A13B31 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6186304A1AC5A51C20EFF22 /* AlarmListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmListView.swift; sourceTree = "<group>"; };
 		DB6FAAE844BCFBC1A6B07668 /* AlarmScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmScheduler.swift; sourceTree = "<group>"; };
 		DC0BE015AB6F19B3AC1DBE2E /* Themes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Themes.swift; sourceTree = "<group>"; };
+		DEE444A525480D2046617CAB /* mellow_strings_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_strings_v1.wav; sourceTree = "<group>"; };
+		E41D94F1D2A4A6C17F6C38A2 /* mellow_keys_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_keys_v1.wav; sourceTree = "<group>"; };
+		E6A7968AD2B60A5EE47CB676 /* mellow_ambient_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_ambient_v1.wav; sourceTree = "<group>"; };
 		F37D2462565975DB1BC8489F /* sound_catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sound_catalog.json; sourceTree = "<group>"; };
-		F659640BAFF9AAD1172652F3 /* mellow_songbirds_v1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mellow_songbirds_v1.wav; sourceTree = "<group>"; };
 		F71B0963D7B4AD0C334AB9C9 /* EventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLog.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -242,15 +238,13 @@
 		F4C9C19281063C946D1A41FA /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
-				11A2451E341E34AA5BF31CF0 /* mellow_beach_v1.wav */,
-				B16DF05103465DD0ED51F786 /* mellow_birds_v1.wav */,
-				627284DCA34B217BB82E22A9 /* mellow_brook_v1.wav */,
-				7E920207FBBFA77AA57DE213 /* mellow_chimes_v1.wav */,
+				E6A7968AD2B60A5EE47CB676 /* mellow_ambient_v1.wav */,
+				344C00C20CAD5F1E2B505A40 /* mellow_guitar_v1.wav */,
+				77DBB1BCB899DDB061B20A8C /* mellow_kalimba_v1.wav */,
+				E41D94F1D2A4A6C17F6C38A2 /* mellow_keys_v1.wav */,
+				887A450C60097B2E2E7B9980 /* mellow_marimba_v1.wav */,
 				A1F4645AA58486BABDA8D984 /* mellow_melody_v1.wav */,
-				CA5274DF79C448276B37E746 /* mellow_ocean_v1.wav */,
-				F659640BAFF9AAD1172652F3 /* mellow_songbirds_v1.wav */,
-				9BB2D448E3CBFEA2D3F12545 /* mellow_water_v1.wav */,
-				B16E688A1BB2E7F2682BA66F /* mellow_woodland_v1.wav */,
+				DEE444A525480D2046617CAB /* mellow_strings_v1.wav */,
 			);
 			path = Sounds;
 			sourceTree = "<group>";
@@ -366,15 +360,13 @@
 				4998CB0770EB387A7A941F87 /* Assets.xcassets in Resources */,
 				4D8C381D928337E2B647C943 /* PrivacyInfo.xcprivacy in Resources */,
 				83603CD396ABABD1FFB0CE9F /* fade_spec_v1.json in Resources */,
-				05D78E58320906B3B862F786 /* mellow_beach_v1.wav in Resources */,
-				7D8253D25FAC4BD45248723F /* mellow_birds_v1.wav in Resources */,
-				8BCAD8FAD431FBFE0EE9B49E /* mellow_brook_v1.wav in Resources */,
-				1FD176E1A82B83FAF4940116 /* mellow_chimes_v1.wav in Resources */,
+				DBF665226E5913F13240A762 /* mellow_ambient_v1.wav in Resources */,
+				2854858834D985464C6469ED /* mellow_guitar_v1.wav in Resources */,
+				9043855DFF376514624F8038 /* mellow_kalimba_v1.wav in Resources */,
+				8D633D2F6D8406E6C7B5B98C /* mellow_keys_v1.wav in Resources */,
+				891920789F73A6D03B9D4A91 /* mellow_marimba_v1.wav in Resources */,
 				17303F7711FCEEEE202A40B1 /* mellow_melody_v1.wav in Resources */,
-				1BB21D627F0FF2EC56C6BF33 /* mellow_ocean_v1.wav in Resources */,
-				10B33BD5AE3FE89A3A9AB724 /* mellow_songbirds_v1.wav in Resources */,
-				2EEB9DEB61B19268309989B2 /* mellow_water_v1.wav in Resources */,
-				3E08AB2AC3DA57D530ECBDBA /* mellow_woodland_v1.wav in Resources */,
+				140BEF683CCD45AD1885550E /* mellow_strings_v1.wav in Resources */,
 				5CFAAAD9143CDE7B0176A547 /* sound_catalog.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

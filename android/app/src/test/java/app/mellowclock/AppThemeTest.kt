@@ -20,7 +20,7 @@ class AppThemeTest {
     @Test fun `an unknown saved theme falls back to Still water`() = assertEquals(AppTheme.STILL_WATER, AppTheme.fromKey("desertDunes"))
 
     @Test fun `one theme is made for each bundled sound`() =
-        assertEquals(listOf("birds", "chimes", "ocean", "water"), AppTheme.entries.mapNotNull { it.soundId }.sorted())
+        assertEquals(listOf("ambient", "guitar", "kalimba", "strings"), AppTheme.entries.mapNotNull { it.soundId }.sorted())
 
     @Test fun `style keys match iOS and unknown ones fall back to aurora`() {
         assertEquals(listOf("glass", "aurora", "clay"), AppStyle.entries.map { it.key })

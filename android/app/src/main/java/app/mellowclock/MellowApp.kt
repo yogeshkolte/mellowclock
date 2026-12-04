@@ -12,7 +12,6 @@ import app.mellowclock.ringing.AlarmNotifications
 import app.mellowclock.scheduling.AndroidAlarmScheduler
 import app.mellowclock.scheduling.Reconciler
 import app.mellowclock.sounds.BundledSound
-import app.mellowclock.sounds.FadeSpec
 import app.mellowclock.sounds.SoundLibrary
 import app.mellowclock.storage.AlarmStore
 import kotlinx.coroutines.CoroutineScope
@@ -39,7 +38,6 @@ class AppGraph(context: Context) {
 
     val store = AlarmStore(File(dp.filesDir, "alarms.json"))
     val log = EventLog(File(dp.filesDir, "events.jsonl"))
-    val spec = FadeSpec.parse(app.assets.open("fade_spec_v1.json").bufferedReader().readText())
     val library = SoundLibrary(
         BundledSound.parseCatalog(app.assets.open("sound_catalog.json").bufferedReader().readText()),
         ::openRaw,

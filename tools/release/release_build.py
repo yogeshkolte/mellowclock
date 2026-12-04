@@ -178,7 +178,9 @@ def main():
             stem_in = cut(stem_in, *s["sourceSeconds"], work.parent / f"{s['id']}_cut.wav")
         if s.get("levelOut"):  # raise a clip that dies away, so the fade isn't cancelled
             stem_in = level_out(stem_in, work.parent / f"{s['id']}_level.wav")
-        run([render, "stem", "--in", stem_in, "--out", work / "spec" / e["stemFile"]], cwd=work)
+        # The fade is built into each source (the apps no longer fade), so keep its quiet start.
+        fade = ["--add-fade-from-db", str(s["addFadeFromDb"])] if "addFadeFromDb" in s else []
+        run([render, "stem", "--in", stem_in, "--out", work / "spec" / e["stemFile"], "--built-in-fade", *fade], cwd=work)
         e["stemSha256"] = sha256(work / "spec" / e["stemFile"])
         e["licence"], e["source"] = s["licence"], s["source"]
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n")

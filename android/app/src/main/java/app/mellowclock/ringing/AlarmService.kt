@@ -56,13 +56,12 @@ object RingingState {
 
 /**
  * The ringing foreground service (design file 55): starts in the foreground at once, checks the
- * sound, loops it with ExoPlayer, steps the volume with [FadeShaper], and stops on Dismiss or 3
+ * sound, loops it with ExoPlayer at full volume (the fade is built into each sound file), and stops on Dismiss or 3
  * minutes after the scheduled alarm time. It never vibrates and never changes the system volume.
  */
 class AlarmService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var player: ExoPlayer? = null
-    private var shaper: FadeShaper? = null
     private var focus: AudioFocusRequest? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var retry: Runnable? = null
@@ -170,15 +169,12 @@ class AlarmService : Service() {
             // Audio focus is requested below as GAIN_TRANSIENT; ExoPlayer must not manage it.
             setAudioAttributes(attrs, false)
             repeatMode = Player.REPEAT_MODE_ONE
-            volume = FadeShaper.volumeAt(graph.spec, System.currentTimeMillis() - scheduledAt)
             setMediaItem(MediaItem.fromUri(uri))
             prepare()
             play()
         }
         player = p
         requestFocus()
-        shaper = FadeShaper(graph.spec, HandlerTicker(p.applicationLooper), System::currentTimeMillis)
-            .also { it.start({ v -> p.volume = v }, scheduledAt) }
     }
 
     private fun requestFocus() {
@@ -203,8 +199,6 @@ class AlarmService : Service() {
     private fun releasePlayback() {
         retry?.let(handler::removeCallbacks)
         retry = null
-        shaper?.stop()
-        shaper = null
         player?.release()
         player = null
         focus?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }

@@ -59,7 +59,7 @@ class AlarmServiceTest {
     }
 
     @Test fun ringsInTheForegroundWithoutTouchingTheVolume() {
-        val a = alarm("birds", "Gym")
+        val a = alarm("melody", "Gym")
         seed(a)
         val service = ring(a)
         val r = RingingState.current.value
@@ -76,7 +76,7 @@ class AlarmServiceTest {
     }
 
     @Test fun stopsByItselfThreeMinutesAfterTheAlarmTime() {
-        val a = alarm("birds")
+        val a = alarm("melody")
         seed(a)
         ring(a, scheduledAt = System.currentTimeMillis())
         ShadowLooper.idleMainLooper(179, TimeUnit.SECONDS)
@@ -87,7 +87,7 @@ class AlarmServiceTest {
     }
 
     @Test fun aLateStartStillStopsAtTheScheduledTimePlusThreeMinutes() {
-        val a = alarm("birds")
+        val a = alarm("melody")
         seed(a)
         ring(a, scheduledAt = System.currentTimeMillis() - 170_000)
         ShadowLooper.idleMainLooper(11, TimeUnit.SECONDS)
@@ -95,7 +95,7 @@ class AlarmServiceTest {
     }
 
     @Test fun dismissStopsAndLogs() {
-        val a = alarm("birds")
+        val a = alarm("melody")
         seed(a)
         ring(a)
         controller!!.withIntent(AlarmService.dismissIntent(app, a.id)).startCommand(0, 2)
@@ -104,7 +104,7 @@ class AlarmServiceTest {
     }
 
     @Test fun aSecondAlarmReplacesTheFirst() {
-        val a = alarm("birds", "First")
+        val a = alarm("melody", "First")
         val b = alarm("ocean", "Second").copy(minute = 1)
         seed(a, b)
         ring(a)

@@ -10,10 +10,10 @@ import app.mellowclock.R
 
 /** The app's colour themes, the same as iOS. [key] is what Settings saves; [soundId] is the sound the theme goes with. */
 enum class AppTheme(val key: String, @StringRes val label: Int, val soundId: String?, val light: ColorScheme, val dark: ColorScheme) {
-    STILL_WATER("stillWater", R.string.theme_still_water, "water", lightStillWater, darkStillWater),
-    FOREST_MORNING("forestMorning", R.string.theme_forest_morning, "birds", lightForestMorning, darkForestMorning),
-    OPEN_SEA("openSea", R.string.theme_open_sea, "ocean", lightOpenSea, darkOpenSea),
-    DUSK_CHIMES("duskChimes", R.string.theme_dusk_chimes, "chimes", lightDuskChimes, darkDuskChimes),
+    STILL_WATER("stillWater", R.string.theme_still_water, "ambient", lightStillWater, darkStillWater),
+    FOREST_MORNING("forestMorning", R.string.theme_forest_morning, "guitar", lightForestMorning, darkForestMorning),
+    OPEN_SEA("openSea", R.string.theme_open_sea, "strings", lightOpenSea, darkOpenSea),
+    DUSK_CHIMES("duskChimes", R.string.theme_dusk_chimes, "kalimba", lightDuskChimes, darkDuskChimes),
     CHERRY_BLOSSOM("cherryBlossom", R.string.theme_cherry_blossom, null, lightCherryBlossom, darkCherryBlossom),
     NORTHERN_LIGHTS("northernLights", R.string.theme_northern_lights, null, lightNorthernLights, darkNorthernLights),
     MOUNTAIN_MIST("mountainMist", R.string.theme_mountain_mist, null, lightMountainMist, darkMountainMist),

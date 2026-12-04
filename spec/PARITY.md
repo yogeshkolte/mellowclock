@@ -10,7 +10,7 @@ Both apps must behave as this file says. Each row has a test ID that appears in 
 
 | ID | Property | Kind | Rule | How it's tested |
 | :-- | :-- | :-- | :-- | :-- |
-| PAR-01 | Bundled sound list | Match | IDs `birds`, `ocean`, `water`, `chimes`, with display names from `sound_catalog.json`. | Both apps load the catalog copy; unit test compares IDs and names. |
+| PAR-01 | Bundled sound list | Match | IDs `melody`, `strings`, `ambient`, `kalimba`, `keys`, `marimba`, `guitar`, with display names from `sound_catalog.json`. | Both apps load the catalog copy; unit test compares IDs and names. |
 | PAR-02 | Start time (G1) | Match | The sound starts within 2 s of the alarm time. | Manual: alarm screen or sound start against a reference clock. |
 | PAR-03 | Fade curve (G2) | Match | Linear in dB from −24 dB to 0 dB over 24 s. iOS: rendered file within ±1 dB per 1 s window of `golden/envelope_<id>_v1.csv`. Android: `FadeShaper.volumeAt` within ±0.5 dB of `golden/fade_gain_v1.csv`. | `RenderedStemTests` (FadeKit); `FadeShaperTest` (Android); manual Android recording within ±1 dB per second. |
 | PAR-04 | After the ramp | May differ | iOS: about 4.5 s at peak, a 1 s dip, then the 29.5 s file loops and the fade restarts (decision D1). Android: holds at full volume. | Manual listening check. |

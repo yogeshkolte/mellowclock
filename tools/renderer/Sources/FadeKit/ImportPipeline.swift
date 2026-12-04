@@ -62,3 +62,41 @@ public enum Importer {
         return result.trimOffsetMs
     }
 }
+
+/// Makes a stem from a source whose fade is built in (the bundled ElevenLabs sounds). Unlike an
+/// import, it keeps the quiet start (no trim, the clip starts at 0 s) and does not crossfade the
+/// end into the start, which would put a burst of the loud end at the start of the alarm. Instead
+/// the last `iosEndReleaseMs` fade to silence, so the loop restarts cleanly from the quiet start.
+/// A source with no fade of its own can be given one with `addFadeFromDb` over `addFadeSeconds`
+/// (gain rises in a straight line in dB to 0 dB).
+public enum BuiltInFadeStem {
+    public static func process(channels: [[Float]], sampleRate: Int, spec: FadeSpec,
+                               addFadeFromDb: Double? = nil, addFadeSeconds: Double = 24) -> [Float] {
+        let rate = spec.sampleRateHz
+        let mono = AudioProcessing.resample(AudioProcessing.downmixToMono(channels), from: sampleRate, to: rate)
+        var clip = Array(mono.prefix(spec.clipSamples))
+        clip += [Float](repeating: 0, count: spec.clipSamples - clip.count)
+        if let from = addFadeFromDb {
+            for i in clip.indices {
+                let t = Double(i) / Double(rate)
+                if t >= addFadeSeconds { break }
+                clip[i] *= Float(dbToAmp(from * (1 - t / addFadeSeconds)))
+            }
+        }
+        var out = AudioProcessing.normalise(clip, spec: spec)
+        let release = Int(spec.iosEndReleaseMs / 1000 * Double(rate))
+        for k in 0..<min(release, out.count) {
+            out[out.count - 1 - k] *= Float(k) / Float(release)
+        }
+        return out
+    }
+
+    public static func makeStem(from input: URL, to output: URL, spec: FadeSpec, addFadeFromDb: Double? = nil,
+                                addFadeSeconds: Double = 24) async throws {
+        let decoded = try await WavIO.decode(url: input, maxSeconds: spec.maxDecodeSeconds)
+        let x = process(channels: decoded.channels, sampleRate: decoded.sampleRate, spec: spec,
+                        addFadeFromDb: addFadeFromDb, addFadeSeconds: addFadeSeconds)
+        try WavIO.encodeWav(x, sampleRate: spec.sampleRateHz, to: output)
+        guard WavIO.verify(url: output, spec: spec) else { throw ImportRejection.verifyFailed }
+    }
+}

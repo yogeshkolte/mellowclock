@@ -166,3 +166,31 @@ func sine(_ freq: Double, seconds: Double, rate: Int, level: Float) -> [Float] {
         }
     }
 }
+
+/// Stems from sources with the fade built in keep their quiet start and fade out at the end.
+@Suite struct BuiltInFadeStemTests {
+    @Test func keepsTheStartAndFadesTheEnd() throws {
+        let spec = try Repo.loadSpec()
+        let rate = 48_000
+        // 1 s of silence, then a steady tone for 31 s: the silence must not be trimmed.
+        let src = [Float](repeating: 0, count: rate) + sine(440, seconds: 31, rate: rate, level: 0.3)
+        let out = BuiltInFadeStem.process(channels: [src], sampleRate: rate, spec: spec)
+        #expect(out.count == spec.clipSamples)
+        let r = spec.sampleRateHz
+        #expect(AudioProcessing.rmsDb(out, sampleRate: r, from: 0, to: 0.9) < -90, "the silent start is kept")
+        let hold = AudioProcessing.rmsDb(out, sampleRate: r, from: 10, to: 20)
+        #expect(AudioProcessing.rmsDb(out, sampleRate: r, from: spec.clipSeconds - 0.05, to: spec.clipSeconds) < hold - 25,
+                "the end fades to silence, so the loop restarts quietly")
+        #expect(out.prefix(r / 2).allSatisfy { $0 == 0 }, "no burst of the end at the start")
+    }
+
+    @Test func addsAFadeWhenAsked() throws {
+        let spec = try Repo.loadSpec()
+        let rate = 24_000
+        let src = sine(440, seconds: 30, rate: rate, level: 0.3)
+        let out = BuiltInFadeStem.process(channels: [src], sampleRate: rate, spec: spec, addFadeFromDb: -24, addFadeSeconds: 24)
+        let hold = AudioProcessing.rmsDb(out, sampleRate: rate, from: 25, to: 28)
+        #expect(abs(AudioProcessing.rmsDb(out, sampleRate: rate, from: 0, to: 0.5) - (hold - 23.75)) < 1)
+        #expect(abs(AudioProcessing.rmsDb(out, sampleRate: rate, from: 11.75, to: 12.25) - (hold - 12)) < 1)
+    }
+}

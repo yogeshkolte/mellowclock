@@ -12,10 +12,10 @@ THEMES = json.loads((ROOT / "tools/themes/themes.json").read_text())
 
 # Order shown in the theme picker, display name, and the sound each theme was made for (or None).
 META = [
-    ("stillWater", "Still water", "water"),
-    ("forestMorning", "Forest morning", "birds"),
-    ("openSea", "Open sea", "ocean"),
-    ("duskChimes", "Dusk chimes", "chimes"),
+    ("stillWater", "Still water", "ambient"),
+    ("forestMorning", "Forest morning", "guitar"),
+    ("openSea", "Open sea", "strings"),
+    ("duskChimes", "Dusk chimes", "kalimba"),
     ("cherryBlossom", "Cherry blossom", None),
     ("northernLights", "Northern lights", None),
     ("mountainMist", "Mountain mist", None),

@@ -155,10 +155,10 @@ def write_wav(path, x):
 
 
 def main():
-    makers = {"birds": birds, "ocean": ocean, "water": water, "chimes": chimes,
-              # The other bundled sounds reuse the four synths; the seed (from the ID) makes each one different.
-              "songbirds": birds, "woodland": birds, "beach": ocean, "brook": water,
-              "melody": chimes}
+    # All the bundled sounds are music now; they reuse the chime and noise synths, and the seed
+    # (from the ID) makes each one different.
+    makers = {"melody": chimes, "strings": ocean, "ambient": ocean, "kalimba": chimes,
+              "keys": ocean, "marimba": chimes, "guitar": chimes}
     catalog = json.load(open(CATALOG))
     for e in catalog:
         rng = random.Random("mellowclock-placeholder-" + e["id"])

@@ -25,8 +25,12 @@ let specURL = URL(fileURLWithPath: arg("--spec") ?? "spec/fade_spec_v1.json", re
 let catalogURL = URL(fileURLWithPath: arg("--catalog") ?? "spec/sound_catalog.json", relativeTo: cwd)
 let outDir = URL(fileURLWithPath: arg("--out") ?? "ios/MellowClock/Resources/Sounds", relativeTo: cwd)
 // mellow-render stem --in <audio file> --out <stem.wav> [--spec spec/fade_spec_v1.json]
-// Makes a catalog stem from any audio file (WAV, MP3, M4A...): the same steps as importing a
-// sound in the app (trim, 29.5 s excerpt, -16 LUFS, loop crossfade), without the fade.
+//                    [--built-in-fade [--add-fade-from-db -24 --add-fade-seconds 24]]
+// Makes a catalog stem from any audio file (WAV, MP3, M4A...). By default it runs the same steps
+// as importing a sound in the app (trim, 29.5 s excerpt, -16 LUFS, loop crossfade). With
+// --built-in-fade it keeps the file's own fade-in: the first 29.5 s, -16 LUFS, and a fade to
+// silence over the last second (see BuiltInFadeStem); --add-fade-from-db gives a file without a
+// fade one.
 if CommandLine.arguments.dropFirst().first == "stem" {
     guard let input = arg("--in"), let output = arg("--out") else { fail("stem needs --in <audio file> and --out <stem.wav>") }
     let stemSpec: FadeSpec
@@ -34,7 +38,14 @@ if CommandLine.arguments.dropFirst().first == "stem" {
     let out = URL(fileURLWithPath: output, relativeTo: cwd)
     do {
         try FileManager.default.createDirectory(at: out.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try await Importer.importFile(at: URL(fileURLWithPath: input, relativeTo: cwd), to: out, spec: stemSpec, platform: .android)
+        let inURL = URL(fileURLWithPath: input, relativeTo: cwd)
+        if CommandLine.arguments.contains("--built-in-fade") {
+            try await BuiltInFadeStem.makeStem(from: inURL, to: out, spec: stemSpec,
+                                               addFadeFromDb: arg("--add-fade-from-db").flatMap(Double.init),
+                                               addFadeSeconds: arg("--add-fade-seconds").flatMap(Double.init) ?? 24)
+        } else {
+            try await Importer.importFile(at: inURL, to: out, spec: stemSpec, platform: .android)
+        }
     } catch { fail("\(input): \(error)") }
     guard let data = try? Data(contentsOf: out) else { fail("can't read \(output)") }
     print("stem  \(output)  \(WavIO.sha256Hex(data))")

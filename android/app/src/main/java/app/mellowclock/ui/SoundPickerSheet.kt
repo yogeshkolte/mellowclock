@@ -45,8 +45,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import app.mellowclock.AppGraph
 import app.mellowclock.R
-import app.mellowclock.ringing.FadeShaper
-import app.mellowclock.ringing.HandlerTicker
 import app.mellowclock.sounds.BundledSound
 
 /**
@@ -123,19 +121,17 @@ private fun SoundRow(sound: BundledSound, isSelected: Boolean, isPlaying: Boolea
     }
 }
 
-/** Plays one bundled sound once, with the live fade starting now. */
+/** Plays one bundled sound once, with the fade built into the file. */
 private class Preview(private val context: Context, private val graph: AppGraph) {
     var playingId by mutableStateOf<String?>(null)
         private set
     private var player: ExoPlayer? = null
-    private var shaper: FadeShaper? = null
 
     fun play(sound: BundledSound) {
         stop()
         val attrs = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
         val p = ExoPlayer.Builder(context).build().apply {
             setAudioAttributes(attrs, true)
-            volume = FadeShaper.volumeAt(graph.spec, 0)
             setMediaItem(MediaItem.fromUri(graph.rawUri(sound.androidRaw)))
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(state: Int) {
@@ -147,13 +143,9 @@ private class Preview(private val context: Context, private val graph: AppGraph)
         }
         player = p
         playingId = sound.id
-        shaper = FadeShaper(graph.spec, HandlerTicker(p.applicationLooper), System::currentTimeMillis)
-            .also { it.start({ v -> p.volume = v }, System.currentTimeMillis()) }
     }
 
     fun stop() {
-        shaper?.stop()
-        shaper = null
         player?.release()
         player = null
         playingId = null

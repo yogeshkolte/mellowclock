@@ -55,6 +55,6 @@ struct ThemeStoreTests {
     func catalogue() {
         #expect(ThemeID.allCases.count == 8)
         // The bundled sound IDs from spec/sound_catalog.json.
-        #expect(ThemeID.allCases.compactMap(\.soundID).sorted() == ["birds", "chimes", "ocean", "water"])
+        #expect(ThemeID.allCases.compactMap(\.soundID).sorted() == ["ambient", "guitar", "kalimba", "strings"])
     }
 }

@@ -1,201 +1,201 @@
 {
   "version": 1,
   "rampSeconds": 24,
-  "floorDb": -24,
+  "floorDb": 0,
   "curve": "linear-db",
-  "curveFormula": "gain_dB(t) = floorDb * (1 - t / rampSeconds) for 0 <= t <= rampSeconds, then 0 dB. Amplitude = 10^(gain_dB / 20).",
+  "curveFormula": "No fade: the bundled sounds have their fade built in, so floorDb is 0 and the gain is 0 dB throughout. gain_dB(t) = floorDb * (1 - t / rampSeconds) for 0 <= t <= rampSeconds, then 0 dB. Amplitude = 10^(gain_dB / 20).",
   "table": [
     {
       "t": 0.0,
-      "gainDb": -24.0
+      "gainDb": 0.0
     },
     {
       "t": 0.5,
-      "gainDb": -23.5
+      "gainDb": 0.0
     },
     {
       "t": 1.0,
-      "gainDb": -23.0
+      "gainDb": 0.0
     },
     {
       "t": 1.5,
-      "gainDb": -22.5
+      "gainDb": 0.0
     },
     {
       "t": 2.0,
-      "gainDb": -22.0
+      "gainDb": 0.0
     },
     {
       "t": 2.5,
-      "gainDb": -21.5
+      "gainDb": 0.0
     },
     {
       "t": 3.0,
-      "gainDb": -21.0
+      "gainDb": 0.0
     },
     {
       "t": 3.5,
-      "gainDb": -20.5
+      "gainDb": 0.0
     },
     {
       "t": 4.0,
-      "gainDb": -20.0
+      "gainDb": 0.0
     },
     {
       "t": 4.5,
-      "gainDb": -19.5
+      "gainDb": 0.0
     },
     {
       "t": 5.0,
-      "gainDb": -19.0
+      "gainDb": 0.0
     },
     {
       "t": 5.5,
-      "gainDb": -18.5
+      "gainDb": 0.0
     },
     {
       "t": 6.0,
-      "gainDb": -18.0
+      "gainDb": 0.0
     },
     {
       "t": 6.5,
-      "gainDb": -17.5
+      "gainDb": 0.0
     },
     {
       "t": 7.0,
-      "gainDb": -17.0
+      "gainDb": 0.0
     },
     {
       "t": 7.5,
-      "gainDb": -16.5
+      "gainDb": 0.0
     },
     {
       "t": 8.0,
-      "gainDb": -16.0
+      "gainDb": 0.0
     },
     {
       "t": 8.5,
-      "gainDb": -15.5
+      "gainDb": 0.0
     },
     {
       "t": 9.0,
-      "gainDb": -15.0
+      "gainDb": 0.0
     },
     {
       "t": 9.5,
-      "gainDb": -14.5
+      "gainDb": 0.0
     },
     {
       "t": 10.0,
-      "gainDb": -14.0
+      "gainDb": 0.0
     },
     {
       "t": 10.5,
-      "gainDb": -13.5
+      "gainDb": 0.0
     },
     {
       "t": 11.0,
-      "gainDb": -13.0
+      "gainDb": 0.0
     },
     {
       "t": 11.5,
-      "gainDb": -12.5
+      "gainDb": 0.0
     },
     {
       "t": 12.0,
-      "gainDb": -12.0
+      "gainDb": 0.0
     },
     {
       "t": 12.5,
-      "gainDb": -11.5
+      "gainDb": 0.0
     },
     {
       "t": 13.0,
-      "gainDb": -11.0
+      "gainDb": 0.0
     },
     {
       "t": 13.5,
-      "gainDb": -10.5
+      "gainDb": 0.0
     },
     {
       "t": 14.0,
-      "gainDb": -10.0
+      "gainDb": 0.0
     },
     {
       "t": 14.5,
-      "gainDb": -9.5
+      "gainDb": 0.0
     },
     {
       "t": 15.0,
-      "gainDb": -9.0
+      "gainDb": 0.0
     },
     {
       "t": 15.5,
-      "gainDb": -8.5
+      "gainDb": 0.0
     },
     {
       "t": 16.0,
-      "gainDb": -8.0
+      "gainDb": 0.0
     },
     {
       "t": 16.5,
-      "gainDb": -7.5
+      "gainDb": 0.0
     },
     {
       "t": 17.0,
-      "gainDb": -7.0
+      "gainDb": 0.0
     },
     {
       "t": 17.5,
-      "gainDb": -6.5
+      "gainDb": 0.0
     },
     {
       "t": 18.0,
-      "gainDb": -6.0
+      "gainDb": 0.0
     },
     {
       "t": 18.5,
-      "gainDb": -5.5
+      "gainDb": 0.0
     },
     {
       "t": 19.0,
-      "gainDb": -5.0
+      "gainDb": 0.0
     },
     {
       "t": 19.5,
-      "gainDb": -4.5
+      "gainDb": 0.0
     },
     {
       "t": 20.0,
-      "gainDb": -4.0
+      "gainDb": 0.0
     },
     {
       "t": 20.5,
-      "gainDb": -3.5
+      "gainDb": 0.0
     },
     {
       "t": 21.0,
-      "gainDb": -3.0
+      "gainDb": 0.0
     },
     {
       "t": 21.5,
-      "gainDb": -2.5
+      "gainDb": 0.0
     },
     {
       "t": 22.0,
-      "gainDb": -2.0
+      "gainDb": 0.0
     },
     {
       "t": 22.5,
-      "gainDb": -1.5
+      "gainDb": 0.0
     },
     {
       "t": 23.0,
-      "gainDb": -1.0
+      "gainDb": 0.0
     },
     {
       "t": 23.5,
-      "gainDb": -0.5
+      "gainDb": 0.0
     },
     {
       "t": 24.0,
