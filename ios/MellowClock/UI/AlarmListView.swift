@@ -10,6 +10,7 @@ struct AlarmListView: View {
     @State private var message: String?
     @State private var showSettings = false
     @State private var deleting: MellowAlarm?
+    @State private var dismissedSoundBack: Set<UUID> = []
 
     var body: some View {
         NavigationStack {
@@ -18,7 +19,9 @@ struct AlarmListView: View {
                 Group {
                     NextAlarmLine(alarms: model.alarms)
                         .padding(.bottom, 8)
-                    Banners(status: model.reconciler.status, alarms: model.alarms)
+                    Banners(status: model.reconciler.status, alarms: model.alarms) {
+                        Task { _ = await model.requestAuthorization() }
+                    }
                     if model.alarms.isEmpty {
                         EmptyState()
                     }
@@ -68,8 +71,11 @@ struct AlarmListView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView(model: model) }
         .alert("Sound available again. Turn alarm on?", isPresented: soundBackBinding, presenting: soundBackAlarm) { alarm in
-            Button("Turn on") { Task { show(await model.turnOnAfterSoundBack(alarm.id)) } }
-            Button("Not now", role: .cancel) {}
+            Button("Turn on") {
+                dismissedSoundBack.insert(alarm.id)
+                Task { show(await model.turnOnAfterSoundBack(alarm.id)) }
+            }
+            Button("Not now", role: .cancel) { dismissedSoundBack.insert(alarm.id) }
         }
         .confirmationDialog("Delete this alarm?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                             titleVisibility: .visible, presenting: deleting) { alarm in
@@ -101,12 +107,14 @@ struct AlarmListView: View {
         .padding(.bottom, 32)
     }
 
+    /// Asked once per alarm while the app runs; the alarm card still lets the person turn it on.
     private var soundBackAlarm: MellowAlarm? {
-        model.alarms.first { model.reconciler.status.soundBack.contains($0.id) }
+        model.alarms.first { model.reconciler.status.soundBack.contains($0.id) && !dismissedSoundBack.contains($0.id) }
     }
 
     private var soundBackBinding: Binding<Bool> {
-        Binding(get: { soundBackAlarm != nil && editing == nil && pickingSoundFor == nil }, set: { _ in })
+        Binding(get: { soundBackAlarm != nil && editing == nil && pickingSoundFor == nil && message == nil },
+                set: { if !$0, let a = soundBackAlarm { dismissedSoundBack.insert(a.id) } })
     }
 
     private func open(_ alarm: MellowAlarm) {
@@ -157,12 +165,17 @@ private struct NextAlarmLine: View {
 private struct Banners: View {
     let status: Reconciler.Status
     let alarms: [MellowAlarm]
+    let allow: () -> Void
 
     var body: some View {
         if status.authorization == .denied {
             Banner(text: "Alarms can't ring: allow alarms for MellowClock in Settings", icon: "exclamationmark.circle") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
+        } else if status.authorizationKnown, status.authorization == .notDetermined, alarms.contains(where: { $0.state == .armed }) {
+            // For example after restoring to a new iPhone: the alarms are on, but AlarmKit hasn't
+            // been allowed on this phone yet, so none of them would ring.
+            Banner(text: "Alarms can't ring yet: tap to allow alarms for MellowClock", icon: "exclamationmark.circle", action: allow)
         }
         ForEach(alarms.filter { status.scheduleFailures.contains($0.id) }) { alarm in
             Banner(text: "\(alarm.displayLabel) alarm could not be set. MellowClock will try again.", icon: "exclamationmark.circle", action: nil)

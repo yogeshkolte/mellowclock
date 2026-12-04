@@ -59,6 +59,28 @@ struct ReconcilerTests {
         #expect(s.scheduler.scheduleCalls.isEmpty)
     }
 
+    @Test("Saving a pass keeps alarms added, edited or deleted while it waited on AlarmKit")
+    func mergeKeepsNewerChanges() {
+        let a = T.alarm(7, 0), b = T.alarm(8, 0), c = T.alarm(9, 0)
+        var base = AlarmStoreFile.empty
+        base.alarms = [a, b]
+        // The pass worked out nextFireAt for both.
+        var computed = base
+        computed.alarms = [a, b].map { var x = $0; x.nextFireAt = T.utc("2026-12-01T12:00:00Z"); return x }
+        // Meanwhile the person edited a, deleted b and added c.
+        var editedA = a
+        editedA.hour = 6
+        var live = base
+        live.alarms = [editedA, c]
+        let merged = Reconciler.merge(live: live, base: base, computed: computed)
+        #expect(merged.alarms == [editedA, c])
+        // Nothing changed meanwhile: the pass's result is saved as it is.
+        #expect(Reconciler.merge(live: base, base: base, computed: computed) == computed)
+        // Only c added: a and b take the pass's result.
+        live.alarms = [a, b, c]
+        #expect(Reconciler.merge(live: live, base: base, computed: computed).alarms == computed.alarms + [c])
+    }
+
     @Test("A store that can't be read stops the pass before anything changes")
     func abort() async throws {
         let s = Sandbox()

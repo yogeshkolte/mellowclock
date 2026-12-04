@@ -62,6 +62,24 @@ class SoundLibraryTest {
 class ReconcilerTest {
     @get:Rule val tmp = TemporaryFolder()
 
+    @Test fun savingAPassKeepsChangesMadeWhileItRan() {
+        val a = T.alarm(7, 0)
+        val b = T.alarm(8, 0)
+        val c = T.alarm(9, 0)
+        val base = app.mellowclock.model.AlarmStoreFile(alarms = listOf(a, b))
+        val next = T.utc("2026-12-01T12:00:00Z")
+        val computed = base.copy(alarms = base.alarms.map { it.copy(nextFireAt = next) })
+        // Meanwhile the person edited a, deleted b and added c.
+        val editedA = a.copy(hour = 6)
+        val live = base.copy(alarms = listOf(editedA, c))
+        assertEquals(listOf(editedA, c), app.mellowclock.scheduling.Reconciler.merge(live, base, computed).alarms)
+        // Nothing changed meanwhile: the pass's result is saved as it is.
+        assertEquals(computed, app.mellowclock.scheduling.Reconciler.merge(base, base, computed))
+        // Only c added: a and b take the pass's result.
+        assertEquals(computed.alarms + c,
+            app.mellowclock.scheduling.Reconciler.merge(base.copy(alarms = listOf(a, b, c)), base, computed).alarms)
+    }
+
     @Test fun armedAlarmsAreScheduledAndGetNextFireAt() = runTest {
         val s = Sandbox(tmp.root)
         val a = T.alarm(11, 0)
@@ -83,6 +101,18 @@ class ReconcilerTest {
         assertEquals(AlarmState.UserOff, s.alarm(a.id).state)
         assertNull(s.scheduler.scheduled[a.id])
         assertEquals(T.utc("2026-12-07T12:00:00Z"), s.scheduler.scheduled[r.id])
+    }
+
+    @Test fun aOneTimeAlarmWhoseTimeJustCameKeepsItsPendingBroadcast() = runTest {
+        // The pass runs 10 s after the alarm time, before AlarmManager has delivered the broadcast.
+        val s = Sandbox(tmp.root)
+        val a = T.alarm(10, 0, next = T.utc("2026-11-30T14:59:50Z"))
+        s.seed(a)
+        s.scheduler.schedule(a.id, T.utc("2026-11-30T14:59:50Z"))
+        s.reconciler.run()
+        assertEquals(AlarmState.UserOff, s.alarm(a.id).state)
+        // Not cancelled, so the broadcast still arrives and AlarmReceiver rings it.
+        assertEquals(T.utc("2026-11-30T14:59:50Z"), s.scheduler.scheduled[a.id])
     }
 
     @Test fun unreadableStoreStopsThePass() = runTest {

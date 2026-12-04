@@ -10,6 +10,8 @@ final class Reconciler {
     /// What the alarm list shows after a pass.
     struct Status: Equatable {
         var authorization: AlarmAuthorization = .notDetermined
+        /// False until a pass has asked AlarmKit, so the default above isn't mistaken for an answer.
+        var authorizationKnown = false
         /// Armed alarms AlarmKit refused to schedule; retried on the next pass.
         var scheduleFailures: Set<UUID> = []
         /// Blocked alarms (absent or invalid) whose sound is available again.
@@ -73,9 +75,11 @@ final class Reconciler {
         // 2. Authorization. Without it steps 3-5 still run, step 6 does not.
         let auth = await scheduler.authorization()
         status.authorization = auth
+        status.authorizationKnown = true
 
         let t = now()
-        var file = store.file
+        let start = store.file
+        var file = start
         var soundBack: Set<UUID> = []
         for i in file.alarms.indices {
             var a = file.alarms[i]
@@ -106,7 +110,7 @@ final class Reconciler {
             file.alarms[i] = a
         }
         status.soundBack = soundBack
-        save(file)
+        save(file, from: start)
 
         guard auth == .authorized else { return }
 
@@ -131,7 +135,8 @@ final class Reconciler {
         }
 
         var failures: Set<UUID> = []
-        file = store.file
+        let beforeScheduling = store.file
+        file = beforeScheduling
         for i in file.alarms.indices where file.alarms[i].state == .armed {
             var a = file.alarms[i]
             let existing = byId[a.id]
@@ -157,13 +162,29 @@ final class Reconciler {
             file.alarms[i] = a
         }
         status.scheduleFailures = failures
-        save(file)
+        save(file, from: beforeScheduling)
     }
 
-    private func save(_ file: AlarmStoreFile) {
-        do { try store.update { $0 = file } } catch {
+    /// Saves what this pass worked out (`computed`, from the store as it was at `base`) without
+    /// undoing anything saved meanwhile. The pass waits on AlarmKit, and while it waits the person
+    /// can add, edit or delete an alarm; those changes are saved straight away, and `run()` then
+    /// asks for another pass. An alarm changed since `base` keeps its newer version, and new
+    /// alarms and deletions are kept too.
+    private func save(_ computed: AlarmStoreFile, from base: AlarmStoreFile) {
+        do { try store.update { $0 = Self.merge(live: $0, base: base, computed: computed) } } catch {
             log.record(.reconcileAborted, "save failed: \(error)")
         }
+    }
+}
+
+extension Reconciler {
+    nonisolated static func merge(live: AlarmStoreFile, base: AlarmStoreFile, computed: AlarmStoreFile) -> AlarmStoreFile {
+        if live == base { return computed }
+        let before = Dictionary(base.alarms.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let after = Dictionary(computed.alarms.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var merged = live
+        merged.alarms = live.alarms.map { a in before[a.id] == a ? (after[a.id] ?? a) : a }
+        return merged
     }
 }
 

@@ -79,20 +79,47 @@ struct SoundPickerView: View {
 final class PreviewPlayer {
     private(set) var playingId: String?
     private var player: AVAudioPlayer?
+    private var finished: Finished?
 
     func play(_ id: String, url: URL) {
         stop()
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback)
+        try? session.setActive(true)
         guard let p = try? AVAudioPlayer(contentsOf: url) else { return }
-        p.play()
+        // When the preview ends on its own, the row goes back to its subtitle.
+        let token = ObjectIdentifier(p)
+        let f = Finished { [weak self] in
+            guard let self, let current = self.player, ObjectIdentifier(current) == token else { return }
+            self.stop()
+        }
+        p.delegate = f
+        guard p.play() else { return }
         player = p
+        finished = f
         playingId = id
     }
 
     func stop() {
+        let wasPlaying = player != nil
         player?.stop()
         player = nil
+        finished = nil
         playingId = nil
+        // Lets music or a podcast that the preview interrupted carry on.
+        if wasPlaying { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+    }
+
+    /// AVAudioPlayer's delegate calls arrive off the main actor; this hands them back to it.
+    private final class Finished: NSObject, AVAudioPlayerDelegate, Sendable {
+        let onEnd: @MainActor @Sendable () -> Void
+        init(onEnd: @escaping @MainActor @Sendable () -> Void) { self.onEnd = onEnd }
+        nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+            Task { @MainActor in onEnd() }
+        }
+        nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+            Task { @MainActor in onEnd() }
+        }
     }
 
     var progressText: String {

@@ -95,14 +95,26 @@ class AlarmService : Service() {
             else -> getString(R.string.alarm)
         }
         val autoStopAt = scheduledAt + AUTO_STOP_MS
+        val now = System.currentTimeMillis()
+        val ringing = RingingState.current.value
+        // Started after its own stop time (a late wake-up or a redelivered start): don't play at all,
+        // not even for the moment before the auto-stop runs. A ringing alarm carries on.
+        if (now >= autoStopAt) {
+            g.log.record(EventLog.Type.AUTO_STOPPED, id, alarm?.soundId, "started after its stop time")
+            if (ringing == null) {
+                startInForeground(id, label, "")
+                stop(EventLog.Type.AUTO_STOPPED, "")
+            }
+            return
+        }
         startInForeground(id, label, getString(R.string.stops_by_itself_at, time(autoStopAt)))
 
-        // A second alarm replaces the one that is ringing.
-        RingingState.current.value?.let { if (it.alarmId != id) {
+        // A second alarm replaces the one that is ringing. A second start of the same alarm
+        // restarts it, so the first player is never left playing.
+        if (ringing != null) {
             releasePlayback()
-            g.log.record(EventLog.Type.AUTO_STOPPED, it.alarmId, detail = "replaced by another alarm")
-        } }
-        val now = System.currentTimeMillis()
+            if (ringing.alarmId != id) g.log.record(EventLog.Type.AUTO_STOPPED, ringing.alarmId, detail = "replaced by another alarm")
+        }
         g.log.record(EventLog.Type.FIRED, id, alarm?.soundId,
             "scheduled ${Timestamps.format(Instant.ofEpochMilli(scheduledAt))}, actual ${Instant.ofEpochMilli(now)}")
 
@@ -110,11 +122,12 @@ class AlarmService : Service() {
         val soundName = g.library.displayName(soundId, g.store.current.sounds) ?: soundId
         RingingState.mutable.value = Ringing(id, label, soundName, scheduledAt, autoStopAt)
 
-        if (wakeLock == null) {
-            wakeLock = getSystemService(PowerManager::class.java)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MellowClock:ringing")
-                .apply { acquire(AUTO_STOP_MS + 60_000) }
-        }
+        // Held until this alarm's stop time plus a minute, renewed when another alarm takes over.
+        val lock = wakeLock ?: getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MellowClock:ringing")
+            .apply { setReferenceCounted(false) }
+            .also { wakeLock = it }
+        lock.acquire((autoStopAt - now).coerceAtLeast(0) + 60_000)
         handler.removeCallbacks(autoStop)
         handler.postAtTime(autoStop, SystemClock.uptimeMillis() + (autoStopAt - now).coerceAtLeast(0))
         playWhenReadable(id, label, soundId, scheduledAt)

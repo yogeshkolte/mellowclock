@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import app.mellowclock.R
+import app.mellowclock.ui.MainActivity
 import java.util.UUID
 
 /**
@@ -57,8 +58,12 @@ object AlarmNotifications {
 
     /** Posted when the service blocks an alarm because its sound is missing. */
     fun blocked(context: Context, text: String): Notification {
+        // An explicit intent: before the first unlock the launch intent is null, because MainActivity
+        // isn't direct-boot aware, and a null intent here would crash the ringing service.
+        val main = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val open = PendingIntent.getActivity(
-            context, 2, context.packageManager.getLaunchIntentForPackage(context.packageName), PendingIntent.FLAG_IMMUTABLE,
+            context, 2, main, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return Notification.Builder(context, CHANNEL_BLOCKED)
             .setSmallIcon(R.drawable.ic_notification)

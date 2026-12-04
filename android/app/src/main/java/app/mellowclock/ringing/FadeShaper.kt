@@ -17,14 +17,21 @@ fun interface Ticker {
 class HandlerTicker(looper: Looper) : Ticker {
     private val handler = Handler(looper)
     override fun every(periodMs: Long, task: () -> Unit): () -> Unit {
+        var cancelled = false
         val r = object : Runnable {
             override fun run() {
+                if (cancelled) return
                 task()
-                handler.postDelayed(this, periodMs)
+                // The task may have cancelled itself (the fade ends at 24 s); removeCallbacks can't
+                // remove a runnable that is running, so check again before posting the next step.
+                if (!cancelled) handler.postDelayed(this, periodMs)
             }
         }
         handler.post(r)
-        return { handler.removeCallbacks(r) }
+        return {
+            cancelled = true
+            handler.removeCallbacks(r)
+        }
     }
 }
 

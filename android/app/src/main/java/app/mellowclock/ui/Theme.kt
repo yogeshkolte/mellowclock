@@ -2,6 +2,7 @@ package app.mellowclock.ui
 
 import android.app.Activity
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,6 +18,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
+import androidx.core.os.UserManagerCompat
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -35,11 +37,35 @@ object ThemePrefs {
     private var state: MutableState<AppTheme>? = null
     private var styleState: MutableState<AppStyle>? = null
 
-    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
+    private const val FILE = "theme"
+    private const val OLD_FILE = "ui"
+
+    /**
+     * Device-protected storage, so the alarm screen can read the theme before the phone's first
+     * unlock after a restart (credential-protected preferences throw then). Versions up to 1.0.1
+     * kept the theme in the credential-protected "ui" file; it is copied over once, when the
+     * phone is unlocked.
+     */
+    private fun prefs(context: Context): SharedPreferences {
+        val app = context.applicationContext
+        val dp = app.createDeviceProtectedStorageContext().getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        if (!dp.contains(KEY) && !dp.contains(STYLE_KEY) && UserManagerCompat.isUserUnlocked(app)) {
+            val old = app.getSharedPreferences(OLD_FILE, Context.MODE_PRIVATE)
+            dp.edit {
+                old.getString(KEY, null)?.let { putString(KEY, it) }
+                old.getString(STYLE_KEY, null)?.let { putString(STYLE_KEY, it) }
+            }
+        }
+        return dp
+    }
+
+    /** Before the first unlock the saved choice may not be copied over yet, so nothing is cached. */
+    private fun cacheable(context: Context) = UserManagerCompat.isUserUnlocked(context.applicationContext)
 
     /** The current theme. Reading it in a composable recolours the screen when it changes. */
     fun current(context: Context): MutableState<AppTheme> =
-        state ?: mutableStateOf(AppTheme.fromKey(prefs(context).getString(KEY, null))).also { state = it }
+        state ?: mutableStateOf(AppTheme.fromKey(prefs(context).getString(KEY, null)))
+            .also { if (cacheable(context)) state = it }
 
     fun set(context: Context, theme: AppTheme) {
         prefs(context).edit { putString(KEY, theme.key) }
@@ -48,7 +74,8 @@ object ThemePrefs {
 
     /** The current style. Reading it in a composable restyles the screen when it changes. */
     fun style(context: Context): MutableState<AppStyle> =
-        styleState ?: mutableStateOf(AppStyle.fromKey(prefs(context).getString(STYLE_KEY, null))).also { styleState = it }
+        styleState ?: mutableStateOf(AppStyle.fromKey(prefs(context).getString(STYLE_KEY, null)))
+            .also { if (cacheable(context)) styleState = it }
 
     fun setStyle(context: Context, style: AppStyle) {
         prefs(context).edit { putString(STYLE_KEY, style.key) }

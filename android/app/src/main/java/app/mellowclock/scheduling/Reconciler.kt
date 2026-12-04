@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
@@ -83,11 +84,16 @@ class Reconciler(
         // 2. Authorization: USE_EXACT_ALARM is granted at install, so there is nothing to check.
         val t = now()
         val soundBack = mutableSetOf<UUID>()
-        var file = store.current
+        // One-time alarms turned off this pass whose time came moments ago. Their broadcast may not
+        // have arrived yet, so it isn't cancelled: AlarmReceiver still rings it (justPassed).
+        val justPassed = mutableSetOf<UUID>()
+        val start = store.current
+        var file = start
         file = file.copy(alarms = file.alarms.map { original ->
             var a = original
             // 3. One-time alarms that have rung turn off.
             if (a.state == AlarmState.Armed && AlarmRules.isPast(a, t)) {
+                if (Duration.between(a.nextFireAt, t) < JUST_PASSED) justPassed += a.id
                 a = a.copy(state = AlarmState.UserOff, nextFireAt = null, updatedAt = Timestamps.truncate(t))
             }
             // 4-5. Check sounds; block armed alarms whose sound is missing or broken.
@@ -108,7 +114,8 @@ class Reconciler(
             }
             a
         })
-        save(file)
+        save(start, file)
+        val checked = file
 
         // 6. Make AlarmManager match: re-set every armed alarm, cancel every other one.
         val failures = mutableSetOf<UUID>()
@@ -119,6 +126,7 @@ class Reconciler(
                 .onSuccess { synchronized(pendingCancels) { pendingCancels -= id } }
         }
         file = file.copy(alarms = file.alarms.map { a ->
+            if (a.id in justPassed) return@map a
             if (a.state != AlarmState.Armed) {
                 // 7. A failed cancel is retried on the next pass.
                 runCatching { scheduler.cancel(a.id) }
@@ -136,15 +144,35 @@ class Reconciler(
                 a
             }
         })
-        save(file)
+        save(checked, file)
         _status.value = Status(scheduleFailures = failures, soundBack = soundBack)
     }
 
-    private fun save(file: AlarmStoreFile) {
+    /**
+     * Saves what this pass worked out, [computed] from the store as it was at [base], without
+     * undoing anything saved meanwhile: the person can add, edit or delete an alarm, and the ringing
+     * service can block one, while the pass talks to AlarmManager. An alarm changed since [base] keeps
+     * its newer version; new alarms and deletions are kept too.
+     */
+    private fun save(base: AlarmStoreFile, computed: AlarmStoreFile) {
         try {
-            store.update { file }
+            store.update { live -> merge(live, base, computed) }
         } catch (e: Exception) {
             log.record(EventLog.Type.RECONCILE_ABORTED, detail = "save failed: $e")
         }
+    }
+
+    companion object {
+        internal fun merge(live: AlarmStoreFile, base: AlarmStoreFile, computed: AlarmStoreFile): AlarmStoreFile {
+            if (live == base) return computed
+            val before = base.alarms.associateBy { it.id }
+            val after = computed.alarms.associateBy { it.id }
+            return live.copy(alarms = live.alarms.map { a ->
+                if (before[a.id] == a) after[a.id] ?: a else a
+            })
+        }
+
+        /** How long after its time a one-time alarm's broadcast is left to arrive. */
+        val JUST_PASSED: Duration = Duration.ofMinutes(1)
     }
 }
